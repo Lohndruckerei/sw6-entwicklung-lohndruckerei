@@ -39,6 +39,7 @@ services:
       - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-proba:/var/www/html/custom/plugins/LdProba
       - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-opus:/var/www/html/custom/plugins/LdOpus
       - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-theme:/var/www/html/custom/plugins/LdTheme
+      - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-partnerportal:/var/www/html/custom/plugins/LdPartnerportal
 
 volumes:
   db:
