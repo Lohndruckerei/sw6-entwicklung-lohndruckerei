@@ -12,6 +12,7 @@ git clone git@github.com:Lohndruckerei/sw6-lieferlotse.git
 git clone git@github.com:Lohndruckerei/sw6-ordo.git
 git clone git@github.com:Lohndruckerei/sw6-proba.git
 git clone git@github.com:Lohndruckerei/sw6-opus.git
+git clone git@github.com:Lohndruckerei/sw6-theme.git
 git clone git@github.com:Lohndruckerei/sw6-backend-designsystem.git ld-admin-design
 ```
 
