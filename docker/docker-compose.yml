@@ -13,7 +13,11 @@ name: sw6-entwicklung-lohndruckerei
 
 services:
   shopware:
-    image: lohndruckerei-sw6:2026-11-08
+    # Basis lohndruckerei-sw6:2026-11-08 plus Ghostscript und qpdf für Proba (siehe Dockerfile)
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lohndruckerei-sw6:2026-12-01-tools
     container_name: shopware
     ports:
       - "80:80"
