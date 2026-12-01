@@ -70,6 +70,21 @@ egal auf welchem Stand der Ordner des anderen Plugins gerade steht. Deshalb:
 - Wer synchronisiert bzw. baut und dabei weiß, dass ein anderer Plugin-Ordner gerade für einen Test belegt ist,
   fragt vorher bei dessen Hauptsitzung an.
 
+## Ressourcen schonen (Pflicht)
+WSL und Docker-VM teilen sich wenig Speicher und CPU mit allen parallelen Sitzungen. Ziel ist, schneller
+ans Ergebnis zu kommen, ohne Abstriche bei Qualität und Gründlichkeit – nur ohne Leerlauf und Überlast. Deshalb:
+- Subagenten, Workflows und neue Sitzungen sind ohne Rückfrage erlaubt, aber maßvoll: höchstens zwei
+  gleichzeitig, nacheinander statt breit aufgefächert; Kleines selbst erledigen. Suchen gezielt mit
+  Grep/Glob und Teil-Lesen statt ganzer Ordner oder Dateien.
+- Höchstens ein länger laufender Prozess je Sitzung (Build, Testlauf, Watcher, Dev-Server); keine Watcher
+  oder `npm run watch`/`hot` dauerhaft laufen lassen, Hintergrundprozesse nach Gebrauch beenden.
+- Builds und `cache:clear` nur, wenn für die Änderung nötig, und gebündelt in einem `docker/sw`-Aufruf am
+  Ende statt nach jedem Schritt. Kein Neubau nur zum „Sicherheits-Check“.
+- Tests gezielt (einzelne Datei/Filter) statt kompletter Suite; keine Warte- oder Abfrageschleifen.
+- Browser-Prüfungen sparsam: Text lesen statt vieler Screenshots, Tabs danach schließen.
+- Sparsam heißt nicht karg: Ergebnisse trotzdem verständlich und grafisch aufbereiten (Tabellen,
+  Diagramme, Übersichten), wo das dem Verständnis hilft.
+
 ## Gemeinsame Regeln
 - Admin-Design: siehe globale CLAUDE.md und `ld-admin-design/DESIGN.md`.
 - Plugins nur lose koppeln (Events, IDs ohne Fremdschlüssel); jedes Plugin muss allein lauffähig sein.
