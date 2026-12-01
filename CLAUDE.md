@@ -16,7 +16,7 @@ CLAUDE.md des jeweiligen Plugins.
 | `sw6-partnerportal/` | Partnerportal für Geschäftskunden (Konzeptphase, noch kein Plugin-Code) | Lohndruckerei/sw6-partnerportal |
 | `sw6-theme/` | Plugin LdTheme (Storefront-Theme, Optik wie dev.lohndruckerei.eu) | Lohndruckerei/sw6-theme |
 | `ld-admin-design/` | gemeinsames Admin-Design (Quelle, per `sync.sh` verteilt) | Lohndruckerei/sw6-backend-designsystem |
-| `docker/` | `docker-compose.yml` und `backups/` (DB-Dumps, nicht versioniert) | dieses Repo |
+| `docker/` | `docker-compose.yml`, `sw` (Shopware-Befehle mit Sperre) und `backups/` (DB-Dumps, nicht versioniert) | dieses Repo |
 
 Jedes Plugin ist ein eigenes Git-Repository und wird für sich versioniert, installiert und
 aktualisiert. Dieses Oberverzeichnis versioniert nur CLAUDE.md, README.md und `docker/`.
@@ -31,18 +31,32 @@ Spielereien und Tests gehören nach `~/projekte/sw6-tests` (Repo Lohndruckerei/s
   ein Neuerstellen des Containers. Vor größeren Eingriffen DB-Dump nach `docker/backups/`.
 - Neues Plugin: Ordner hier anlegen, Zeile unter `volumes` in der Compose-Datei ergänzen,
   `docker compose up -d`, dann `bin/console plugin:refresh`.
-- Shopware-Befehle: `docker exec shopware bash -c "cd /var/www/html && bin/console …"`
+- Shopware-Befehle **immer über `docker/sw`** (in WSL, Befehl läuft in `/var/www/html`):
+  `~/projekte/sw6-entwicklung-lohndruckerei/docker/sw bin/console …`
 - Shop: http://localhost · Administration: http://localhost/admin
+
+## Ein Container für alle: Sperre (Pflicht)
+Alle Plugin-Sitzungen teilen sich den Container. Laufen `cache:clear`, `theme:compile`, `assets:install`,
+`plugin:*`, `database:migrate` oder ein Build gleichzeitig, stoßen sie im Cache zusammen (Fehler im Cache-Ordner,
+500er mit fremden Pfaden). Deshalb:
+- Diese Befehle **nur über `docker/sw`** ausführen, nie direkt mit `docker exec`. Das Skript nimmt eine gemeinsame
+  Sperre (`flock` auf `/tmp/lohndruckerei-shopware.lock` im Container); ein zweiter Aufruf wartet, bis der erste fertig
+  ist (höchstens `SW_LOCK_WAIT` Sekunden, Vorgabe 1800, danach Abbruch mit Code 75).
+- Mehrere Schritte, die zusammengehören, in **einem** Aufruf: `docker/sw "bin/console plugin:refresh && bin/console cache:clear"`.
+- Als root: `docker/sw -u root chown -R 1000:1000 custom/plugins/<Plugin>/src/Resources/public`.
+- Nur lesende Befehle (z. B. `bin/console system:config:get`, `mysql … SELECT`) und Shop-Testläufe brauchen die Sperre
+  nicht. Wer einen Branch im Plugin-Ordner auscheckt, den der Container lädt, führt danach (und nach dem Zurückstellen)
+  sofort `docker/sw bin/console cache:clear` aus.
 
 ## Bauen im Container
 - Die Docker-VM hat wenig Arbeitsspeicher; der volle Admin-Build läuft dann in den Speicher-Engpass.
   Plugins deshalb nur so bauen:
-  `docker exec shopware bash -c "cd /var/www/html && SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1 bin/build-administration.sh"`,
-  danach `bin/console assets:install` und `cache:clear`.
+  `docker/sw "SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1 bin/build-administration.sh && bin/console assets:install && bin/console cache:clear"`.
+  Storefront entsprechend `docker/sw "bin/build-storefront.sh && bin/console cache:clear"`.
 - Der Build läuft als www-data. Gehören Dateien in `<plugin>/src/Resources/public` dem WSL-Benutzer,
-  schlägt er mit EACCES fehl → vorher `docker exec -u root shopware chmod -R a+rwX <pfad>`.
+  schlägt er mit EACCES fehl → vorher `docker/sw -u root chmod -R a+rwX custom/plugins/<Plugin>/src/Resources/public`.
 - Umgekehrt gehören Build-Ergebnisse danach www-data; vor Branch-Wechseln in WSL
-  `docker exec -u root shopware chown -R 1000:1000 <plugin>/src/Resources/public`.
+  `docker/sw -u root chown -R 1000:1000 custom/plugins/<Plugin>/src/Resources/public`.
 
 ## Gemeinsame Regeln
 - Admin-Design: siehe globale CLAUDE.md und `ld-admin-design/DESIGN.md`.

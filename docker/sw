@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Shopware-Befehle im gemeinsamen Container „shopware“ nacheinander ausführen.
+#
+# Alle Plugin-Sitzungen teilen sich einen Container. Laufen cache:clear, theme:compile, assets:install,
+# plugin:* oder ein Build gleichzeitig, stoßen sie im Cache-Ordner zusammen. Dieses Skript nimmt dafür eine
+# gemeinsame Sperre im Container (flock); ein zweiter Aufruf wartet, bis der erste fertig ist.
+#
+# Aufruf (in WSL, aus jedem Ordner):
+#   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw bin/console cache:clear
+#   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw "bin/console plugin:refresh && bin/console plugin:update LdProba"
+#   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw "SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1 bin/build-administration.sh"
+#   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw -u root chown -R 1000:1000 custom/plugins/LdProba/src/Resources/public
+#
+# Der Befehl läuft in /var/www/html. Optionen und Umgebung:
+#   -u <benutzer>     als anderer Benutzer im Container (z. B. root), Vorgabe www-data
+#   SW_LOCK_WAIT=<s>  höchstens so lange auf die Sperre warten (Vorgabe 1800), danach Abbruch mit Code 75
+#   SW_CONTAINER=<n>  anderer Containername (Vorgabe shopware)
+# Shop-Testläufe (run.py u. Ä.) brauchen die Sperre nicht; nur die Befehle oben, die Cache und Build anfassen.
+set -euo pipefail
+
+user=()
+if [[ ${1:-} == -u ]]; then
+    [[ $# -ge 3 ]] || { echo "Aufruf: sw [-u benutzer] <Befehl …>" >&2; exit 2; }
+    user=(-u "$2")
+    shift 2
+fi
+[[ $# -gt 0 ]] || { echo "Aufruf: sw [-u benutzer] <Befehl …>" >&2; exit 2; }
+
+container=${SW_CONTAINER:-shopware}
+wait=${SW_LOCK_WAIT:-1800}
+cmd="$*"
+
+# Der innere Befehl kommt als Argument, nicht im Skripttext: so sind Anführungszeichen im Befehl unkritisch.
+exec docker exec "${user[@]}" "$container" bash -c '
+    lock=/tmp/lohndruckerei-shopware.lock
+    if [ ! -e "$lock" ]; then touch "$lock" 2>/dev/null && chmod 666 "$lock" 2>/dev/null || true; fi
+    # nur lesend öffnen: in /tmp (Sticky-Bit) darf root eine Datei von www-data nicht anlegend öffnen
+    exec 9<"$lock" || { echo "sw: Sperrdatei $lock nicht lesbar" >&2; exit 75; }
+    if ! flock -n 9; then
+        echo "sw: warte auf die Sperre, im Container läuft gerade ein anderer Befehl …" >&2
+        flock -w "$2" 9 || { echo "sw: Sperre nach $2 s nicht frei, abgebrochen" >&2; exit 75; }
+    fi
+    cd /var/www/html
+    bash -c "$1"
+' sw "$cmd" "$wait"
