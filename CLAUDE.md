@@ -58,6 +58,18 @@ Alle Plugin-Sitzungen teilen sich den Container. Laufen `cache:clear`, `theme:co
 - Umgekehrt gehören Build-Ergebnisse danach www-data; vor Branch-Wechseln in WSL
   `docker/sw -u root chown -R 1000:1000 custom/plugins/<Plugin>/src/Resources/public`.
 
+## Ein Build baut alle Plugins (Pflicht)
+Ein Admin-Build (auch mit `SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1`) und ein Storefront-Build bauen **alle**
+eingebundenen Plugins und schreiben in deren `src/Resources/public/administration` bzw. `src/Resources/app/storefront/dist`,
+egal auf welchem Stand der Ordner des anderen Plugins gerade steht. Deshalb:
+- Nach einem Build **nur die gebauten Dateien des eigenen Plugins committen**, fremde nie, auch nicht „zum Aufräumen“.
+- Geänderte Build-Dateien in einem fremden Plugin-Ordner nicht anfassen. Die Sitzung, der der Ordner gehört,
+  setzt sie zurück (`git checkout -- <pfad>`) oder baut auf ihrem Stand neu.
+- Wer einen Plugin-Ordner für einen Test auf einem anderen Stand hat (z. B. losgelöster HEAD), prüft vor dem
+  Zurückstellen mit `git status`, ob fremde Build-Dateien dazugekommen sind, und setzt genau diese Pfade zurück.
+- Wer synchronisiert bzw. baut und dabei weiß, dass ein anderer Plugin-Ordner gerade für einen Test belegt ist,
+  fragt vorher bei dessen Hauptsitzung an.
+
 ## Gemeinsame Regeln
 - Admin-Design: siehe globale CLAUDE.md und `ld-admin-design/DESIGN.md`.
 - Plugins nur lose koppeln (Events, IDs ohne Fremdschlüssel); jedes Plugin muss allein lauffähig sein.
