@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin-Cockpit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Leitstand einer Druckerei – sachlich, präzise, wie ein guter Laufzettel.
+   IDEA: Druckkontrollstreifen: jedes Plugin ein Bogen, jeder Fahrplan-Schritt ein Feld im Streifen.
+   PICTURE: die Plugin-Tafel oben – große Prozentzahlen links, segmentierte Streifen rechts.
+   COLOUR and TYPE: Papierweiß, Schwarz (Key), Prozessfarben Magenta/Cyan/Gelb nur als Meldungs-Typen; Archivo breit/schmal.
+   LAYOUT: strenge linke Kante, dicke Oberlinie, Tafel → Kennzahlen → Melden/Meldungen → Fragen und Schritte. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5d5d5d,#a6a6a6);--line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--m:light-dark(#d6006f,#ff4fa3);--c:light-dark(#0079b8,#3cb4f0);--y:#ffd400;--open:light-dark(#e6e6e6,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:24px}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:28px;margin-bottom:16px}h3{font-size:17px;margin:0 0 8px}
+.top{border-top:10px solid var(--ink);padding-bottom:12px}
+.hd{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.sync{color:var(--mute);font-size:14px}.sync b{color:var(--ink)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mute);margin-right:6px}.dot.live{background:#1a9c4a}.warn{color:var(--m)}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px;border-top:2px solid var(--ink)}
+.kpi div{padding:10px 12px 0 0}.kpi b{display:block;font-size:clamp(28px,4vw,44px);font-stretch:118%;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.kpi span{font-size:14px;color:var(--mute)}
+#board{margin-top:8px}
+.row{border-bottom:1px solid var(--line)}.row:first-child{border-top:2px solid var(--ink)}
+.head{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:118px minmax(0,1.1fr) minmax(0,2fr) minmax(0,.9fr);gap:8px 20px;align-items:center;padding:14px 0;min-height:44px}
+.head:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.head:hover .who b{text-decoration:underline}
+.pct{font-size:44px;font-stretch:122%;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}.pct small{font-size:18px;margin-left:2px}
+.who b{display:block;font-size:19px;font-stretch:108%}.who span{display:block;font-size:14px;color:var(--mute);line-height:1.35}
+.bar{display:flex;gap:3px;height:26px}.bar i{flex:1;background:var(--open)}.bar i.d{background:var(--ink)}.bar i.n{background:repeating-linear-gradient(135deg,var(--m) 0 3px,transparent 3px 7px);outline:2px solid var(--m);outline-offset:-2px}
+.bar .fill{flex:none;background:var(--ink)}
+.meta{font-size:14px;color:var(--mute);line-height:1.4}.meta b{color:var(--ink);font-weight:600}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:3px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.chip.m{background:var(--m);color:#fff}.chip.c{background:var(--c);color:#fff}.chip.y{background:var(--y);color:#111}.chip.k{background:var(--ink);color:var(--bg)}
+.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:4px 0 26px 138px}
+.det ol,.det ul{margin:0;padding:0;list-style:none;font-size:15px}
+.det li{padding:4px 0 4px 24px;position:relative;line-height:1.4}
+.ms li::before{content:"";position:absolute;left:2px;top:9px;width:11px;height:11px;border:2px solid var(--mute)}
+.ms li.d::before{background:var(--ink);border-color:var(--ink)}.ms li.d{color:var(--mute)}.ms li.n{font-weight:600}.ms li.n::before{border-color:var(--m)}
+.cm li{padding-left:0}.cm code{font-size:13px;color:var(--mute);margin-right:6px}
+.small{font-size:14px;color:var(--mute)}
+.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:4px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.s{min-height:34px;padding:0 10px;font-size:14px;border-width:1px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.seg label:focus-within{outline:3px solid var(--c);outline-offset:2px}
+.link{all:unset;cursor:pointer;color:var(--c);font-weight:600;font-size:14px}.link:focus-visible{outline:2px solid var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+.alt{background:var(--soft)}
+form{display:grid;gap:14px}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:4px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.seg{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}.seg legend{font-size:14px;font-weight:600;margin-bottom:4px;padding:0}
+.seg label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--mute);border-radius:4px;cursor:pointer;font-size:15px;background:var(--bg)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){border:2px solid var(--ink);font-weight:700}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}.sw.m{background:var(--m)}.sw.c{background:var(--c)}.sw.y{background:var(--y)}.sw.k{background:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.note{font-size:14px;min-height:20px}.note.ok{color:#1a7f3e}.note.err{color:var(--m)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.filters>*{flex:1 1 150px}
+.item{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:6px}
+.item .t{font-weight:700;font-size:17px;line-height:1.3}
+.item .x{white-space:pre-wrap;font-size:15px}
+.item .line{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.item .ans{border-left:3px solid var(--c);padding:4px 0 4px 12px;font-size:15px;white-space:pre-wrap}
+.item .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.item .ctl select{width:auto;min-height:34px;padding:4px 8px;font-size:14px}
+.item.done .t{text-decoration:line-through;color:var(--mute)}
+.empty{color:var(--mute);padding:16px 0}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px 40px}
+.ag section{border-top:2px solid var(--ink);padding-top:10px}
+.ag li{display:flex;gap:10px;justify-content:space-between;align-items:start}
+.ag ul{list-style:none;margin:0 0 10px;padding:0;font-size:15px}.ag li{padding:5px 0;border-bottom:1px solid var(--line)}
+.ag .lab{font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 2px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.head{grid-template-columns:96px minmax(0,1fr);}.bar,.meta{grid-column:1/-1}.pct{font-size:36px}.det{grid-template-columns:minmax(0,1fr);padding-left:0}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:background .5s}.row.flash{animation:fl 1.2s}@keyframes fl{from{background:light-dark(#fff3a6,#3a3300)}}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="hd">
+    <h1 id="title">Plugin-Cockpit Lohndruckerei</h1>
+    <p class="sync" id="sync"><span class="dot"></span>Verbinde mit den Daten …</p>
+  </div>
+  <div class="kpi" id="kpi">
+    <div><b>–</b><span>Gesamtfortschritt</span></div><div><b>–</b><span>offene Fragen</span></div>
+    <div><b>–</b><span>offene Meldungen</span></div><div><b>–</b><span>offene Fehler</span></div>
+  </div>
+  <div id="board" aria-live="polite"><p class="empty">Plugins werden geladen …</p></div>
+  <p class="small">Ein Feld im Streifen ist ein Schritt aus dem Fahrplan des Plugins: schwarz erledigt, magenta schraffiert der aktuelle, grau offen. Zeile anklicken für Details.</p>
+</div></header>
+
+<section class="band alt" id="melden"><div class="wrap grid2">
+  <div>
+    <h2>Melden</h2>
+    <form id="form" novalidate>
+      <fieldset class="seg" id="typ">
+        <legend>Was möchtest Du melden?</legend>
+        <label><input type="radio" name="typ" value="fehler" checked><span class="sw m"></span>Fehler</label>
+        <label><input type="radio" name="typ" value="idee"><span class="sw y"></span>Idee</label>
+        <label><input type="radio" name="typ" value="aenderung"><span class="sw c"></span>Änderung</label>
+        <label><input type="radio" name="typ" value="frage"><span class="sw k"></span>Frage</label>
+        <label><input type="radio" name="typ" value="antwort"><span class="sw k"></span>Antwort</label>
+      </fieldset>
+      <div class="two">
+        <label class="f">Plugin<select id="fPlugin"><option value="allgemein">Allgemein / mehrere</option></select></label>
+        <label class="f">Dringlichkeit<select id="fPrio"><option value="niedrig">niedrig</option><option value="normal" selected>normal</option><option value="hoch">hoch</option><option value="kritisch">kritisch – blockiert</option></select></label>
+      </div>
+      <label class="f">Kurz gesagt<input id="fTitel" maxlength="160" placeholder="z. B. Preis springt bei Menge 250 auf 0 €" required></label>
+      <label class="f"><span id="fTextLab">Was ist passiert? Wo, mit welchen Schritten?</span><textarea id="fText" maxlength="6000"></textarea></label>
+      <div class="ctl"><button class="btn" type="submit">Meldung speichern</button> <button class="btn ghost" type="button" id="fReset">Leeren</button></div>
+      <p class="note" id="fNote" role="status"></p>
+    </form>
+    <p class="small">Meldungen sind sofort für alle sichtbar, die dieses Cockpit öffnen, und werden von den Claude-Sitzungen der Plugins gelesen.</p>
+  </div>
+  <div>
+    <h2>Meldungen <span class="small" id="mCount"></span></h2>
+    <div class="filters">
+      <select id="qTyp" aria-label="Typ"><option value="">Alle Typen</option><option value="fehler">Fehler</option><option value="idee">Ideen</option><option value="aenderung">Änderungen</option><option value="frage">Fragen</option><option value="antwort">Antworten</option></select>
+      <select id="qPlugin" aria-label="Plugin"><option value="">Alle Plugins</option><option value="allgemein">Allgemein</option></select>
+      <select id="qStatus" aria-label="Status"><option value="offen">Offene</option><option value="">Alle</option><option value="neu">neu</option><option value="angenommen">angenommen</option><option value="in Arbeit">in Arbeit</option><option value="erledigt">erledigt</option><option value="abgelehnt">abgelehnt</option></select>
+      <input id="qText" type="search" placeholder="Suchen" aria-label="Suchen">
+    </div>
+    <div id="list"><p class="empty">Meldungen werden geladen …</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="agenda"><div class="wrap">
+  <h2>Offene Fragen und nächste Schritte</h2>
+  <p class="small">„Beantworten“ übernimmt die Frage ins Meldeformular, damit die Entscheidung bei der Plugin-Sitzung ankommt.</p>
+  <div class="ag" id="ag"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Fortschritt, Fahrpläne, Fragen und Commits stammen aus den Plugin-Repos und ihren Konzept-Dokumenten; eine Claude-Sitzung überträgt sie ins Cockpit (Zeitpunkt oben). Meldungen und Statuswechsel erscheinen bei allen Betrachtern ohne Neuladen.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYP={fehler:['Fehler','m'],idee:['Idee','y'],aenderung:['Änderung','c'],frage:['Frage','k'],antwort:['Antwort','k']};
+const STATUS=['neu','angenommen','in Arbeit','erledigt','abgelehnt'];
+const TEXTLAB={fehler:'Was ist passiert? Wo, mit welchen Schritten? Was hast Du erwartet?',idee:'Was soll möglich werden, und wem hilft es?',aenderung:'Was soll anders werden, und warum?',frage:'Deine Frage, mit Zusammenhang',antwort:'Deine Antwort oder Entscheidung'};
+let plugins=[],meld=[],sync=null,db=null,user=null,me=null,canWrite=true,canEdit=false,names={},bezug='';
+const open=new Set();const armed=new Set();
+const arr=v=>Array.isArray(v)?v:[];
+const isOpen=m=>m.status!=='erledigt'&&m.status!=='abgelehnt';
+const pName=id=>id==='allgemein'?'Allgemein':(plugins.find(p=>p.id===id)?.name||id);
+const num=v=>Number.isFinite(+v)?Math.max(0,Math.min(100,Math.round(+v))):0;
+const dt=s=>{const d=new Date(s);return isNaN(d)?'–':d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})};
+const dtt=s=>{const d=new Date(s);return isNaN(d)?'–':d.toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+const store={get(k){try{return JSON.parse(localStorage.getItem('cockpit.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('cockpit.'+k,JSON.stringify(v))}catch(e){}}};
+
+function kpi(){
+  const q=plugins.reduce((a,p)=>a+arr(p.fragen).length,0),om=meld.filter(isOpen),fe=om.filter(m=>m.typ==='fehler').length;
+  const avg=plugins.length?Math.round(plugins.reduce((a,p)=>a+num(p.fortschritt),0)/plugins.length):null;
+  const v=[avg==null?'–':avg+' %',plugins.length?q:'–',om.length,fe];
+  [...$('#kpi').children].forEach((d,i)=>{d.querySelector('b').textContent=v[i]});
+  $('#kpi').children[3].querySelector('b').style.color=fe?'var(--m)':'';
+}
+function board(){
+  const el=$('#board');
+  if(!plugins.length){el.innerHTML='<p class="empty">Noch keine Plugin-Daten übertragen. Eine Claude-Sitzung füllt das Cockpit aus den Repos.</p>';return}
+  el.innerHTML=plugins.map(p=>{
+    const ms=arr(p.meilensteine),cur=ms.findIndex(m=>!m.done),om=meld.filter(m=>m.plugin===p.id&&isOpen(m)),fe=om.filter(m=>m.typ==='fehler').length,on=open.has(p.id);
+    const bar=ms.length?ms.map((m,i)=>`<i class="${m.done?'d':i===cur?'n':''}" title="${esc((m.done?'erledigt: ':i===cur?'aktuell: ':'offen: ')+m.t)}"></i>`).join(''):`<i class="fill" style="width:${num(p.fortschritt)}%"></i><i></i>`;
+    return `<article class="row" data-id="${esc(p.id)}"><button class="head" aria-expanded="${on}">
+      <span class="pct">${num(p.fortschritt)}<small>%</small></span>
+      <span class="who"><b>${esc(p.name)}</b><span>${esc(p.rolle)}</span></span>
+      <span class="bar" aria-label="${ms.filter(m=>m.done).length} von ${ms.length} Schritten erledigt">${bar}</span>
+      <span class="meta"><b>${esc(p.phase)}</b><br>v${esc(p.version||'–')} · ${esc(p.commitAnzahl??'–')} Commits · zuletzt ${dt(p.letzterCommit)}
+        <span class="flags">${fe?`<span class="chip m">${fe} Fehler</span>`:''}${om.length-fe?`<span class="chip">${om.length-fe} Meldungen</span>`:''}${p.offeneAenderungen?`<span class="chip y">${esc(p.offeneAenderungen)} ungesichert</span>`:''}${p.branch!=null&&p.branch!=='main'?`<span class="chip">${esc(p.branch||'losgelöster Stand')}</span>`:''}</span></span>
+    </button>${on?det(p,ms,cur,om):''}</article>`}).join('');
+}
+function det(p,ms,cur,om){
+  return `<div class="det">
+    <div><h3>Fahrplan</h3><ol class="ms">${ms.map((m,i)=>`<li class="${m.done?'d':i===cur?'n':''}">${esc(m.t)}</li>`).join('')||'<li>kein Fahrplan hinterlegt</li>'}</ol>
+      <p class="small">${esc(p.basis)}</p></div>
+    <div><h3>Letzte Commits</h3><ul class="cm">${arr(p.commits).slice(0,6).map(c=>`<li><code>${esc(c.h)} ${esc(dt(c.d))}</code>${esc(c.s)}</li>`).join('')||'<li>keine</li>'}</ul></div>
+    <div><h3>Offene Meldungen</h3><ul>${om.slice(0,5).map(m=>`<li><span class="chip ${TYP[m.typ]?.[1]||''}">${esc(TYP[m.typ]?.[0]||m.typ)}</span> ${esc(m.titel)}</li>`).join('')||'<li class="small">keine</li>'}</ul>
+      <p><button class="btn s ghost" data-act="melden" data-p="${esc(p.id)}">Für ${esc(p.name)} melden</button> <button class="link" data-act="zeige" data-p="${esc(p.id)}">alle Meldungen</button></p></div>
+  </div>`;
+}
+function list(){
+  const t=$('#qTyp').value,pl=$('#qPlugin').value,st=$('#qStatus').value,q=$('#qText').value.trim().toLowerCase();
+  const rows=meld.filter(m=>(!t||m.typ===t)&&(!pl||m.plugin===pl)&&(st==='offen'?isOpen(m):!st||m.status===st)&&(!q||(m.titel+' '+m.text+' '+(m.antwort||'')).toLowerCase().includes(q)));
+  $('#mCount').textContent=rows.length+' von '+meld.length;
+  if(!rows.length){$('#list').innerHTML=`<p class="empty">${meld.length?'Keine Meldung passt zu den Filtern.':'Noch keine Meldungen. Die erste kannst Du links erfassen.'}</p>`;return}
+  $('#list').innerHTML=rows.map(m=>{const ty=TYP[m.typ]||[m.typ,''];const mine=me&&m.autor===me;
+    return `<div class="item${isOpen(m)?'':' done'}">
+      <div class="line"><span class="chip ${ty[1]}">${esc(ty[0])}</span>${m.prio==='hoch'||m.prio==='kritisch'?`<span class="chip m">${esc(m.prio)}</span>`:''}<b>${esc(pName(m.plugin))}</b><span>${esc(names[m.autor]||'jemand')} · ${dtt(m.erstellt)}</span></div>
+      <div class="t">${esc(m.titel)}</div>${m.text?`<div class="x">${esc(m.text)}</div>`:''}
+      ${m.bezug?`<div class="small">Bezug: ${esc(m.bezug)}</div>`:''}
+      ${m.antwort?`<div class="ans"><b>Rückmeldung:</b> ${esc(m.antwort)}</div>`:''}
+      <div class="ctl">${canWrite?`<select data-act="status" data-id="${esc(m.id)}" aria-label="Status">${STATUS.map(s=>`<option${s===m.status?' selected':''}>${s}</option>`).join('')}</select>`:`<span class="chip">${esc(m.status)}</span>`}
+        ${(mine||canEdit)?`<button class="btn s ghost" data-act="del" data-id="${esc(m.id)}">${armed.has(m.id)?'Wirklich löschen?':'Löschen'}</button>`:''}</div>
+    </div>`}).join('');
+}
+function agenda(){
+  const ps=plugins.filter(p=>arr(p.fragen).length||arr(p.naechste).length);
+  $('#ag').innerHTML=ps.map(p=>`<section><h3>${esc(p.name)}</h3>
+    ${arr(p.naechste).length?`<div class="lab">Nächste Schritte</div><ul>${arr(p.naechste).map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ul>`:''}
+    ${arr(p.fragen).length?`<div class="lab">Offene Fragen</div><ul>${arr(p.fragen).map((f,i)=>`<li><span>${esc(f)}</span><button class="link" data-act="antw" data-p="${esc(p.id)}" data-i="${i}">Beantworten</button></li>`).join('')}</ul>`:''}
+  </section>`).join('')||'<p class="empty">Keine offenen Fragen übertragen.</p>';
+}
+function opts(){
+  for(const id of ['#fPlugin','#qPlugin']){const s=$(id),v=s.dataset.want||s.value;delete s.dataset.want;const keep=[...s.options].slice(0,id==='#fPlugin'?1:2).map(o=>o.outerHTML).join('');
+    s.innerHTML=keep+plugins.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');s.value=[...s.options].some(o=>o.value===v)?v:s.options[0].value}
+}
+function syncLine(live,msg){
+  const el=$('#sync');
+  if(msg){el.innerHTML=`<span class="dot"></span><span class="warn">${esc(msg)}</span>`;return}
+  const z=sync?.zeit?new Date(sync.zeit):null,alt=z&&Date.now()-z>36e5*24;
+  el.innerHTML=`<span class="dot${live?' live':''}"></span>${live?'live':'nicht verbunden'} · Repo-Stand <b class="${alt?'warn':''}">${z?dtt(sync.zeit):'noch nicht übertragen'}</b>${alt?' (älter als 24 h)':''}`;
+}
+async function resolveNames(){
+  if(!user?.profiles)return;const ids=[...new Set(meld.map(m=>m.autor).filter(Boolean))].filter(i=>!(i in names));if(!ids.length)return;
+  try{const ps=await user.profiles(ids);for(const i of ids)names[i]=ps?.[i]?.name||'';list()}catch(e){}
+}
+function all(){kpi();board();list();agenda()}
+
+$('#board').addEventListener('click',e=>{
+  const a=e.target.closest('[data-act]');
+  if(a){const p=a.dataset.p;if(a.dataset.act==='melden'){prefill('fehler',p,'');}else{$('#qPlugin').value=p;$('#qStatus').value='';list();$('#melden').scrollIntoView({behavior:'smooth'})}return}
+  const h=e.target.closest('.head');if(!h)return;const id=h.parentElement.dataset.id;open.has(id)?open.delete(id):open.add(id);store.set('open',[...open]);board();
+});
+$('#ag').addEventListener('click',e=>{const a=e.target.closest('[data-act=antw]');if(!a)return;const p=plugins.find(x=>x.id===a.dataset.p);const f=arr(p?.fragen)[+a.dataset.i];if(f)prefill('antwort',p.id,f)});
+function prefill(typ,plugin,frage){
+  $(`#typ input[value="${typ}"]`).checked=true;$('#fPlugin').value=plugin;bezug=frage;
+  $('#fTitel').value=frage?('Antwort: '+frage).slice(0,160):'';typLab();draft();
+  $('#melden').scrollIntoView({behavior:'smooth'});setTimeout(()=>(frage?$('#fText'):$('#fTitel')).focus({preventScroll:true}),350);
+}
+const typ=()=>$('#typ input:checked').value;
+function typLab(){$('#fTextLab').textContent=TEXTLAB[typ()]}
+function draft(){store.set('draft',{typ:typ(),plugin:$('#fPlugin').value,prio:$('#fPrio').value,titel:$('#fTitel').value,text:$('#fText').value,bezug})}
+$('#form').addEventListener('input',()=>{typLab();draft()});
+$('#fReset').addEventListener('click',()=>{$('#fTitel').value='';$('#fText').value='';bezug='';$('#fNote').textContent='';draft()});
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();const n=$('#fNote');const titel=$('#fTitel').value.trim();
+  if(!titel){n.className='note err';n.textContent='Bitte kurz beschreiben, worum es geht.';$('#fTitel').focus();return}
+  if(!db){n.className='note err';n.textContent='Die Datenbank ist in dieser Ansicht nicht erreichbar – bitte im Cockpit auf claude.ai angemeldet öffnen.';return}
+  const doc={typ:typ(),plugin:$('#fPlugin').value,prio:$('#fPrio').value,titel,text:$('#fText').value.trim(),status:'neu',autor:me||'',erstellt:new Date().toISOString()};
+  if(bezug)doc.bezug=bezug;
+  n.className='note';n.textContent='Speichere …';
+  try{await db.collection('meldungen').add(doc);n.className='note ok';n.textContent='Gespeichert. Danke!';$('#fTitel').value='';$('#fText').value='';bezug='';draft()}
+  catch(err){n.className='note err';n.textContent=err?.code==='invalid_argument'?'Du kannst hier nur lesen – zum Melden braucht es mindestens die Freigabe „Mitwirkende“.':'Speichern fehlgeschlagen ('+(err?.code||'Fehler')+'). Bitte erneut versuchen.'}
+});
+for(const id of ['#qTyp','#qPlugin','#qStatus','#qText'])$(id).addEventListener('input',()=>{list();store.set('filter',{t:$('#qTyp').value,p:$('#qPlugin').value,s:$('#qStatus').value})});
+$('#list').addEventListener('change',async e=>{
+  const s=e.target.closest('[data-act=status]');if(!s||!db)return;s.disabled=true;
+  try{await db.collection('meldungen').doc(s.dataset.id).update({status:s.value,geaendert:new Date().toISOString()})}catch(err){s.disabled=false;$('#mCount').textContent='Status nicht gespeichert ('+(err?.code||'Fehler')+')'}
+});
+$('#list').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act=del]');if(!b||!db)return;const id=b.dataset.id;
+  if(!armed.has(id)){armed.add(id);list();setTimeout(()=>{armed.delete(id);list()},4000);return}
+  armed.delete(id);try{await db.collection('meldungen').doc(id).delete()}catch(err){$('#mCount').textContent='Löschen nicht möglich ('+(err?.code||'Fehler')+')'}
+});
+
+// gespeicherte Ansicht
+for(const id of store.get('open')||[])open.add(id);
+const fl=store.get('filter');if(fl){$('#qTyp').value=fl.t||'';$('#qStatus').value=fl.s??'offen';if(fl.p)$('#qPlugin').dataset.want=fl.p}
+const dr=store.get('draft');if(dr){const r=$(`#typ input[value="${dr.typ}"]`);if(r)r.checked=true;$('#fPrio').value=dr.prio||'normal';$('#fTitel').value=dr.titel||'';$('#fText').value=dr.text||'';bezug=dr.bezug||'';if(dr.plugin)$('#fPlugin').dataset.want=dr.plugin}
+typLab();
+
+(async()=>{
+  const timer=setTimeout(()=>syncLine(false,'Daten noch nicht erreichbar – Verbindung wird weiter versucht.'),10000);
+  try{db=await claude.use('db');user=await claude.use('user')}catch(e){}
+  if(!db){clearTimeout(timer);syncLine(false,'Datenbank in dieser Ansicht nicht verfügbar – bitte angemeldet auf claude.ai öffnen.');$('#board').innerHTML='<p class="empty">Keine Daten.</p>';$('#list').innerHTML='';return}
+  try{me=await user?.id?.()||null;canEdit=!!(await user?.canEdit?.());const w=await user?.can?.('data.write');if(w===false)canWrite=false}catch(e){}
+  if(!canWrite){$('#form').querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);$('#fNote').textContent='Nur-Lese-Zugriff: Melden braucht mindestens die Freigabe „Mitwirkende“.'}
+  let live=false;const ok=s=>{if(!s.metadata.fromCache){clearTimeout(timer);live=true}};
+  const fail=e=>{clearTimeout(timer);syncLine(false,'Verbindung unterbrochen ('+(e?.code||'Fehler')+'). Seite neu öffnen.')};
+  db.collection('plugins').orderBy('reihenfolge').onSnapshot(s=>{ok(s);const before=new Map(plugins.map(p=>[p.id,p.aktualisiert]));
+    plugins=s.docs.map(d=>({...d.data(),id:d.id}));opts();
+    all();syncLine(live);for(const p of plugins)if(before.size&&before.get(p.id)!==p.aktualisiert)document.querySelector(`.row[data-id="${CSS.escape(p.id)}"]`)?.classList.add('flash')},fail);
+  db.collection('meldungen').orderBy('erstellt','desc').limit(500).onSnapshot(s=>{ok(s);meld=s.docs.map(d=>({...d.data(),id:d.id}));all();resolveNames();syncLine(live)},fail);
+  db.doc('meta/sync').onSnapshot(s=>{ok(s);sync=s.exists?s.data():null;syncLine(live)},fail);
+})();
+}
+</script>
+</body>
+</html>

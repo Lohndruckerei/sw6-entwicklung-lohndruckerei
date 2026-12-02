@@ -7,3 +7,6 @@
 
 # SOM-Spiegel: Kopie des Produktivsystems mit Kundendaten, nie versionieren
 /docker/som-spiegel/daten/
+
+# Worktrees der Bereiche (Schema LD-DEV)
+.claude/worktrees/
