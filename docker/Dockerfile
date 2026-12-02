@@ -7,7 +7,7 @@
 # pdfcpu ist optional und kommt später, falls gebraucht.
 # Auf dem Produktivserver werden dieselben Pakete gebraucht.
 #
-# Bauen und starten (in WSL, in diesem Ordner):
+# Bauen und starten (auf LD-DEV, in diesem Ordner):
 #   docker compose build
 #   docker compose up -d
 # Shop und Datenbank liegen in den Volumes und bleiben beim Neuerstellen erhalten.
