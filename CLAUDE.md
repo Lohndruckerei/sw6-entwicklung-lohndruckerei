@@ -13,7 +13,7 @@ CLAUDE.md des jeweiligen Plugins.
 | `sw6-ordo/` | Plugin LdOrdo (Auftragsworkflow, Leitstand) | Lohndruckerei/sw6-ordo |
 | `sw6-proba/` | Plugin LdProba (Druckdaten-Prüfung, Freigabe) | Lohndruckerei/sw6-proba |
 | `sw6-opus/` | Plugin LdOpus (interne Produktion) | Lohndruckerei/sw6-opus |
-| `sw6-partnerportal/` | Partnerportal für Geschäftskunden (Konzeptphase, noch kein Plugin-Code) | Lohndruckerei/sw6-partnerportal |
+| `sw6-partnerportal/` | Plugin LdPartnerportal (Portal für Geschäftskunden) | Lohndruckerei/sw6-partnerportal |
 | `sw6-theme/` | Plugin LdTheme (Storefront-Theme, Optik wie dev.lohndruckerei.eu) | Lohndruckerei/sw6-theme |
 | `ld-admin-design/` | gemeinsames Admin-Design (Quelle, per `sync.sh` verteilt) | Lohndruckerei/sw6-backend-designsystem |
 | `docker/` | `docker-compose.yml`, `sw` (Shopware-Befehle mit Sperre) und `backups/` (DB-Dumps, nicht versioniert) | dieses Repo |
@@ -21,6 +21,35 @@ CLAUDE.md des jeweiligen Plugins.
 Jedes Plugin ist ein eigenes Git-Repository und wird für sich versioniert, installiert und
 aktualisiert. Dieses Oberverzeichnis versioniert nur CLAUDE.md, README.md und `docker/`.
 Spielereien und Tests gehören nach `~/projekte/sw6-tests` (Repo Lohndruckerei/sw6-tests), nicht hierher.
+
+## Ordner, Worktrees und Sitzungen (Schema, Pflicht)
+Seit 2026-12-02 läuft alles nur auf der VM **LD-DEV** (Benutzer `claude_ai`). WSL und Docker Desktop auf dem
+Windows-Rechner werden nicht mehr verwendet. Alle Projekte folgen demselben Schema:
+
+```
+~/projekte/
+├── sw6-entwicklung-lohndruckerei/   Shopware 6: dieses Repo (CLAUDE.md, docker/, cockpit/) + Plugin-Repos
+├── sw5-entwicklung/sw5-erechnung/   Shopware 5: Plugin E-Rechnung, Testsystem in testsystem/
+├── amazon-versandhelfer/            Node-App Versandhelfer
+└── _archiv/                         Altbestand, datiert (<was>-JJJJ-MM-TT); dort nicht arbeiten
+```
+Im Home-Ordner liegen keine Arbeitsordner, nur Konfiguration (`.claude`, `.ssh`, `ufw-setup.sh`).
+
+Je Projekt (Plugin, App):
+| Ebene | Ordner | Branch | Sitzung (Seitenleiste: Gruppe = Projekt) |
+|---|---|---|---|
+| Hauptordner | `<projekt>/` | `main` | **„<Projekt>-Entwicklung“** (Hauptsitzung): Doku, Version, Vertrag, Merges, Shop-Tests; vergibt den Hauptordner |
+| Bereich | `<projekt>/.claude/worktrees/<bereich>` | `<bereich>/<thema>` | „<Projekt> <Bereich>“, unter der Hauptsitzung eingehängt |
+
+- Bereiche heißen einheitlich `kern` (Datenmodell, Migrationen, Services, Store-/Admin-API, Events),
+  `arbeitsplatz` (Administration) und `frontend` (Storefront bzw. Portal). Weitere Bereiche nur nach Rücksprache.
+- Vertragsänderungen auf `contract/<thema>`, zuerst nach `main`. Keine Worktrees außerhalb von `.claude/worktrees/`.
+- Worktrees bestehen dauerhaft; die Sitzung eines Bereichs wird erst gestartet, wenn dort gearbeitet wird.
+- Der Container lädt nur die Hauptordner. Getestet wird dort: Die Hauptsitzung vergibt den Ordner („Hauptordner
+  belegt/frei“), getestet wird mit `git checkout --detach <commit>`, danach zurück auf `main`, `cache:clear`, leerer
+  `git status`. Ein belegter Hauptordner wird von niemand anderem angefasst.
+- Repo-Name auf GitHub = Ordnername (Lohndruckerei/<ordner>), Standard-Branch `main`.
+- Übergreifendes (VM, Docker, Cockpit, Shopware-Updates, Umzüge) macht die Sitzung „Umgebung LD-DEV“ in diesem Ordner.
 
 ## Docker-Umgebung
 - Läuft in der Ubuntu-VM **LD-DEV** (10.167.80.175) auf der Synology DS1618+; Zugriff per SSH als
