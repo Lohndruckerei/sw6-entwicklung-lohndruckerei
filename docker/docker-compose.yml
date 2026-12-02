@@ -6,9 +6,10 @@
 #
 # Neues Plugin: eine Zeile unter "volumes" ergänzen und `docker compose up -d` ausführen.
 # Shop- und Datenbankdaten liegen in den benannten Volumes und bleiben beim Neuerstellen
-# des Containers erhalten. Die Volume-Namen stammen aus der ersten Einrichtung
-# (Projekt "lohndruckerei-sw6-plugins") und sind deshalb fest eingetragen; sie werden
-# beim Umzug von Hand angelegt und sind darum als extern markiert.
+# des Containers erhalten. Die Volumes heißen wie das Compose-Projekt
+# (sw6-entwicklung-lohndruckerei_db/_shop), sind von Hand angelegt (2026-12-02 aus den alten
+# Volumes lohndruckerei-sw6-plugins_* kopiert) und darum als extern markiert.
+# Nach dem Kopieren startet MySQL beim ersten Mal evtl. zu langsam für Dockware: einfach erneut `up -d`.
 
 name: sw6-entwicklung-lohndruckerei
 
@@ -48,8 +49,8 @@ services:
 
 volumes:
   db:
-    name: lohndruckerei-sw6-plugins_db
+    name: sw6-entwicklung-lohndruckerei_db
     external: true
   shop:
-    name: lohndruckerei-sw6-plugins_shop
+    name: sw6-entwicklung-lohndruckerei_shop
     external: true

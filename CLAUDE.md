@@ -58,7 +58,7 @@ Je Projekt (Plugin, App):
   `docker/docker-compose.yml` (Compose-Projekt `sw6-entwicklung-lohndruckerei`).
 - Compose auf LD-DEV ausführen (`cd ~/projekte/sw6-entwicklung-lohndruckerei/docker && docker compose up -d`);
   die Plugin-Ordner sind relativ zur Compose-Datei eingebunden (`../sw6-…`).
-- Shop und Datenbank liegen in den Volumes `lohndruckerei-sw6-plugins_shop` und `…_db` und überstehen
+- Shop und Datenbank liegen in den Volumes `sw6-entwicklung-lohndruckerei_shop` und `…_db` und überstehen
   ein Neuerstellen des Containers. Vor größeren Eingriffen DB-Dump nach `docker/backups/`.
 - Neues Plugin: Ordner hier anlegen, Zeile unter `volumes` in der Compose-Datei ergänzen,
   `docker compose up -d`, dann `bin/console plugin:refresh`.
