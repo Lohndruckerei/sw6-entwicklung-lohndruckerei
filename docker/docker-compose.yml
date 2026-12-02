@@ -1,13 +1,14 @@
 # Lohndruckerei – gemeinsame Shopware-6-Entwicklungsumgebung für alle Plugins
 #
-# Start/Stopp (in WSL, in diesem Ordner):
+# Start/Stopp (auf LD-DEV, in diesem Ordner):
 #   docker compose up -d
 #   docker compose stop
 #
 # Neues Plugin: eine Zeile unter "volumes" ergänzen und `docker compose up -d` ausführen.
 # Shop- und Datenbankdaten liegen in den benannten Volumes und bleiben beim Neuerstellen
 # des Containers erhalten. Die Volume-Namen stammen aus der ersten Einrichtung
-# (Projekt "lohndruckerei-sw6-plugins") und sind deshalb fest eingetragen.
+# (Projekt "lohndruckerei-sw6-plugins") und sind deshalb fest eingetragen; sie werden
+# beim Umzug von Hand angelegt und sind darum als extern markiert.
 
 name: sw6-entwicklung-lohndruckerei
 
@@ -35,18 +36,20 @@ services:
     volumes:
       - db:/var/lib/mysql
       - shop:/var/www/html
-      # Plugins (Projektordner in WSL)
-      - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-mensura:/var/www/html/custom/plugins/LdMensura
-      - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-lieferlotse:/var/www/html/custom/plugins/LdLieferLotse
-      - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-vectura:/var/www/html/custom/plugins/LdVectura
-      - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-ordo:/var/www/html/custom/plugins/LdOrdo
-      - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-proba:/var/www/html/custom/plugins/LdProba
-      - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-opus:/var/www/html/custom/plugins/LdOpus
-      - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-theme:/var/www/html/custom/plugins/LdTheme
-      - /home/gugelm/projekte/sw6-entwicklung-lohndruckerei/sw6-partnerportal:/var/www/html/custom/plugins/LdPartnerportal
+      # Plugins (Projektordner, relativ zu dieser Datei)
+      - ../sw6-mensura:/var/www/html/custom/plugins/LdMensura
+      - ../sw6-lieferlotse:/var/www/html/custom/plugins/LdLieferLotse
+      - ../sw6-vectura:/var/www/html/custom/plugins/LdVectura
+      - ../sw6-ordo:/var/www/html/custom/plugins/LdOrdo
+      - ../sw6-proba:/var/www/html/custom/plugins/LdProba
+      - ../sw6-opus:/var/www/html/custom/plugins/LdOpus
+      - ../sw6-theme:/var/www/html/custom/plugins/LdTheme
+      - ../sw6-partnerportal:/var/www/html/custom/plugins/LdPartnerportal
 
 volumes:
   db:
     name: lohndruckerei-sw6-plugins_db
+    external: true
   shop:
     name: lohndruckerei-sw6-plugins_shop
+    external: true

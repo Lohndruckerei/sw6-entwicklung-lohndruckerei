@@ -23,7 +23,7 @@ cd docker
 docker compose up -d
 ```
 
-- Shop: http://localhost
-- Administration: http://localhost/admin
+- Shop: http://ld-dev.lan
+- Administration: http://ld-dev.lan/admin
 
 Details zu Aufbau, Container und Build stehen in [CLAUDE.md](CLAUDE.md).

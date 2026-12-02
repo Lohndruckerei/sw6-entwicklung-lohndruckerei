@@ -23,17 +23,20 @@ aktualisiert. Dieses Oberverzeichnis versioniert nur CLAUDE.md, README.md und `d
 Spielereien und Tests gehören nach `~/projekte/sw6-tests` (Repo Lohndruckerei/sw6-tests), nicht hierher.
 
 ## Docker-Umgebung
+- Läuft in der Ubuntu-VM **LD-DEV** (10.167.80.175) auf der Synology DS1618+; Zugriff per SSH als
+  `claude_ai`. Die Firewall lässt nur 10.167.80.0/24 und 10.167.60.0/24 herein (`~/ufw-setup.sh`).
 - Ein gemeinsamer Container `shopware` (Shopware 6.7, Dockware) für alle Plugins, definiert in
   `docker/docker-compose.yml` (Compose-Projekt `sw6-entwicklung-lohndruckerei`).
-- Compose immer in WSL ausführen (`cd ~/projekte/sw6-entwicklung-lohndruckerei/docker && docker compose up -d`),
-  weil die Mount-Pfade WSL-Pfade sind.
+- Compose auf LD-DEV ausführen (`cd ~/projekte/sw6-entwicklung-lohndruckerei/docker && docker compose up -d`);
+  die Plugin-Ordner sind relativ zur Compose-Datei eingebunden (`../sw6-…`).
 - Shop und Datenbank liegen in den Volumes `lohndruckerei-sw6-plugins_shop` und `…_db` und überstehen
   ein Neuerstellen des Containers. Vor größeren Eingriffen DB-Dump nach `docker/backups/`.
 - Neues Plugin: Ordner hier anlegen, Zeile unter `volumes` in der Compose-Datei ergänzen,
   `docker compose up -d`, dann `bin/console plugin:refresh`.
-- Shopware-Befehle **immer über `docker/sw`** (in WSL, Befehl läuft in `/var/www/html`):
+- Shopware-Befehle **immer über `docker/sw`** (auf LD-DEV, Befehl läuft in `/var/www/html`):
   `~/projekte/sw6-entwicklung-lohndruckerei/docker/sw bin/console …`
-- Shop: http://localhost · Administration: http://localhost/admin
+- Shop: http://ld-dev.lan · Administration: http://ld-dev.lan/admin
+  (unter Windows per `hosts`-Eintrag `10.167.80.175  ld-dev.lan`)
 
 ## Ein Container für alle: Sperre (Pflicht)
 Alle Plugin-Sitzungen teilen sich den Container. Laufen `cache:clear`, `theme:compile`, `assets:install`,
@@ -53,9 +56,9 @@ Alle Plugin-Sitzungen teilen sich den Container. Laufen `cache:clear`, `theme:co
   Plugins deshalb nur so bauen:
   `docker/sw "SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1 bin/build-administration.sh && bin/console assets:install && bin/console cache:clear"`.
   Storefront entsprechend `docker/sw "bin/build-storefront.sh && bin/console cache:clear"`.
-- Der Build läuft als www-data. Gehören Dateien in `<plugin>/src/Resources/public` dem WSL-Benutzer,
+- Der Build läuft als www-data. Gehören Dateien in `<plugin>/src/Resources/public` dem Benutzer `claude_ai`,
   schlägt er mit EACCES fehl → vorher `docker/sw -u root chmod -R a+rwX custom/plugins/<Plugin>/src/Resources/public`.
-- Umgekehrt gehören Build-Ergebnisse danach www-data; vor Branch-Wechseln in WSL
+- Umgekehrt gehören Build-Ergebnisse danach www-data; vor Branch-Wechseln
   `docker/sw -u root chown -R 1000:1000 custom/plugins/<Plugin>/src/Resources/public`.
 
 ## Ein Build baut alle Plugins (Pflicht)
@@ -71,7 +74,7 @@ egal auf welchem Stand der Ordner des anderen Plugins gerade steht. Deshalb:
   fragt vorher bei dessen Hauptsitzung an.
 
 ## Ressourcen schonen (Pflicht)
-WSL und Docker-VM teilen sich wenig Speicher und CPU mit allen parallelen Sitzungen. Ziel ist, schneller
+Die VM LD-DEV auf der NAS (Atom-CPU, begrenzter Speicher) teilt Speicher und CPU mit allen parallelen Sitzungen. Ziel ist, schneller
 ans Ergebnis zu kommen, ohne Abstriche bei Qualität und Gründlichkeit – nur ohne Leerlauf und Überlast. Deshalb:
 - Subagenten, Workflows und neue Sitzungen sind ohne Rückfrage erlaubt, aber maßvoll: höchstens zwei
   gleichzeitig, nacheinander statt breit aufgefächert; Kleines selbst erledigen. Suchen gezielt mit

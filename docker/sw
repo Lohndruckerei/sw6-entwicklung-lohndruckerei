@@ -5,7 +5,7 @@
 # plugin:* oder ein Build gleichzeitig, stoßen sie im Cache-Ordner zusammen. Dieses Skript nimmt dafür eine
 # gemeinsame Sperre im Container (flock); ein zweiter Aufruf wartet, bis der erste fertig ist.
 #
-# Aufruf (in WSL, aus jedem Ordner):
+# Aufruf (auf LD-DEV, aus jedem Ordner):
 #   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw bin/console cache:clear
 #   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw "bin/console plugin:refresh && bin/console plugin:update LdProba"
 #   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw "SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1 bin/build-administration.sh"
