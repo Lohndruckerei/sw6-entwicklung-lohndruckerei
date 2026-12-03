@@ -65,7 +65,7 @@ Je Projekt (Plugin, App):
 - Shopware-Befehle **immer über `docker/sw`** (auf LD-DEV, Befehl läuft in `/var/www/html`):
   `~/projekte/sw6-entwicklung-lohndruckerei/docker/sw bin/console …`
 - Shop-Mails: `MAILER_DSN=smtp://127.0.0.1:1025` in `/var/www/html/.env.local` (seit 2026-12-02, im Volume `_shop`);
-  alle Mails landen im MailCatcher des Containers (Oberfläche Port 1080, bisher nur im Container erreichbar).
+  alle Mails landen im MailCatcher des Containers, Oberfläche unter http://ld-dev.lan:1080 (seit 2026-12-03).
 - Shop: http://ld-dev.lan · Administration: http://ld-dev.lan/admin
   (unter Windows per `hosts`-Eintrag `10.167.80.175  ld-dev.lan`)
 
