@@ -94,10 +94,15 @@ Alle Plugin-Sitzungen teilen sich den Container. Laufen `cache:clear`, `theme:co
   Plugins deshalb nur so bauen:
   `docker/sw "SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1 bin/build-administration.sh && bin/console assets:install && bin/console cache:clear"`.
   Storefront entsprechend `docker/sw "bin/build-storefront.sh && bin/console cache:clear"`.
-- Der Build läuft als www-data. Gehören Dateien in `<plugin>/src/Resources/public` dem Benutzer `claude_ai`,
-  schlägt er mit EACCES fehl → vorher `docker/sw -u root chmod -R a+rwX custom/plugins/<Plugin>/src/Resources/public`.
-- Umgekehrt gehören Build-Ergebnisse danach www-data; vor Branch-Wechseln
-  `docker/sw -u root chown -R 1000:1000 custom/plugins/<Plugin>/src/Resources/public`.
+- **Rechte (seit 2026-12-03):** Der Build läuft als www-data und schreibt in die Build-Ordner **aller** Plugins.
+  Dafür teilen sich `claude_ai` (LD-DEV) und www-data (Container) die Gruppe GID 1000 („ldhost“ im Container,
+  legt `docker/sw` bei Bedarf an), `docker/sw` arbeitet mit `umask 002`, und alles unter `<plugin>/src/Resources`
+  gehört Gruppe 1000, ist gruppenschreibbar und hat setgid-Ordner. So kann jede Sitzung jederzeit bauen und
+  behält Git-Zugriff als `claude_ai`.
+  - **Kein `chmod`/`chown` mehr** auf Build-Ordner, weder auf eigene noch auf fremde; keine Build-Dateien per `chown`
+    „zurückgeben“.
+  - Bei EACCES oder nach einem neuen Plugin einmal `docker/rechte.sh` ausführen (setzt Gruppe und Rechte, ändert keine
+    Inhalte, Git merkt nichts). Builds immer über `docker/sw`, nie mit `docker exec` direkt (sonst fehlt `umask 002`).
 
 ## Ein Build baut alle Plugins (Pflicht)
 Ein Admin-Build (auch mit `SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1`) und ein Storefront-Build bauen **alle**

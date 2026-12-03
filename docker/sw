@@ -30,6 +30,16 @@ container=${SW_CONTAINER:-shopware}
 wait=${SW_LOCK_WAIT:-1800}
 cmd="$*"
 
+# Gemeinsame Gruppe: claude_ai (UID/GID 1000) auf LD-DEV und www-data/dockware im Container teilen sich GID 1000
+# („ldhost“). Zusammen mit umask 002 und setgid-Ordnern (docker/rechte.sh) kann jeder Build die Build-Ordner aller
+# Plugins schreiben, ohne fremde Ordner per chmod/chown zu öffnen. Nach einem Neuerstellen des Containers fehlt die
+# Gruppe; sie wird hier bei Bedarf wieder angelegt (schnell, ändert sonst nichts).
+docker exec -u root "$container" sh -c '
+    getent group 1000 >/dev/null || groupadd -g 1000 ldhost
+    for u in www-data dockware; do
+        id "$u" >/dev/null 2>&1 && ! id -G "$u" | tr " " "\n" | grep -qx 1000 && usermod -aG 1000 "$u"
+    done; true' || true
+
 # Der innere Befehl kommt als Argument, nicht im Skripttext: so sind Anführungszeichen im Befehl unkritisch.
 exec docker exec "${user[@]}" "$container" bash -c '
     lock=/tmp/lohndruckerei-shopware.lock
@@ -41,5 +51,6 @@ exec docker exec "${user[@]}" "$container" bash -c '
         flock -w "$2" 9 || { echo "sw: Sperre nach $2 s nicht frei, abgebrochen" >&2; exit 75; }
     fi
     cd /var/www/html
+    umask 002
     bash -c "$1"
 ' sw "$cmd" "$wait"
