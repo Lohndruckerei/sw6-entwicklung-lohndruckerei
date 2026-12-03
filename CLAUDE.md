@@ -69,6 +69,13 @@ Je Projekt (Plugin, App):
 - Shop: http://ld-dev.lan · Administration: http://ld-dev.lan/admin
   (unter Windows per `hosts`-Eintrag `10.167.80.175  ld-dev.lan`)
 
+## Zugänge zum Testsystem LD-DEV
+Sitzungen dürfen sich im Testsystem LD-DEV **ohne Rückfrage selbst anmelden** (Erlaubnis des Benutzers vom
+2026-12-03). Das gilt nur für dieses Testsystem, nie für Live-Shops oder das Produktivsystem.
+Die Zugangsdaten stehen nur lokal auf LD-DEV in `docker/zugaenge.md` (nicht versioniert, nie committen):
+
+@docker/zugaenge.md
+
 ## Ein Container für alle: Sperre (Pflicht)
 Alle Plugin-Sitzungen teilen sich den Container. Laufen `cache:clear`, `theme:compile`, `assets:install`,
 `plugin:*`, `database:migrate` oder ein Build gleichzeitig, stoßen sie im Cache zusammen (Fehler im Cache-Ordner,

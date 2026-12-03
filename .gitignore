@@ -10,3 +10,6 @@
 
 # Worktrees der Bereiche (Schema LD-DEV)
 .claude/worktrees/
+
+# Zugangsdaten des Testsystems: nur lokal
+/docker/zugaenge.md
