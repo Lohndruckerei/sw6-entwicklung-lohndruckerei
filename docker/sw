@@ -9,7 +9,7 @@
 #   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw bin/console cache:clear
 #   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw "bin/console plugin:refresh && bin/console plugin:update LdProba"
 #   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw "SHOPWARE_ADMIN_BUILD_ONLY_EXTENSIONS=1 bin/build-administration.sh"
-#   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw -u root chown -R 1000:1000 custom/plugins/LdProba/src/Resources/public
+#   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw -u root id   (als root; Build-Rechte nur über docker/rechte.sh)
 #
 # Der Befehl läuft in /var/www/html. Optionen und Umgebung:
 #   -u <benutzer>     als anderer Benutzer im Container (z. B. root), Vorgabe www-data
