@@ -84,7 +84,7 @@ Alle Plugin-Sitzungen teilen sich den Container. Laufen `cache:clear`, `theme:co
   Sperre (`flock` auf `/tmp/lohndruckerei-shopware.lock` im Container); ein zweiter Aufruf wartet, bis der erste fertig
   ist (höchstens `SW_LOCK_WAIT` Sekunden, Vorgabe 1800, danach Abbruch mit Code 75).
 - Mehrere Schritte, die zusammengehören, in **einem** Aufruf: `docker/sw "bin/console plugin:refresh && bin/console cache:clear"`.
-- Als root: `docker/sw -u root chown -R 1000:1000 custom/plugins/<Plugin>/src/Resources/public`.
+- Als root: `docker/sw -u root <Befehl>` (z. B. für `docker/rechte.sh`; Build-Ordner nie per chown/chmod umstellen).
 - Nur lesende Befehle (z. B. `bin/console system:config:get`, `mysql … SELECT`) und Shop-Testläufe brauchen die Sperre
   nicht. Wer einen Branch im Plugin-Ordner auscheckt, den der Container lädt, führt danach (und nach dem Zurückstellen)
   sofort `docker/sw bin/console cache:clear` aus.
