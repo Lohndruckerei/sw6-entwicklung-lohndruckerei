@@ -33,7 +33,9 @@ services:
       NODE_VERSION: "20"
       XDEBUG_ENABLED: "0"
       # Dockware-Cron: jede Minute scheduled-task:run und messenger:consume async/failed
-      # (LieferLotse-Inbox-Abruf, Indexierung) – ohne Admin-Fenster
+      # (LieferLotse-Inbox-Abruf, Indexierung) – ohne Admin-Fenster. Der Admin-Worker im Browser ist aus
+      # (config/packages/zz-lohndruckerei.yaml im Volume _shop), low_priority läuft über die async-Warteschlange
+      # (MESSENGER_TRANSPORT_LOW_PRIORITY_DSN in .env.local); sonst „Another worker is already running“ (F15, 2026-12-04).
       SW_TASKS_ENABLED: "1"
     volumes:
       - db:/var/lib/mysql

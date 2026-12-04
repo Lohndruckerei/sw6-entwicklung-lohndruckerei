@@ -41,7 +41,8 @@ docker exec -u root "$container" sh -c '
     done; true' || true
 
 # Der innere Befehl kommt als Argument, nicht im Skripttext: so sind Anführungszeichen im Befehl unkritisch.
-exec docker exec "${user[@]}" "$container" bash -c '
+rc=0
+docker exec "${user[@]}" "$container" bash -c '
     lock=/tmp/lohndruckerei-shopware.lock
     if [ ! -e "$lock" ]; then touch "$lock" 2>/dev/null && chmod 666 "$lock" 2>/dev/null || true; fi
     # nur lesend öffnen: in /tmp (Sticky-Bit) darf root eine Datei von www-data nicht anlegend öffnen
@@ -53,4 +54,11 @@ exec docker exec "${user[@]}" "$container" bash -c '
     cd /var/www/html
     umask 002
     bash -c "$1"
-' sw "$cmd" "$wait"
+' sw "$cmd" "$wait" || rc=$?
+
+# Nach einem erfolgreichen cache:clear die Storefront im Hintergrund aufwärmen (Befund I10), damit die nächsten
+# Seitenaufrufe nicht 5–8 s brauchen. Läuft außerhalb der Sperre, still und mit niedriger Priorität; aus mit SW_WARMUP=0.
+if [[ $rc -eq 0 && $cmd == *cache:clear* && ${SW_WARMUP:-1} != 0 ]]; then
+    nohup "$(dirname "$0")/aufwaermen.sh" --still >/dev/null 2>&1 &
+fi
+exit "$rc"
