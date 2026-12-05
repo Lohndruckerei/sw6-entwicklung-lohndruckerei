@@ -12,13 +12,15 @@
 #   ~/projekte/sw6-entwicklung-lohndruckerei/docker/sw -u root id   (als root; Build-Rechte nur über docker/rechte.sh)
 #
 # Der Befehl läuft in /var/www/html. Optionen und Umgebung:
-#   -u <benutzer>     als anderer Benutzer im Container (z. B. root), Vorgabe www-data
+#   -u <benutzer>     als anderer Benutzer im Container (z. B. root), Vorgabe www-data (immer mit -u, wegen Gruppe 1000)
 #   SW_LOCK_WAIT=<s>  höchstens so lange auf die Sperre warten (Vorgabe 1800), danach Abbruch mit Code 75
 #   SW_CONTAINER=<n>  anderer Containername (Vorgabe shopware)
 # Shop-Testläufe (run.py u. Ä.) brauchen die Sperre nicht; nur die Befehle oben, die Cache und Build anfassen.
 set -euo pipefail
 
-user=()
+# Immer ausdrücklich mit -u: ohne -u nimmt docker exec die Gruppen vom Containerstart, und da fehlt die erst danach
+# angelegte Gruppe 1000 („ldhost“) → EACCES im Build (2026-12-05, nach Neuerstellen des Containers).
+user=(-u www-data)
 if [[ ${1:-} == -u ]]; then
     [[ $# -ge 3 ]] || { echo "Aufruf: sw [-u benutzer] <Befehl …>" >&2; exit 2; }
     user=(-u "$2")
