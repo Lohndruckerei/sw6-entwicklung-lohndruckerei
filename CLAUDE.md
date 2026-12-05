@@ -14,6 +14,7 @@ CLAUDE.md des jeweiligen Plugins.
 | `sw6-proba/` | Plugin LdProba (Druckdaten-Prüfung, Freigabe) | Lohndruckerei/sw6-proba |
 | `sw6-opus/` | Plugin LdOpus (interne Produktion) | Lohndruckerei/sw6-opus |
 | `sw6-partnerportal/` | Plugin LdPartnerportal (Portal für Geschäftskunden) | Lohndruckerei/sw6-partnerportal |
+| `sw6-pecunia/` | Plugin LdPecunia (Zahlartzuschläge, Zahlungsbedingungen, Belege) | Lohndruckerei/sw6-pecunia |
 | `sw6-theme/` | Plugin LdTheme (Storefront-Theme, Optik wie dev.lohndruckerei.eu) | Lohndruckerei/sw6-theme |
 | `ld-admin-design/` | gemeinsames Admin-Design (Quelle, per `sync.sh` verteilt) | Lohndruckerei/sw6-backend-designsystem |
 | `docker/` | `docker-compose.yml`, `sw` (Shopware-Befehle mit Sperre) und `backups/` (DB-Dumps, nicht versioniert) | dieses Repo |

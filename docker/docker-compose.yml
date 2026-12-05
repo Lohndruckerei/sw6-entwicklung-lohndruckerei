@@ -49,6 +49,7 @@ services:
       - ../sw6-opus:/var/www/html/custom/plugins/LdOpus
       - ../sw6-theme:/var/www/html/custom/plugins/LdTheme
       - ../sw6-partnerportal:/var/www/html/custom/plugins/LdPartnerportal
+      - ../sw6-pecunia:/var/www/html/custom/plugins/LdPecunia
 
 volumes:
   db:
