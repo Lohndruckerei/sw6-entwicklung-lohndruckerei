@@ -21,6 +21,7 @@ services:
       dockerfile: Dockerfile
     image: lohndruckerei-sw6:2026-12-01-tools
     container_name: shopware
+    restart: unless-stopped   # nach einem Neustart der VM von selbst starten (Runde 18, umg-restart a)
     ports:
       - "80:80"
       - "3306:3306"
