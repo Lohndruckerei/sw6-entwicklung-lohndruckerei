@@ -51,6 +51,8 @@ services:
       - ../sw6-theme:/var/www/html/custom/plugins/LdTheme
       - ../sw6-partnerportal:/var/www/html/custom/plugins/LdPartnerportal
       - ../sw6-pecunia:/var/www/html/custom/plugins/LdPecunia
+      # PHP-Opcache passend zur Shopgröße (2026-12-06); bis zum nächsten Neuerstellen per docker cp eingespielt
+      - ./php/99-lohndruckerei.ini:/etc/php/8.3/fpm/conf.d/99-lohndruckerei.ini:ro
 
 volumes:
   db:
