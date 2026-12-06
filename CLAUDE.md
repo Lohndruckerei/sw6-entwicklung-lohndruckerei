@@ -46,6 +46,10 @@ Je Projekt (Plugin, App):
   `arbeitsplatz` (Administration) und `frontend` (Storefront bzw. Portal). Weitere Bereiche nur nach Rücksprache.
 - Vertragsänderungen auf `contract/<thema>`, zuerst nach `main`. Keine Worktrees außerhalb von `.claude/worktrees/`.
 - Worktrees bestehen dauerhaft; die Sitzung eines Bereichs wird erst gestartet, wenn dort gearbeitet wird.
+- **Bereichssitzungen starten (seit 2026-12-06):** immer mit `cwd` = fester Worktree
+  (`~/projekte/sw6-entwicklung-lohndruckerei/<plugin>/.claude/worktrees/<bereich>`) und `use_worktree: false`, nie mit einem
+  neuen Worktree der App. Vor dem Start im Worktree den passenden Branch `<bereich>/<thema>` auschecken bzw. anlegen.
+  Ein „Worktree folder“ in der SSH-Verbindung oder `worktree.location` in `~/.claude/settings.json` bleibt leer.
 - Der Container lädt nur die Hauptordner. Getestet wird dort: Die Hauptsitzung vergibt den Ordner („Hauptordner
   belegt/frei“), getestet wird mit `git checkout --detach <commit>`, danach zurück auf `main`, `cache:clear`, leerer
   `git status`. Ein belegter Hauptordner wird von niemand anderem angefasst.
