@@ -55,8 +55,15 @@ docker exec "${user[@]}" "$container" bash -c '
     fi
     cd /var/www/html
     umask 002
-    bash -c "$1"
-' sw "$cmd" "$wait" || rc=$?
+    bash -c "$1"; rc=$?
+    # Jeder andere Plugin-Stand legt einen eigenen Kernel-Cache-Ordner an (var/cache/prod_h…). Alte Ordner bleiben sonst
+    # liegen und machen cache:clear langsam (2026-12-06: 68 Ordner, 1,7 GB, cache:clear 8 min). Nach einem erfolgreichen
+    # cache:clear werden Ordner entfernt, die seit über einem Tag niemand benutzt hat – noch unter der Sperre.
+    if [ $rc -eq 0 ] && [ "$3" = 1 ]; then
+        find var/cache -maxdepth 1 \( -name "prod_h*" -o -name "dev_h*" \) -mmin +1440 -exec rm -rf {} + 2>/dev/null
+    fi
+    exit $rc
+' sw "$cmd" "$wait" "$([[ $cmd == *cache:clear* ]] && echo 1 || echo 0)" || rc=$?
 
 # Nach einem erfolgreichen cache:clear die Storefront im Hintergrund aufwärmen (Befund I10), damit die nächsten
 # Seitenaufrufe nicht 5–8 s brauchen. Läuft außerhalb der Sperre, still und mit niedriger Priorität; aus mit SW_WARMUP=0.
