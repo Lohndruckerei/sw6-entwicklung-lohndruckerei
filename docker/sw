@@ -15,7 +15,7 @@
 #   -u <benutzer>     als anderer Benutzer im Container (z. B. root), Vorgabe www-data (immer mit -u, wegen Gruppe 1000)
 #   SW_LOCK_WAIT=<s>  höchstens so lange auf die Sperre warten (Vorgabe 1800), danach Abbruch mit Code 75
 #   SW_CONTAINER=<n>  anderer Containername (Vorgabe shopware)
-#   --status          zeigt, ob die Sperre frei ist und welcher Befehl sie gerade hält (seit wann, aus welchem Ordner).
+#   --status          zeigt Auslastung (Ampel), belegte Hauptordner und ob die Sperre frei ist und welcher Befehl sie gerade hält (seit wann, aus welchem Ordner).
 #                     Vor einem Branch-Wechsel im Hauptordner aufrufen: Ist die Sperre belegt, wartet ein cache:clear
 #                     danach bis zu einigen Minuten, und so lange zeigt der Container auf fehlende Klassen (Pecunia, 2026-12-07).
 # Shop-Testläufe (run.py u. Ä.) brauchen die Sperre nicht; nur die Befehle oben, die Cache und Build anfassen.
@@ -25,6 +25,28 @@ set -euo pipefail
 # angelegte Gruppe 1000 („ldhost“) → EACCES im Build (2026-12-05, nach Neuerstellen des Containers).
 container=${SW_CONTAINER:-shopware}
 if [[ ${1:-} == --status ]]; then
+    # Auslastung der VM (4 Kerne): Ampel für neue Builds, Testläufe und Bereichssitzungen
+    read -r last _ < /proc/loadavg
+    frei=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
+    aktiv=$(ps -eo pcpu,args | awk '/ccd-cli/ && !/awk/ && $1 > 2 {n++} END {print n+0}')
+    alle=$(pgrep -fc ccd-cli || true)
+    ampel=grün
+    if awk "BEGIN{exit !($last > 12 || $frei < 800)}"; then ampel=rot
+    elif awk "BEGIN{exit !($last > 6 || $frei < 1500)}"; then ampel=gelb; fi
+    printf "Auslastung: %s (Last %s bei 4 Kernen, %s MB frei, Claude-Sitzungen: %s aktiv von %s)\n" "$ampel" "$last" "$frei" "$aktiv" "$alle"
+    case $ampel in
+        rot)  echo "  → nichts Neues starten (keine Bereichssitzung, kein Build, kein Testlauf); warten oder fertige Sitzungen archivieren" ;;
+        gelb) echo "  → nur Nötiges starten, Builds bündeln" ;;
+    esac
+    # Hauptordner: belegt = losgelöster HEAD oder anderer Branch als main
+    basis=$(cd "$(dirname "$0")/.." && pwd)
+    for p in "$basis"/sw6-* "$basis"/ld-admin-design; do
+        [[ -d $p/.git || -f $p/.git ]] || continue
+        b=$(git -C "$p" rev-parse --abbrev-ref HEAD 2>/dev/null)
+        n=$(git -C "$p" status --porcelain 2>/dev/null | wc -l)
+        if [[ $b != main ]]; then printf "  Hauptordner %-18s belegt (%s, %s)\n" "${p##*/}" "$([[ $b == HEAD ]] && echo "losgelöst bei $(git -C "$p" rev-parse --short HEAD)" || echo "$b")" "$n geänderte Dateien"
+        elif (( n > 0 )); then printf "  Hauptordner %-18s main, %s geänderte Dateien (gebaute Dateien? Sache der Plugin-Sitzung)\n" "${p##*/}" "$n"; fi
+    done
     docker exec "$container" sh -c '
         lock=/tmp/lohndruckerei-shopware.lock
         [ -e "$lock" ] || { echo "Sperre frei"; exit 0; }

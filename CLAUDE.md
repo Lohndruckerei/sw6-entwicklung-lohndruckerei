@@ -140,6 +140,24 @@ ans Ergebnis zu kommen, ohne Abstriche bei Qualität und Gründlichkeit – nur 
 - Sparsam heißt nicht karg: Ergebnisse trotzdem verständlich und grafisch aufbereiten (Tabellen,
   Diagramme, Übersichten), wo das dem Verständnis hilft.
 
+## Zusammenarbeit der Sitzungen (Pflicht, Benutzer 2026-12-07)
+Die VM hat 4 Kerne und 11 GB; jede offene Claude-Sitzung belegt rund 200–300 MB, auch wenn sie nichts tut.
+Am 2026-12-07 liefen 44 Sitzungsprozesse mit zusammen fast 10 GB, die VM stockte. Damit sich die Plugins nicht
+gegenseitig ausbremsen:
+- **Ampel vor jedem Start:** Vor einer neuen Bereichssitzung, einem Build, einem Shop-Testlauf oder einem Test im
+  Hauptordner `docker/sw --status` aufrufen. Es zeigt Auslastung (grün/gelb/rot), belegte Hauptordner und die Sperre.
+  **Rot:** nichts Neues starten, erst die laufende Arbeit beenden. **Gelb:** nur Nötiges, Builds bündeln.
+- **Je Plugin höchstens zwei gleichzeitig arbeitende Sitzungen** (Hauptsitzung mitgezählt). Weitere Bereiche
+  nacheinander, nicht parallel; was nicht eilt, wartet auf den nächsten freien Platz.
+- **Builds bündeln:** Ein Build baut alle Plugins. Wer bauen will und sieht, dass die Sperre gerade ein Build hält,
+  wartet ihn ab, statt einen zweiten einzureihen, und baut danach einmal für alle eigenen Änderungen.
+- **Hauptordner kurz belegen:** Test im Hauptordner (losgelöster Stand) zügig durchziehen und sofort auf `main`
+  zurückstellen; `--status` zeigt jedem, welcher Hauptordner gerade belegt ist. Ein belegter Ordner wird nicht angefasst.
+- **Keine Doppelarbeit:** Wer eine Schnittstelle eines anderen Plugins braucht, fragt dessen Hauptsitzung statt sie
+  selbst nachzubauen; Vertragsänderungen laufen über `contract/…` zuerst nach `main`.
+- **Fertige Sitzungen schließen:** Eine Bereichssitzung, deren Arbeit gemergt ist und deren Worktree sauber ist,
+  nicht offen herumstehen lassen; die Hauptsitzung meldet sie dem Benutzer zum Archivieren (Worktree bleibt).
+
 ## Gemeinsame Regeln
 - Admin-Design: siehe globale CLAUDE.md und `ld-admin-design/DESIGN.md`.
 - Plugins nur lose koppeln (Events, IDs ohne Fremdschlüssel); jedes Plugin muss allein lauffähig sein.
