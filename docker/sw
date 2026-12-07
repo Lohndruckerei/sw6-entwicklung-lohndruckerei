@@ -15,11 +15,24 @@
 #   -u <benutzer>     als anderer Benutzer im Container (z. B. root), Vorgabe www-data (immer mit -u, wegen Gruppe 1000)
 #   SW_LOCK_WAIT=<s>  höchstens so lange auf die Sperre warten (Vorgabe 1800), danach Abbruch mit Code 75
 #   SW_CONTAINER=<n>  anderer Containername (Vorgabe shopware)
+#   --status          zeigt, ob die Sperre frei ist und welcher Befehl sie gerade hält (seit wann, aus welchem Ordner).
+#                     Vor einem Branch-Wechsel im Hauptordner aufrufen: Ist die Sperre belegt, wartet ein cache:clear
+#                     danach bis zu einigen Minuten, und so lange zeigt der Container auf fehlende Klassen (Pecunia, 2026-12-07).
 # Shop-Testläufe (run.py u. Ä.) brauchen die Sperre nicht; nur die Befehle oben, die Cache und Build anfassen.
 set -euo pipefail
 
 # Immer ausdrücklich mit -u: ohne -u nimmt docker exec die Gruppen vom Containerstart, und da fehlt die erst danach
 # angelegte Gruppe 1000 („ldhost“) → EACCES im Build (2026-12-05, nach Neuerstellen des Containers).
+container=${SW_CONTAINER:-shopware}
+if [[ ${1:-} == --status ]]; then
+    docker exec "$container" sh -c '
+        lock=/tmp/lohndruckerei-shopware.lock
+        [ -e "$lock" ] || { echo "Sperre frei"; exit 0; }
+        exec 9<"$lock"
+        if flock -n 9; then echo "Sperre frei"; else echo "Sperre belegt:"; cat "$lock.info" 2>/dev/null || echo "(ohne Angaben)"; fi'
+    exit 0
+fi
+
 user=(-u www-data)
 if [[ ${1:-} == -u ]]; then
     [[ $# -ge 3 ]] || { echo "Aufruf: sw [-u benutzer] <Befehl …>" >&2; exit 2; }
@@ -28,7 +41,6 @@ if [[ ${1:-} == -u ]]; then
 fi
 [[ $# -gt 0 ]] || { echo "Aufruf: sw [-u benutzer] <Befehl …>" >&2; exit 2; }
 
-container=${SW_CONTAINER:-shopware}
 wait=${SW_LOCK_WAIT:-1800}
 cmd="$*"
 
@@ -53,9 +65,12 @@ docker exec "${user[@]}" "$container" bash -c '
         echo "sw: warte auf die Sperre, im Container läuft gerade ein anderer Befehl …" >&2
         flock -w "$2" 9 || { echo "sw: Sperre nach $2 s nicht frei, abgebrochen" >&2; exit 75; }
     fi
+    # Wer die Sperre hält, für „sw --status“ (Befehl, Beginn, Ordner der aufrufenden Sitzung)
+    printf "  Befehl: %s\n  seit:   %s\n  aus:    %s\n" "$1" "$(date +%H:%M:%S)" "$4" > "$lock.info" 2>/dev/null && chmod 666 "$lock.info" 2>/dev/null || true
     cd /var/www/html
     umask 002
     bash -c "$1"; rc=$?
+    : > "$lock.info" 2>/dev/null || true
     # Jeder andere Plugin-Stand legt einen eigenen Kernel-Cache-Ordner an (var/cache/prod_h…). Alte Ordner bleiben sonst
     # liegen und machen cache:clear langsam (2026-12-06: 68 Ordner, 1,7 GB, cache:clear 8 min). Nach einem erfolgreichen
     # cache:clear werden Ordner entfernt, die seit über einem Tag niemand benutzt hat – noch unter der Sperre.
@@ -63,7 +78,7 @@ docker exec "${user[@]}" "$container" bash -c '
         find var/cache -maxdepth 1 \( -name "prod_h*" -o -name "dev_h*" \) -mmin +1440 -exec rm -rf {} + 2>/dev/null
     fi
     exit $rc
-' sw "$cmd" "$wait" "$([[ $cmd == *cache:clear* ]] && echo 1 || echo 0)" || rc=$?
+' sw "$cmd" "$wait" "$([[ $cmd == *cache:clear* ]] && echo 1 || echo 0)" "${PWD/#$HOME\/projekte\//}" || rc=$?
 
 # Nach einem erfolgreichen cache:clear die Storefront im Hintergrund aufwärmen (Befund I10), damit die nächsten
 # Seitenaufrufe nicht 5–8 s brauchen. Läuft außerhalb der Sperre, still und mit niedriger Priorität; aus mit SW_WARMUP=0.
