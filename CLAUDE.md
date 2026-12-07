@@ -144,3 +144,10 @@ ans Ergebnis zu kommen, ohne Abstriche bei Qualität und Gründlichkeit – nur 
 - Admin-Design: siehe globale CLAUDE.md und `ld-admin-design/DESIGN.md`.
 - Plugins nur lose koppeln (Events, IDs ohne Fremdschlüssel); jedes Plugin muss allein lauffähig sein.
 - Git: je Plugin-Repo committen und pushen nach den Regeln in dessen CLAUDE.md; nie force-pushen.
+- **Merges und Pushes ohne Rückfrage (Benutzer, 2026-12-07):** Merges nach `main` und Pushes laufen ohne Rückfrage, wenn
+  die Tests grün sind, der Shop-Test ok ist und keine Vertragsänderung dabei ist. **Vertragsänderungen** (`contract/…`,
+  neue Vertragsversion) und **neue Plugin-Versionen** (Versionsnummer, Release) weiter nur mit Freigabe des Benutzers.
+  Diese Regel geht strengeren Push-/Merge-Regeln in den Plugin-CLAUDE.md vor. Danach kurz melden, was gemergt bzw.
+  gepusht wurde (Commit-Hash). Die Regeln zum Hauptordner (belegt/frei, Sperre prüfen) gelten unverändert.
+- **Fragen an den Benutzer** gehören verständlich aufbereitet in den Fragenkatalog: Hintergrund in Alltagssprache, was
+  die Entscheidung bewirkt, Optionen a/b/c mit Folgen und eine Empfehlung; Fachbegriffe nur mit kurzer Erklärung.
