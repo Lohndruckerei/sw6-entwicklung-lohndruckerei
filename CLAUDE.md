@@ -93,6 +93,10 @@ Alle Plugin-Sitzungen teilen sich den Container. Laufen `cache:clear`, `theme:co
 - Nur lesende Befehle (z. B. `bin/console system:config:get`, `mysql … SELECT`) und Shop-Testläufe brauchen die Sperre
   nicht. Wer einen Branch im Plugin-Ordner auscheckt, den der Container lädt, führt danach (und nach dem Zurückstellen)
   sofort `docker/sw bin/console cache:clear` aus.
+- **Vor jedem `git checkout` im Hauptordner** (Branch-Wechsel, `--detach` zum Testen, Zurückstellen auf `main`) zuerst
+  `docker/sw --status` aufrufen und nur bei „Sperre frei“ wechseln, danach sofort `docker/sw bin/console cache:clear`.
+  Ist die Sperre belegt, warten und erneut prüfen: Sonst wartet das `cache:clear` minutenlang auf die Sperre, und so lange
+  zeigt der Container auf fehlende Klassen (Runde 26, umg-26-1 a).
 
 ## Bauen im Container
 - Die Docker-VM hat wenig Arbeitsspeicher; der volle Admin-Build läuft dann in den Speicher-Engpass.
