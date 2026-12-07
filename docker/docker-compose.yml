@@ -53,6 +53,8 @@ services:
       - ../sw6-pecunia:/var/www/html/custom/plugins/LdPecunia
       # PHP-Opcache passend zur Shopgröße (2026-12-06); bis zum nächsten Neuerstellen per docker cp eingespielt
       - ./php/99-lohndruckerei.ini:/etc/php/8.3/fpm/conf.d/99-lohndruckerei.ini:ro
+      # Browser-Cache für versionierte statische Dateien (2026-12-07)
+      - ./apache/zz-lohndruckerei.conf:/etc/apache2/conf-enabled/zz-lohndruckerei.conf:ro
 
 volumes:
   db:
