@@ -69,6 +69,10 @@ Je Projekt (Plugin, App):
   `docker compose up -d`, dann `bin/console plugin:refresh`.
 - Shopware-Befehle **immer über `docker/sw`** (auf LD-DEV, Befehl läuft in `/var/www/html`):
   `~/projekte/sw6-entwicklung-lohndruckerei/docker/sw bin/console …`
+- MySQL nur fürs Testsystem schneller (wart-30-4 a, seit 2026-12-07): `SET PERSIST` in `mysqld-auto.cnf` im Volume `_db`
+  (übersteht Neuerstellen): `innodb_flush_log_at_trx_commit=2`, `sync_binlog=0`, Buffer Pool 512 MB, Slow-Log dauerhaft
+  ab 2 s in `/var/lib/mysql/slow.log`. **Für den Live-Shop nie übernehmen.** Zurück: `RESET PERSIST` + Neustart. Dump davor:
+  `backups/vor-mysql-tuning-2026-12-07-2323.sql.gz`.
 - Shop-Mails: `MAILER_DSN=smtp://127.0.0.1:1025` in `/var/www/html/.env.local` (seit 2026-12-02, im Volume `_shop`);
   alle Mails landen im MailCatcher des Containers, Oberfläche unter http://ld-dev.lan:1080 (seit 2026-12-03).
 - Shop: http://ld-dev.lan · Administration: http://ld-dev.lan/admin
