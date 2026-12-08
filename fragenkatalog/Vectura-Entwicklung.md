@@ -399,3 +399,12 @@ Der Countdown im Shop und das Verschieben von Terminen durch Ordo folgen danach.
 Keine.
 
 *Antwort des Benutzers (08.12.2026):* vec-33-1 **b**. Erst werden die sechs offenen Fragen aus TERMINE.md §8 geklärt, dann wird gebaut. Meine Notiz „a“ war ein Lesefehler („starteb“ = „starte b“), korrigiert. Die Kern-Sitzung ist angehalten.
+*Antworten zu vec-33-1 b (direkt in der Sitzung, 08.12.2026):*
+- **Annahmeschluss:** 11:30 Uhr, bei 0,5 Arbeitstagen 11:00 Uhr. Bestellung und Druckdaten müssen beide bis dahin da sein.
+- **Produktionszeiten:** Vectura legt Beispielwerte an, die echten Werte pflegst du selbst.
+- **Samstag:** weder Produktions- noch Zustelltag.
+- **Unterschiedliche Produktionszeiten:** Positionen gehen immer getrennt raus, mit eigener Versandpauschale je Position (Idee; Ausgestaltung in den Tarifen später mit Rückfrage).
+- **Verschobener Termin:** Der Kunde wird nur informiert.
+- **Feiertage:** Es zählen nur die am Produktionsort.
+
+Die Antworten stehen in TERMINE.md §8 (main).
