@@ -358,3 +358,7 @@ Keine.
   - Was es nicht bewirkt: Der Name bringt keine Tarife und keine Sendungsverfolgung mit.
   - Umsetzung: kern/carrier-name dac4833 und arbeitsplatz/carrier-farben 39a386b, dazu die Carrier-Farben aus Admin-Design 1.8.2.
   - Für die neue Plugin-Version brauche ich deine Freigabe.
+- *Nachtrag 08.12.2026:*
+  - **v0.18.0** ist freigegeben und gepusht (main 2a8fc6d).
+  - **Ordo** schickt `carrierName` mit (Ordo main 6409124, Vertrag 1.12).
+  - **V3 ist bei Ordo live:** Eine Vectura-Sendung schaltet die Lieferanten-Positionen auf „Komplett versendet“. Getestet an Bestellung 10006, die Testsendung `shoptest-v3:01a1efee` bleibt dort liegen.
