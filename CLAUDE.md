@@ -162,6 +162,24 @@ gegenseitig ausbremsen:
 - **Fertige Sitzungen schließen:** Eine Bereichssitzung, deren Arbeit gemergt ist und deren Worktree sauber ist,
   nicht offen herumstehen lassen; die Hauptsitzung meldet sie dem Benutzer zum Archivieren (Worktree bleibt).
 
+## Wochenkontingent schonen (Pflicht, Benutzer 2026-12-08)
+Alle Sitzungen teilen sich ein Wochenkontingent. Jeder Durchlauf einer Sitzung liest ihren ganzen Verlauf neu; lange
+Sitzungen, die oft geweckt werden, verbrauchen am meisten. Ziel: gleiche Qualität, weniger Leerlauf. Deshalb:
+- **Nachrichten an andere Sitzungen sparsam:** Jede Nachricht weckt die Empfängerin für einen ganzen Durchlauf.
+  Nur schreiben, wenn die Empfängerin etwas tun oder wissen muss, mehrere Punkte in **einer** Nachricht. Erhaltene
+  Infos nicht quittieren, keine „Danke/verstanden“-Antworten, keine Rundschreiben an alle (Regeln für alle stehen hier).
+- **Fragen nicht abfragen lassen:** Nicht eilige Fragen trägt jede Sitzung selbst in ihre Datei
+  `fragenkatalog/<Plugin>-Entwicklung.md` ein (Abschnitt „Offene Fragen“). Der Fragebogen liest die Dateien, statt alle
+  Sitzungen anzuschreiben, und schreibt beim Verteilen nur die Sitzungen an, die eine Antwort bekommen.
+- **Passendes Modell:** Subagenten für Suchen, Lesen, Prüfläufe und Zusammenfassen mit `model: "sonnet"` (einfaches
+  Suchen `haiku`). Opus nur für Entwurf, Code mit Tragweite und Reviews.
+- **Neues Thema, frische Sitzung:** Eine neue Aufgabe in einer frischen Bereichssitzung mit kurzem Auftrag beginnen,
+  nicht in einer alten mit langem Verlauf weiterführen. Fertige Bereichssitzungen sofort archivieren.
+- **Lesen statt Bilder:** Text, `grep` und Teil-Lesen statt ganzer Dateien; im Browser Text statt Screenshots.
+- **Kein Warten im Durchlauf:** keine Abfrageschleifen; auf Builds und Sperre im Hintergrund warten.
+- Umgebung LD-DEV schaut täglich auf den Verbrauch und zeigt ihn auf der Statusseite. Liegt er über Plan
+  (mehr Prozent verbraucht als Prozent der Woche vergangen), arbeiten alle nur am Nötigen für die Testphase.
+
 ## Gemeinsame Regeln
 - Admin-Design: siehe globale CLAUDE.md und `ld-admin-design/DESIGN.md`.
 - Plugins nur lose koppeln (Events, IDs ohne Fremdschlüssel); jedes Plugin muss allein lauffähig sein.
