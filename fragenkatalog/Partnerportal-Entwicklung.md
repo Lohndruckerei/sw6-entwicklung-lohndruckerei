@@ -225,8 +225,10 @@ Für jeden Teil schreibe ich zuerst die Beschreibung der Schnittstelle (den „V
 
 **Empfehlung:** a).
 
+**Antwort (08.12.2026): a)** Vertragssatz angepasst (`main` dc033ef, gepusht).
+
 ## Direkt bei dir (Runde 34)
-- **Frontend-Sitzung Stufe 4a/4b starten:** Die App ließ heute keine weitere Sitzung zu. Entweder sagst du mir in der Sitzung „Partnerportal-Entwicklung“ „erneut versuchen“, oder du startest sie selbst im Ordner `sw6-partnerportal/.claude/worktrees/frontend`; der Auftrag zum Einfügen liegt bereit (ich nenne dir den Pfad).
+- **Erledigt (08.12.2026), gestartet.** ~~Frontend-Sitzung Stufe 4a/4b starten:~~ Die App ließ heute keine weitere Sitzung zu. Entweder sagst du mir in der Sitzung „Partnerportal-Entwicklung“ „erneut versuchen“, oder du startest sie selbst im Ordner `sw6-partnerportal/.claude/worktrees/frontend`; der Auftrag zum Einfügen liegt bereit (ich nenne dir den Pfad).
 - Die fertige Sitzung „Partnerportal Kern: Stufe 4a/4b Benutzer & Rechte“ archivieren.
 
 ## Für Stufe 3 vorgemerkt
