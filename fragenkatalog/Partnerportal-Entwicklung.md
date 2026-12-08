@@ -213,7 +213,7 @@ Für jeden Teil schreibe ich zuerst die Beschreibung der Schnittstelle (den „V
 
 **Empfehlung:** a). Klein, sofort baubar, und die Vertragsentwürfe für Reklamationen kann ich währenddessen schon schreiben.
 
-**Antwort (08.12.2026): a)** Vertrag 0.10 (Entwurf, 11.11 Liefertermin) liegt auf `main` 61323b5 und wartet auf deine Freigabe in der Sitzung.
+**Antwort (08.12.2026): a)** Vertrag 0.10 (Entwurf, 11.11 Liefertermin) liegt auf `main` 61323b5, von dir freigegeben (`main` 5548734). Die Kern-Sitzung 3e startet, sobald das Frontend 4a/4b fertig ist.
 
 ### pp-34-2: Gesperrter Mitarbeiter – Satz im Vertrag anpassen?
 **Hintergrund:** Sperrt der Inhaber einen Mitarbeiter, während dieser gerade im Portal angemeldet ist, meldet Shopware ihn selbst sofort ab. Das Portal bekommt deshalb „nicht angemeldet“ statt der geplanten Meldung „gesperrt“. Für den Mitarbeiter ist das Ergebnis gleich: Er landet auf der Anmeldeseite und kann sich nicht mehr anmelden.
