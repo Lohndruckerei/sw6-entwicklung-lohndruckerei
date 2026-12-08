@@ -1,6 +1,6 @@
 # Partnerportal-Entwicklung – offene Fragen und Freigaben
 
-**Stand (08.12.2026, abends):** `main` d1ee6a1 (Stufe 4a/4b Benutzer & Rechte **fertig**, Backend und Frontend, von dir im Browser getestet; Vertrag 0.10 Liefertermin freigegeben), gepusht: **ja** · Hauptordner frei: ja (sauber auf `main`) · Kern-Sitzung 3e Liefertermin arbeitet · Sitzungen Kern 4a/4b und Frontend 4a/4b fertig, zum Archivieren.
+**Stand (08.12.2026, abends):** `main` 30a1534 (Stufe 4a/4b Benutzer & Rechte und 3e Liefertermin **fertig**, beide von dir im Browser getestet), gepusht: **ja** · Hauptordner frei: ja (sauber auf `main`) · keine Bereichssitzung in Arbeit; Frontend 3e fertig, zum Archivieren · Nächstes: Reklamationen.
 
 ## Erledigt (Runde 3)
 - **pp-kpi:** Die Kennzahl „Wartet auf Sie“ zählt jetzt Positionen (104e12c, 192 Tests grün). Im Shop zeigen Kennzahl und Liste beide 3.
