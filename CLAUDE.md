@@ -37,11 +37,14 @@ Windows-Rechner werden nicht mehr verwendet. Alle Projekte folgen demselben Sche
 Im Home-Ordner liegen keine Arbeitsordner, nur Konfiguration (`.claude`, `.ssh`, `ufw-setup.sh`).
 
 Je Projekt (Plugin, App):
-| Ebene | Ordner | Branch | Sitzung (Seitenleiste: Gruppe = Projekt) |
+| Ebene | Ordner | Branch | Sitzung |
 |---|---|---|---|
 | Hauptordner | `<projekt>/` | `main` | **„<Projekt>-Entwicklung“** (Hauptsitzung): Doku, Version, Vertrag, Merges, Shop-Tests; vergibt den Hauptordner |
 | Bereich | `<projekt>/.claude/worktrees/<bereich>` | `<bereich>/<thema>` | „<Projekt> <Bereich>“, unter der Hauptsitzung eingehängt |
 
+- **Seitenleiste (seit 2026-12-08):** drei Abschnitte `SW6`, `SW5`, `Amazon`; darin nur die Hauptsitzungen
+  (bei SW6 auch „Umgebung LD-DEV“). Nebensitzungen hängt die App unter die Sitzung, die sie gestartet hat; deshalb startet
+  die Hauptsitzung ihre Bereichssitzungen selbst. Von Hand gestartete Sitzungen verschiebt Umgebung in den passenden Abschnitt.
 - Bereiche heißen einheitlich `kern` (Datenmodell, Migrationen, Services, Store-/Admin-API, Events),
   `arbeitsplatz` (Administration) und `frontend` (Storefront bzw. Portal). Weitere Bereiche nur nach Rücksprache.
 - Vertragsänderungen auf `contract/<thema>`, zuerst nach `main`. Keine Worktrees außerhalb von `.claude/worktrees/`.
