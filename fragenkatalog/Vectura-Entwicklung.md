@@ -408,3 +408,5 @@ Keine.
 - **Feiertage:** Es zählen nur die am Produktionsort.
 
 Die Antworten stehen in TERMINE.md §8 (main).
+
+*Freigabe des Benutzers (08.12.2026):* Vertrag `termine.md` freigegeben, als **v0.19.0** gemergt (Vectura main 68321e9). Partnerportal und Mensura sind informiert. Offen: Mensura-Werte ohne Profil, Laufzeiten Österreich, Admin-Oberfläche (Bereich Arbeitsplatz), Versandpauschale je Position.
