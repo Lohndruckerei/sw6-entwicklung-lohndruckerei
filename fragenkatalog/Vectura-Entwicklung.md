@@ -368,3 +368,32 @@ Keine.
 
 ## Direkt bei dir (Runde 32)
 Keine. Aus Runde 31 ist alles erledigt: v0.17.1 am 07.12. vergeben. Seit Runde 31 erledigt: carrierName (Vertrag und Umsetzung) und v0.18.0, beides am 08.12.
+
+## Fragen an dich (Runde 33)
+**vec-33-1 Wann baut Vectura das Modul „Termine“ (Liefertermin und Countdown)?**
+
+*Hintergrund:* Im Shop soll der Kunde zu jeder Produktionszeit sehen, wann die Ware wahrscheinlich ankommt. Dazu kommt ein Countdown: „Bestellung und Druckdaten bis 11:30 Uhr, dann Lieferung am …“. Dass Vectura das baut, hast du schon entschieden (docs/TERMINE.md). Gebaut ist davon noch nichts. Das Partnerportal wartet darauf, für Schritt 3e (Liefertermin im Portal).
+
+*Was die Entscheidung bewirkt:* Sie legt fest, ob ich jetzt anfange und mit welchen Annahmen. Der erste Schritt umfasst:
+- den Kalender mit Arbeitstagen und Feiertagen,
+- die Produktionszeiten je Lieferant bzw. für die interne Produktion,
+- die Terminberechnung,
+- eine Schnittstelle (Store-API), über die Shop, Portal und Konfigurator den Termin abfragen.
+
+Der Countdown im Shop und das Verschieben von Terminen durch Ordo folgen danach.
+
+- **a) Jetzt starten, mit meinen Vorschlägen für die offenen Punkte.** Alle sind später in der Administration änderbar:
+  - **Annahmeschluss** (Uhrzeit, bis zu der Bestellung *und* vollständige Druckdaten da sein müssen, damit der Tag als erster Produktionstag zählt): 11:30 Uhr, bei 0,5 Arbeitstagen 11:00 Uhr.
+  - **Samstag:** weder Produktions- noch Zustelltag.
+  - **Positionen mit unterschiedlicher Produktionszeit:** Sie gehen gemeinsam zum spätesten Termin raus, eine Teillieferung gibt es nicht automatisch.
+  - **Feiertage:** Es zählen die Feiertage am Ort der Produktion. Die Feiertage am Zielort kommen später.
+  - **Produktionszeiten je Lieferant:** Ich lege sie als Beispiel an, du pflegst die echten Werte in der Administration.
+
+  *Folge:* Das Partnerportal kann Schritt 3e bald angehen. Kunden-Zustimmung bei einem verschobenen Termin kommt erst mit Ordo.
+- **b) Erst die sechs offenen Fragen aus TERMINE.md einzeln mit dir klären, dann starten.** *Folge:* genauer, aber das Partnerportal wartet eine Runde länger.
+- **c) Später.** *Folge:* Das Partnerportal bleibt bei 3e stehen, im Shop gibt es weiter nur Mensuras Hinweis zum Annahmeschluss.
+
+**Empfehlung: a.** Die Vorschläge sind die üblichen Werte im Druck, und jeder lässt sich ohne neue Version umstellen.
+
+## Direkt bei dir (Runde 33)
+Keine.
