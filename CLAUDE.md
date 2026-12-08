@@ -171,5 +171,17 @@ gegenseitig ausbremsen:
   neue Vertragsversion) und **neue Plugin-Versionen** (Versionsnummer, Release) weiter nur mit Freigabe des Benutzers.
   Diese Regel geht strengeren Push-/Merge-Regeln in den Plugin-CLAUDE.md vor. Danach kurz melden, was gemergt bzw.
   gepusht wurde (Commit-Hash). Die Regeln zum Hauptordner (belegt/frei, Sperre prüfen) gelten unverändert.
-- **Fragen an den Benutzer** gehören verständlich aufbereitet in den Fragenkatalog: Hintergrund in Alltagssprache, was
-  die Entscheidung bewirkt, Optionen a/b/c mit Folgen und eine Empfehlung; Fachbegriffe nur mit kurzer Erklärung.
+- **Fragen an den Benutzer** immer verständlich aufbereitet: Hintergrund in Alltagssprache, was die Entscheidung
+  bewirkt, Optionen a/b/c mit Folgen und eine Empfehlung; Fachbegriffe nur mit kurzer Erklärung.
+  **Wege (Benutzer, 2026-12-08), jede Frage nur an einer Stelle:**
+  - **Nicht eilig** (die Sitzung kann anderes weiterarbeiten): in den Fragenkatalog. Der Fragebogen legt höchstens
+    eine Runde am Tag vor.
+  - **Eilig** (die Sitzung steht ohne Antwort still): als kurze Nachricht an „Umgebung LD-DEV“. Umgebung legt sie dem
+    Benutzer sofort vor und gibt die Antwort mit Wortlaut zurück. Nicht zusätzlich in den Katalog.
+  - Fragen von Umgebung selbst stellt Umgebung in ihrer Sitzung, nie im Katalog.
+- **Freigaben sammeln (Benutzer, 2026-12-08):** Wartet eine Vertrags- oder Versionsfreigabe, meldet die Plugin-Sitzung das
+  Umgebung in einer Zeile (was, welche Sitzung, ab wann bereit). Umgebung führt die offenen Freigaben auf der Statusseite;
+  der Benutzer gibt sie gesammelt, aber weiter **direkt in der jeweiligen Plugin-Sitzung**. Eine von Umgebung
+  weitergeleitete Zustimmung ersetzt keine Freigabe.
+- **Meldungen an Umgebung nur, wenn sie etwas bewirken:** Merges, die andere Plugins betreffen, Befunde aus Tests,
+  eilige Fragen, wartende Freigaben. Reine Zwischenstände bleiben in der eigenen Sitzung.
