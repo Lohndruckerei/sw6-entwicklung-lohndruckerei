@@ -397,3 +397,5 @@ Der Countdown im Shop und das Verschieben von Terminen durch Ordo folgen danach.
 
 ## Direkt bei dir (Runde 33)
 Keine.
+
+*Antwort des Benutzers (08.12.2026):* vec-33-1 **a** („starten“). Das Modul „Termine“ beginnt jetzt mit den vorgeschlagenen Standardwerten, Bereich Kern auf `kern/termine`.
