@@ -362,3 +362,9 @@ Keine.
   - **v0.18.0** ist freigegeben und gepusht (main 2a8fc6d).
   - **Ordo** schickt `carrierName` mit (Ordo main 6409124, Vertrag 1.12).
   - **V3 ist bei Ordo live:** Eine Vectura-Sendung schaltet die Lieferanten-Positionen auf „Komplett versendet“. Getestet an Bestellung 10006, die Testsendung `shoptest-v3:01a1efee` bleibt dort liegen.
+
+## Fragen an dich (Runde 32)
+Keine.
+
+## Direkt bei dir (Runde 32)
+Keine. Aus Runde 31 ist alles erledigt: v0.17.1 am 07.12. vergeben. Seit Runde 31 erledigt: carrierName (Vertrag und Umsetzung) und v0.18.0, beides am 08.12.
