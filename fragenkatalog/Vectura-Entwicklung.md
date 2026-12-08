@@ -410,3 +410,38 @@ Keine.
 Die Antworten stehen in TERMINE.md §8 (main).
 
 *Freigabe des Benutzers (08.12.2026):* Vertrag `termine.md` freigegeben, als **v0.19.0** gemergt (Vectura main 68321e9). Partnerportal und Mensura sind informiert. Offen: Mensura-Werte ohne Profil, Laufzeiten Österreich, Admin-Oberfläche (Bereich Arbeitsplatz), Versandpauschale je Position.
+
+## Stand (Runde 34, 08.12.2026)
+Erledigt seit Runde 33:
+- Deine sechs Termin-Fragen (TERMINE.md §8) sind direkt in der Sitzung geklärt.
+- Modul „Termine“ gebaut, getestet, Vertrag `termine.md` von dir freigegeben, als **v0.19.0** auf main (68321e9).
+  Der Shop rechnet jetzt Liefertermine vorwärts („bis wann kommt es?“) und rückwärts („bis wann muss ich bestellen?“).
+- Produktionszeiten für alle Mensura-Lieferzeiten ergänzt (at-0 wie 0,5 Arbeitstage, deine Entscheidung; at-4/6/8 neu), main 6060d24.
+- Vorher in Runde 33: v0.18.0 (freier Name des Versanddienstleisters, Deutsche Post).
+
+## Fragen an dich (Runde 34)
+**vec-34-1 Liefertermine nach Österreich**
+*Hintergrund:* Der neue Liefertermin rechnet aus Produktionszeit plus Laufzeit des Pakets. Für Deutschland sind
+Laufzeiten hinterlegt, für Österreich nicht. Heute zeigt der Shop bei einer Lieferadresse in Österreich deshalb keinen
+Termin an („keine Laufzeit“); bestellen kann der Kunde trotzdem.
+- **a)** Laufzeit Österreich mit 2 Werktagen hinterlegen (übliche Paketlaufzeit DE → AT). Kunden in Österreich sehen
+  ebenfalls einen Termin; ist er zu knapp, kann es Rückfragen geben.
+- **b)** Laufzeit 3 Werktage, vorsichtiger. Der Termin ist sicherer, wirkt aber einen Tag später.
+- **c)** Vorerst keinen Termin für Österreich anzeigen (wie heute).
+*Empfehlung: a*, du kannst den Wert später in der Administration jederzeit ändern. Wenn du nicht nach Österreich
+lieferst, **c**.
+
+**vec-34-2 Was baut Vectura als Nächstes?**
+*Hintergrund:* Die Terminrechnung läuft, aber Kalender (Feiertage, Arbeitstage) und Produktionszeiten kann man bisher
+nur in der Datenbank ändern. Daneben warten weitere Themen.
+- **a)** Admin-Oberfläche für Termine: Kalender, Produktionszeiten und ein „Simulator“ (Termin für ein Datum
+  ausprobieren) in der Administration, dazu die Rechte. Danach pflegst du die echten Werte selbst. Gleichzeitig wird
+  der Admin geduzt (Admin-Design 1.8.3).
+- **b)** Versandpauschale je Position bei unterschiedlichen Produktionszeiten (deine Idee zu Frage 4): Wenn Positionen
+  getrennt verschickt werden, kommt je Lieferung eine Versandpauschale dazu. Dazu brauche ich vorher noch deine
+  Regeln (eine Rückfrage folgt).
+- **c)** Erst einmal nichts Neues, Testphase abwarten.
+*Empfehlung: a*, damit du die Termine ohne Hilfe pflegen kannst; b danach.
+
+## Direkt bei dir (Runde 34)
+Nichts offen: Es steht weder eine Vertragsänderung noch eine neue Version zur Freigabe an.
