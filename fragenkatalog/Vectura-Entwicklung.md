@@ -445,3 +445,7 @@ nur in der Datenbank ändern. Daneben warten weitere Themen.
 
 ## Direkt bei dir (Runde 34)
 Nichts offen: Es steht weder eine Vertragsänderung noch eine neue Version zur Freigabe an.
+
+*Antworten des Benutzers (Runde 34, über SW6 Fragebogen):* vec-34-1 **b**: Laufzeit Österreich 3 Werktage, umgesetzt und
+auf main (Vectura 6958111). vec-34-2 **a**: Als Nächstes kommt die Admin-Oberfläche für Termine (Kalender,
+Produktionszeiten, Simulator, Rechte); dabei wird der Admin geduzt. Branch `arbeitsplatz/termine` ist angelegt.
