@@ -151,7 +151,7 @@ bl_mensura() {
     elif (( abw )); then zeile ❌ "Mensura: Schnappschuss" "sale_total weicht bei $abw Position(en) vom Nettopreis ab"
     elif (( cn )); then zeile ❌ "Mensura: Schnappschuss" "Kalkulation im Schnappschuss ≠ payload.ldMensura.calculation ($cn)"
     else zeile ✅ "Mensura: Schnappschuss" "$ges Position(en), sale_total = netto, Kalkulation stimmt"
-        (( vabw )) && zeile – "Mensura: Version" "Schnappschuss verweist bei $vabw Position(en) auf eine andere order_line_item_version_id als die Live-Version (Zuordnung nur über die ID)"
+        (( vabw )) && zeile ❌ "Mensura: Version" "Schnappschuss hängt bei $vabw Position(en) nicht an der Live-Version (seit Mensura cb09db5 ein Fehler)"
     fi
     # Lieferant und Lieferzeit
     if [[ $rolle == A ]]; then
