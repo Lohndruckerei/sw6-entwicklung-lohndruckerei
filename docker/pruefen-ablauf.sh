@@ -140,7 +140,10 @@ bl_mensura() {
                  FROM order_line_item li JOIN \`order\` o ON o.id = li.order_id AND o.version_id = li.version_id
                  LEFT JOIN ld_mensura_order_line_item m ON m.order_line_item_id = li.id 
                  WHERE li.order_id = UNHEX('$oid') AND li.version_id = UNHEX('$live') AND li.payload->'\$.ldMensura' IS NOT NULL")
-    local vabw=0 dup=0 abw=0 oh=0 supok=0 supfalsch="" ekn=0 delivs="" cn=0
+    local vabw=0 dup=0 abw=0 oh=0 supok=0 supfalsch="" ekn=0 delivs="" cn=0 supintern=0
+    # Seit 09.12. (ab ca. 20:30) trägt der Schnappschuss bei interner Produktion den LieferLotse-Lieferanten INTERN
+    # (ld_supplier.internal = 1) statt leer; beides gilt als intern (Probedurchlauf 2, 260142/260143).
+    local internid; internid=$(sql "SELECT IFNULL(GROUP_CONCAT(HEX(id)), '') FROM ld_supplier WHERE internal = 1")
     while IFS='|' read -r lid fehlt vm netto sale calp cals sup deliv ek; do
         [[ -z $lid ]] && continue
         ges=$((ges + 1))
@@ -150,7 +153,9 @@ bl_mensura() {
         [[ $calp != "$cals" ]] && cn=$((cn + 1))
         [[ $ek == 1 ]] && ekn=$((ekn + 1))
         [[ -n $deliv && $delivs != *"$deliv"* ]] && delivs+="${delivs:+, }$deliv"
-        if [[ ${sup^^} == "$comdatek" ]]; then supok=$((supok + 1)); elif [[ -n $sup ]]; then supfalsch=$sup; fi
+        if [[ ${sup^^} == "$comdatek" ]]; then supok=$((supok + 1))
+        elif [[ -n $sup && ${internid:-} == *"${sup^^}"* ]]; then supintern=$((supintern + 1))
+        elif [[ -n $sup ]]; then supfalsch=$sup; fi
     done <<<"$rows"
     if (( ! ges )); then zeile – "Mensura: Schnappschuss" "keine Mensura-Position in der Bestellung"; return; fi
     if (( oh )); then zeile ❌ "Mensura: Schnappschuss" "$oh von $ges Positionen ohne Schnappschuss"
@@ -166,6 +171,7 @@ bl_mensura() {
         else zeile ❌ "Mensura: Lieferant" "Bestellung A: kein Snapshot mit Lieferant COMDATEK${supfalsch:+ (stattdessen $supfalsch)}"; fi
     elif [[ $rolle =~ ^[B-EP]$ ]]; then
         if (( supok )) || [[ -n $supfalsch ]]; then zeile ❌ "Mensura: Lieferant" "intern erwartet, aber Lieferant im Snapshot"
+        elif (( supintern )); then zeile ✅ "Mensura: Lieferant" "INTERN (intern), Lieferzeit ${delivs:-?}"
         else zeile ✅ "Mensura: Lieferant" "leer (intern), Lieferzeit ${delivs:-?}"; fi
     else
         zeile – "Mensura: Lieferant" "${supok} COMDATEK, Lieferzeit ${delivs:-?}"
