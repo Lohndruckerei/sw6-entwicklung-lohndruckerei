@@ -191,6 +191,9 @@ bl_ordo() {
                      WHERE p.ordo_order_id = UNHEX('$akte') GROUP BY 1")"
     local alle=${zust[shipped]:-0}
     if (( alle > 0 && alle == ${op:-0} )); then zeile ✅ "Ordo: Status" "alle $alle Positionen shipped"
+    elif (( ${sh_n:-0} > 0 && ${sh_menge:-0} >= ${best_menge:-1} && ${zust[awaiting_payment]:-0} > 0 )); then
+        # Ordo 09.12.: bei offener Vorkasse bleibt die Position bewusst auf „Warten auf Zahlung“, auch nach dem Versand
+        zeile – "Ordo: Status" "versendet, aber Vorkasse offen – Position bleibt bewusst auf awaiting_payment ($txt)"
     elif (( ${sh_n:-0} > 0 && ${sh_menge:-0} >= ${best_menge:-1} )); then
         zeile ❌ "Ordo: Status" "Bestellung vollständig versendet (Vectura), aber nicht alle Positionen shipped ($txt)"
     else
@@ -566,6 +569,7 @@ for eintrag in "${auftraege[@]}"; do
                       LEFT JOIN ld_ordo_stage_translation d ON d.ld_ordo_stage_id = s.id AND d.language_id = UNHEX('2fbb5fe2e29a4d70aa5854ce7ce3e20b')
                       WHERE p.ordo_order_id = UNHEX('$akte')" || true)
         if (( ${pos:-0} == 0 )); then zeile ❌ "Positionen" "keine Ordo-Positionen"
+        elif (( ${ohne:-0} > 0 )) && [[ $datum < 2026-12-03 ]]; then zeile – "Positionen" "$pos, davon $ohne ohne Stufe (Bestellung vor 03.12., als es noch keine Stufen gab)"
         elif (( ${ohne:-0} > 0 )); then zeile ❌ "Positionen" "$pos, davon $ohne ohne Stufe"
         else zeile ✅ "Positionen" "$pos, Stufe: ${stufen:-?}"; fi
     else
