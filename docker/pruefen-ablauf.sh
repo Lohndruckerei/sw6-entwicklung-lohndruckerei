@@ -8,6 +8,7 @@
 #   ~/projekte/sw6-entwicklung-lohndruckerei/docker/pruefen-ablauf.sh 10012 10013      # Rolle wird aus dem Kommentar erkannt
 #   ~/projekte/sw6-entwicklung-lohndruckerei/docker/pruefen-ablauf.sh A=10050 B=10051  # Rolle (A–E, P) ausdrücklich angeben
 #   ~/projekte/sw6-entwicklung-lohndruckerei/docker/pruefen-ablauf.sh --testphase      # alle Bestellungen mit Kommentar UMGEBUNG-TESTPHASE-%
+#   ~/projekte/sw6-entwicklung-lohndruckerei/docker/pruefen-ablauf.sh --probe          # Probedurchlauf: Kommentar UMGEBUNG-PROBE-%
 #   PRUEF_KURZ=1 …/pruefen-ablauf.sh 10012                                            # nur die Zusammenfassung
 #
 # Bedeutung:  ✅ vorhanden und stimmig · ❌ fehlt oder widerspricht sich · – noch nicht erreicht / trifft nicht zu
@@ -32,6 +33,9 @@
 #     bzw. in ld_ordo_order.payment_release (Ereignis payment_released gibt es nicht).
 #   - Lieferantenbestellung: nach der Bestätigung steht status = confirmed (nicht mehr sent); beides gilt als stimmig.
 #   - Vectura: Sendungsstatus sind shipped/cancelled; Ersatzsendungen tragen complaint_id/complaint_number.
+#   - Probedurchlauf 09.12. (260113–260118): D zählt nur Opus-Sendungen (origin internal), von Hand angelegte stehen
+#     getrennt; die Zeile duplicate (LieferLotse Schritt 7) hat keine order_number und wird über file_hash zugeordnet;
+#     P läuft wie B durch Opus und Vectura; eine aktuelle Proba-Übergabe mit Status failed ist ❌.
 set -uo pipefail
 
 container=${SW_CONTAINER:-shopware}
@@ -54,10 +58,12 @@ zeile() {  # zeile <✅|❌|–> <Prüfung> <Angabe>
 
 # ---- Aufruf auswerten: Liste "ROLLE|NUMMER" -------------------------------------------------------------------
 testphase=0
+muster=UMGEBUNG-TESTPHASE
 auftraege=()
 for a in "$@"; do
     case $a in
         --testphase) testphase=1 ;;
+        --probe) testphase=1; muster=UMGEBUNG-PROBE ;;
         -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
         [A-Ea-eP]=*) r=${a%%=*}; auftraege+=("${r^^}|${a#*=}") ;;
         -*) echo "Unbekannte Option: $a" >&2; exit 2 ;;
@@ -68,7 +74,7 @@ if (( testphase )); then
     while IFS='|' read -r nr kom; do
         [[ -n $nr ]] && auftraege+=("${kom: -1}|$nr")
     done <<<"$(sqlp "SELECT order_number, TRIM(customer_comment) FROM \`order\` WHERE version_id = UNHEX('$live')
-                     AND customer_comment LIKE 'UMGEBUNG-TESTPHASE-%' ORDER BY order_date_time, order_number")"
+                     AND customer_comment LIKE '$muster-%' ORDER BY order_date_time, order_number")"
 fi
 (( ${#auftraege[@]} || testphase )) || auftraege=("|10006" "|10004")
 
@@ -157,7 +163,7 @@ bl_mensura() {
     if [[ $rolle == A ]]; then
         if (( supok )); then zeile ✅ "Mensura: Lieferant" "COMDATEK, Lieferzeit ${delivs:-?}"
         else zeile ❌ "Mensura: Lieferant" "Bestellung A: kein Snapshot mit Lieferant COMDATEK${supfalsch:+ (stattdessen $supfalsch)}"; fi
-    elif [[ $rolle =~ ^[B-E]$ ]]; then
+    elif [[ $rolle =~ ^[B-EP]$ ]]; then
         if (( supok )) || [[ -n $supfalsch ]]; then zeile ❌ "Mensura: Lieferant" "intern erwartet, aber Lieferant im Snapshot"
         else zeile ✅ "Mensura: Lieferant" "leer (intern), Lieferzeit ${delivs:-?}"; fi
     else
@@ -370,21 +376,24 @@ bl_opus() {
 # ---- Block Vectura (B, C, D, E) ---------------------------------------------------------------------------------
 bl_vectura() {
     local erw
-    case $rolle in B|C) erw=1 ;; D) erw=2 ;; E) erw=0 ;; esac
-    local n ok bad orig
-    read -r n ok bad orig <<<"$(sqln "SELECT COUNT(*), SUM(status = 'shipped'), SUM(status = 'shipped' AND (cancelled_at IS NOT NULL OR origin <> 'internal')), SUM(origin = 'internal')
+    case $rolle in B|C|P) erw=1 ;; D) erw=2 ;; E) erw=0 ;; esac
+    # gezählt werden die Sendungen aus Opus (origin internal); von Hand angelegte (Vectura Schritt 6–8, z. B. „weiteres
+    # Paket“ TEST-0002 an D) stehen getrennt daneben
+    local n ok bad man
+    read -r n ok bad man <<<"$(sqln "SELECT SUM(origin = 'internal'), SUM(origin = 'internal' AND status = 'shipped'), SUM(origin = 'internal' AND status = 'shipped' AND cancelled_at IS NOT NULL), SUM(origin <> 'internal')
         FROM ld_vectura_shipment WHERE $w AND IFNULL(complaint_id,'') = '' AND status <> 'cancelled'")"
-    n=${n:-0}; ok=${ok:-0}
+    n=${n:-0}; ok=${ok:-0}; man=${man:-0}
     if [[ $rolle == E ]]; then
-        if (( n )); then zeile ❌ "Vectura: Sendungen" "Abholung, aber $n Sendung(en) angelegt (erwartet 0)"
+        if (( n + man )); then n=$((n + man)); zeile ❌ "Vectura: Sendungen" "Abholung, aber $n Sendung(en) angelegt (erwartet 0)"
         else zeile ✅ "Vectura: Sendungen" "keine (Abholung)"; fi
     elif (( n > erw )); then zeile ❌ "Vectura: Sendungen" "$n statt $erw Sendung(en)"
     elif (( n == 0 )); then zeile – "Vectura: Sendungen" "noch keine (erwartet $erw)"
     elif (( n < erw )); then zeile – "Vectura: Sendungen" "$n von $erw Sendung(en) (Teilsendung noch offen)"
     elif (( ok < n )); then zeile – "Vectura: Sendungen" "$n angelegt, davon $ok shipped"
-    elif (( ${bad:-0} )); then zeile ❌ "Vectura: Sendungen" "Sendung shipped, aber Herkunft nicht internal oder storniert"
+    elif (( ${bad:-0} )); then zeile ❌ "Vectura: Sendungen" "Sendung shipped, aber storniert (cancelled_at gesetzt)"
     elif [[ $rolle == D ]] && (( ${sh_menge:-0} != 3 )); then zeile ❌ "Vectura: Sendungen" "2 Sendungen, Menge zusammen ${sh_menge:-0} statt 3"
     else zeile ✅ "Vectura: Sendungen" "$n shipped, origin internal${sh_menge:+, Menge $sh_menge}"; fi
+    [[ $rolle != E ]] && (( man )) && zeile ✅ "Vectura: von Hand" "$man weitere Sendung(en) von Hand bzw. vom Lieferanten (Vectura Schritt 6–8)"
     # Gegenprobe order_delivery.tracking_codes
     if (( ok && erw )); then
         local tc nt
@@ -417,7 +426,7 @@ bl_vectura() {
         en=$(mailanz "^Your (shipment|order|package|delivery).*${nr}( |\$)")
         (( ${en:-0} )) && zeile ❌ "Vectura: Mails" "$en Mail(s) mit englischem Betreff (Your …) an die deutsche Bestellung"
         case $rolle in
-            B|C|D) if (( mu >= ok && ok > 0 )); then zeile ✅ "Vectura: Mails" "$mu „Ihre Sendung … ist unterwegs“ (erwartet $ok)"
+            B|C|D|P) if (( mu >= ok && ok > 0 )); then zeile ✅ "Vectura: Mails" "$mu „Ihre Sendung … ist unterwegs“ (erwartet $ok)"
                    elif (( ok == 0 )); then zeile – "Vectura: Mails" "noch keine Sendung, keine Mail"
                    else zeile – "Vectura: Mails" "$mu von $ok „Ihre Sendung … ist unterwegs“ (evtl. noch nicht versendet)"; fi ;;
             E) (( ma )) && zeile ✅ "Vectura: Mails" "$ma „Ihre Bestellung $nr ist abholbereit“" || zeile – "Vectura: Mails" "noch keine Mail „abholbereit“" ;;
@@ -448,10 +457,14 @@ bl_lieferlotse() {
     if (( err )); then zeile ❌ "LieferLotse: Meldungen" "$err Meldung(en) mit Status error"
     elif (( ohne )); then zeile ❌ "LieferLotse: Meldungen" "$ohne verarbeitete Meldung(en) ohne order_id"
     elif (( ${mt_[confirmation]:-0} && ${mt_[shipment]:-0} )); then
-        zeile ✅ "LieferLotse: Meldungen" "confirmation ${mt_[confirmation]}, shipment ${mt_[shipment]} verarbeitet${dup:+, duplicate $dup}"
+        zeile ✅ "LieferLotse: Meldungen" "confirmation ${mt_[confirmation]}, shipment ${mt_[shipment]} verarbeitet"
     else
         zeile – "LieferLotse: Meldungen" "noch nicht alle: confirmation ${mt_[confirmation]:-0}, shipment ${mt_[shipment]:-0} verarbeitet"
     fi
+    # Doppelte Datei (Schritt 7): LieferLotse legt die Zeile ohne order_number an, erkennbar am selben file_hash
+    dup=$(sql "SELECT COUNT(*) FROM ld_supplier_message d WHERE d.status = 'duplicate' AND d.supplier_id = UNHEX('$comdatek')
+               AND d.file_hash IN (SELECT m.file_hash FROM ld_supplier_message m WHERE m.order_number = '$nr' AND m.supplier_id = UNHEX('$comdatek'))")
+    (( ${dup:-0} == 1 )) && zeile ✅ "LieferLotse: Doppelte Datei" "1 Zeile duplicate (Schritt 7), ohne Bestellnummer, erkannt am file_hash"
     (( unm )) && zeile – "LieferLotse: Meldungen" "$unm Meldung(en) unmatched (nach Schritt 8 aufräumen)"
     (( dup > 1 )) && zeile – "LieferLotse: Meldungen" "$dup duplicate (erwartet 1, falls Schritt 7 einmal gemacht)"
     local fe
@@ -525,7 +538,7 @@ bl_portal() {
 
 # ---- Schleife über die Bestellungen ---------------------------------------------------------------------------
 if (( testphase && ${#auftraege[@]} == 0 )); then
-    echo "Keine Bestellungen mit Kommentar UMGEBUNG-TESTPHASE-… gefunden (die Tester haben noch nicht bestellt)."
+    echo "Keine Bestellungen mit Kommentar $muster-… gefunden (die Tester haben noch nicht bestellt)."
     echo
     bl_schutz
 fi
@@ -547,14 +560,15 @@ for eintrag in "${auftraege[@]}"; do
     w="order_id = UNHEX('$oid')"
 
     # Rolle: ausdrücklich angegeben, sonst aus dem Kommentar UMGEBUNG-TESTPHASE-<Buchstabe>
-    if [[ -z $rolle && ${kommentar// /} =~ ^UMGEBUNG-TESTPHASE-([A-EP])$ ]]; then rolle=${BASH_REMATCH[1]}; fi
+    if [[ -z $rolle && ${kommentar// /} =~ ^UMGEBUNG-(TESTPHASE|PROBE)-([A-EP])$ ]]; then rolle=${BASH_REMATCH[2]}; fi
     if [[ -n $rolle ]]; then
         case $rolle in
             A) bt="Comdatek-Position mit Druckdatei" ;; B) bt="intern mit Versand" ;; C) bt="intern mit Versand und Rechnung" ;;
             D) bt="intern, Menge 3, Teilsendung" ;; E) bt="intern, Menge 1, Abholung" ;; P) bt="Partnerportal-Bestellung" ;;
         esac
         zeile ✅ "Rolle" "$rolle ($bt)"
-        [[ ${kommentar// /} == "UMGEBUNG-TESTPHASE-$rolle" ]] || zeile – "Kommentar" "trägt nicht UMGEBUNG-TESTPHASE-$rolle (Aufräumen der Tests könnte sie löschen)"
+        if [[ ${kommentar// /} == "UMGEBUNG-PROBE-$rolle" ]]; then zeile – "Kommentar" "UMGEBUNG-PROBE-$rolle (Probedurchlauf, bleibt beim Aufräumen der Tests stehen)"
+        elif [[ ${kommentar// /} != "UMGEBUNG-TESTPHASE-$rolle" ]]; then zeile – "Kommentar" "trägt nicht UMGEBUNG-TESTPHASE-$rolle (Aufräumen der Tests könnte sie löschen)"; fi
     fi
 
     # Ordo-Akte und Positionen
@@ -579,6 +593,14 @@ for eintrag in "${auftraege[@]}"; do
     # Proba, Opus, Vectura
     read -r n st <<<"$(sqln "SELECT COUNT(*), IFNULL(GROUP_CONCAT(DISTINCT status),'') FROM ld_proba_artwork WHERE $w AND order_version_id = UNHEX('$live')")"
     (( ${n:-0} )) && zeile ✅ "Proba-Akte" "$n ($st)" || zeile – "Proba-Akte" "keine (keine Druckdaten-Position?)"
+    # Übergabe an Opus bzw. Lieferanten: eine aktuelle Übergabe mit Status failed ist ein Fehler (Probedurchlauf 09.12.)
+    while IFS='|' read -r hz hs hn hm; do
+        [[ -z $hz ]] && continue
+        if [[ $hs == failed ]]; then zeile ❌ "Proba: Übergabe" "$hz an $hn fehlgeschlagen: ${hm:0:140}"
+        else zeile ✅ "Proba: Übergabe" "$hz an $hn"; fi
+    done <<<"$(sqlp "SELECT COUNT(*), h.status, IFNULL(h.supplier_name, h.target), IFNULL(JSON_UNQUOTE(JSON_EXTRACT(h.result,'\$.message')),'')
+                     FROM ld_proba_handover h JOIN ld_proba_artwork a ON a.id = h.artwork_id
+                     WHERE a.$w AND a.order_version_id = UNHEX('$live') AND h.superseded_at IS NULL GROUP BY 2, 3, 4")"
     read -r n st <<<"$(sqln "SELECT COUNT(*), IFNULL(GROUP_CONCAT(DISTINCT CONCAT(job_number,' ',status) SEPARATOR ', '),'') FROM ld_opus_job WHERE $w")"
     (( ${n:-0} )) && zeile ✅ "Opus-Job" "$st" || zeile – "Opus-Job" "keiner (keine interne Position?)"
     read -r n st <<<"$(sqln "SELECT COUNT(*), IFNULL(GROUP_CONCAT(DISTINCT status),'') FROM ld_vectura_shipment WHERE $w")"
@@ -602,6 +624,10 @@ for eintrag in "${auftraege[@]}"; do
         else zeile ✅ "Beleg ($typ)" "$dok${rst:+, Erstattung $rst}"; fi
     done <<<"$(sqlp "SELECT type, IFNULL(document_number,''), IFNULL(refund_state,'') FROM ld_pecunia_settlement WHERE $w")"
     [[ -z $(sql "SELECT 1 FROM ld_pecunia_settlement WHERE $w LIMIT 1") ]] && zeile – "Gutschrift" "keine"
+    if [[ $rolle == C ]]; then
+        rnr=$(sql "SELECT GROUP_CONCAT(d.document_number SEPARATOR ', ') FROM document d JOIN document_type dt ON dt.id = d.document_type_id WHERE d.$w AND dt.technical_name = 'invoice'")
+        (( ${rechnung:-0} )) && zeile ✅ "Pecunia: Rechnung" "$rechnung Rechnung(en): ${rnr:-?}" || zeile – "Pecunia: Rechnung" "noch keine (Ordo Schritt 12, Dokumente → Rechnung)"
+    fi
 
     # Rollenabhängige Blöcke je Plugin (nur mit Rolle)
     if [[ -n $rolle ]]; then
@@ -610,8 +636,8 @@ for eintrag in "${auftraege[@]}"; do
         best_menge=$(sql "SELECT IFNULL(SUM(quantity),0) FROM order_line_item WHERE order_id = UNHEX('$oid') AND version_id = UNHEX('$live') AND type = 'product'")
         bl_mensura
         bl_ordo
-        [[ $rolle =~ ^[B-E]$ ]] && bl_opus
-        [[ $rolle =~ ^[B-E]$ ]] && bl_vectura
+        [[ $rolle =~ ^[B-EP]$ ]] && bl_opus
+        [[ $rolle =~ ^[B-EP]$ ]] && bl_vectura
         [[ $rolle == A ]] && bl_lieferlotse
         [[ $rolle == P ]] && bl_portal
         bl_schutz_noetig=1
