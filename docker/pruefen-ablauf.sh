@@ -341,8 +341,13 @@ bl_opus() {
                  AND job_id IN (SELECT id FROM ld_opus_job WHERE order_id = UNHEX('$oid') AND kind IS NULL)")
         if (( ${n:-0} )); then zeile ❌ "Opus: Protokoll" "$n Handeinträge ohne user_id/actor_name"
         elif (( jobs_done )); then
-            if (( ${lg[shipment.finished]:-0} && ${lg[job.finished]:-0} )); then zeile ✅ "Opus: Protokoll" "step.finished ${lg[step.finished]:-0}, step.started ${lg[step.started]:-0}, shipment.finished, job.finished"
-            else zeile ❌ "Opus: Protokoll" "Job done, aber shipment.finished/job.finished fehlt"; fi
+            # Abschluss der Sendung: shipment.finished (Versand) oder shipment.pickup_ready (Abholung, Opus 09.12.)
+            local abschluss=""
+            (( ${lg[shipment.finished]:-0} )) && abschluss=shipment.finished
+            (( ${lg[shipment.pickup_ready]:-0} )) && abschluss=${abschluss:+$abschluss, }shipment.pickup_ready
+            if [[ -n $abschluss ]] && (( ${lg[job.finished]:-0} )); then zeile ✅ "Opus: Protokoll" "step.finished ${lg[step.finished]:-0}, step.started ${lg[step.started]:-0}, $abschluss, job.finished"
+            elif (( ${lg[job.finished]:-0} )); then zeile ❌ "Opus: Protokoll" "Job done, aber weder shipment.finished noch shipment.pickup_ready"
+            else zeile ❌ "Opus: Protokoll" "Job done, aber job.finished fehlt"; fi
         else zeile – "Opus: Protokoll" "bisher step.started ${lg[step.started]:-0}, step.finished ${lg[step.finished]:-0}"; fi
     fi
     if [[ $rolle == D ]]; then

@@ -449,3 +449,52 @@ Nichts offen: Es steht weder eine Vertragsänderung noch eine neue Version zur F
 *Antworten des Benutzers (Runde 34, über SW6 Fragebogen):* vec-34-1 **b**: Laufzeit Österreich 3 Werktage, umgesetzt und
 auf main (Vectura 6958111). vec-34-2 **a**: Als Nächstes kommt die Admin-Oberfläche für Termine (Kalender,
 Produktionszeiten, Simulator, Rechte); dabei wird der Admin geduzt. Branch `arbeitsplatz/termine` ist angelegt.
+
+## V1 · Versand-Arbeitsplatz „Heute zu versenden“ (Konzept, 09.12.2026, Branch `arbeitsplatz/versand-arbeitsplatz`)
+Auftrag umg-30-6 a. Bleibt bis nach der Mitarbeiter-Testphase auf dem Branch (kein Merge nach main). V2 (Label erzeugen) ist nicht dabei.
+
+**Heute:** Sendungen werden in jeder Bestellung einzeln erfasst (Reiter „Sendungen“). Wer ein Dutzend Pakete versendet, öffnet ein Dutzend Bestellungen.
+
+**Was kommt in die Liste**
+- Positionen, die in Ordo auf **„Versandbereit“** stehen (Status `ready_to_ship`) und noch eine **offene Menge** haben (bestellte Menge minus bereits versendete, ohne stornierte Sendungen).
+- Vectura liest Ordo **nur lesend und lose gekoppelt** (SQL auf `ld_ordo_position`, nur wenn die Tabelle existiert; keine Klassen, keine Fremdschlüssel). Ohne Ordo ist die Liste leer mit Erklärung. Keine Vertragsänderung nötig.
+- Je Zeile (gruppiert nach Bestellung): Bestellnummer, Positionsnummer „Best.-Nr. - Pos.“, Kunde, Ziel (PLZ, Ort, Land), Versandart, **Liefertermin** (Position: `payload.ldDeliveryDate`; die Bestellung zeigt den dringendsten = frühesten Termin ihrer Positionen), offene Menge.
+- **Dringlichkeit** wie Ü4: überfällig / heute / morgen / später / ohne Termin; sortiert danach.
+
+**Bereiche (Reiter, Rahmen `lv-workspace-frame`)**
+| Reiter | Inhalt |
+|---|---|
+| Zu versenden | versandbereite Positionen, **ohne** Abholung, nach Liefertermin |
+| Abholung | versandbereite Positionen mit Versandart Abholung (getrennt, kein Paket; nur Anzeige, siehe Frage vec-V1-2) |
+| Heute versendet | Sendungen von heute (Kontrolle, Nummern, mit Link zur Bestellung) |
+
+**Aktionen**
+- **Sendung direkt aus der Liste:** je Bestellung Sendungsnummer(n) und Paketdienst eintragen, „Als versendet melden“. Das ruft dieselbe Funktion wie der Reiter „Sendungen“ in der Bestellung (`registerExternal`, Quelle `manual`); V3 schaltet Ordo danach auf „Komplett versendet“ bzw. „Teilweise versendet“. Doppelklick-sicher über `externalId`.
+- **Sammelaktion:** Häkchen je Position bzw. Bestellung, „Gewählte als versendet melden“: je Bestellung **eine** Sendung mit den gewählten Positionen (volle offene Menge). Fehler je Bestellung getrennt gemeldet, die übrigen laufen durch.
+- **Mail an den Kunden:** Häkchen „Kunden benachrichtigen“ wie bisher, Vorgabe aus (Entscheidung 3 c, Runde 9). Siehe Frage vec-V1-1.
+- Filter und Suche (Bestellnummer, Kunde, Ort) bleiben in der Adresse gespeichert; Sprung „In Ordo öffnen“ (Ü1) je Zeile.
+
+**Rechte:** Liste mit `ld_vectura.viewer`; Melden braucht zusätzlich `order:update` (wie heute). Es gibt keine neuen Rechte. EK-Daten kommen nicht vor.
+
+**Rahmen:** `lv-workspace-frame` aus ld-admin-design (Route `/versand`, Umschalter zu Ordo/Proba/Opus, Guard); Menüpunkt „Arbeitsplatz Versand“ in „Versand“.
+
+### Offene Fragen (V1)
+**vec-V1-1 Mail an den Kunden beim Melden aus der Liste?**
+*Hintergrund:* Von Hand erfasste Sendungen verschicken heute nur mit Häkchen eine Mail „Ihre Sendung ist unterwegs“. Im Versand-Arbeitsplatz ist das der Normalfall, nicht die Ausnahme.
+- **a)** Häkchen je Bestellung, Vorgabe **an**, wenn eine Sendungsnummer eingetragen ist (ohne Nummer aus). Der Kunde bekommt die Nummer automatisch; abschaltbar.
+- **b)** Häkchen wie heute, Vorgabe **aus**. Sicher, aber die Mail wird leicht vergessen.
+- **c)** Immer Mail, ohne Häkchen.
+*Empfehlung:* a).
+
+**vec-V1-2 Was passiert mit „Abholung“ im Arbeitsplatz?**
+*Hintergrund:* Abholung braucht kein Paket; die Mail „Abholbereit“ kommt aus Opus.
+- **a)** Nur anzeigen (eigener Reiter), damit nichts untergeht; Abschluss weiter in Opus/Ordo.
+- **b)** Zusätzlich Knopf „Abgeholt“, der die Positionen auf „Komplett versendet“ stellt. Braucht eine Ordo-Aktion (Vertragsabsprache, Freigabe nötig).
+- **c)** Gar nicht anzeigen.
+*Empfehlung:* a); b) nach der Testphase, wenn sich zeigt, dass es gebraucht wird.
+
+**vec-V1-3 Welche Positionen zählen als „heute“?**
+*Hintergrund:* Der Liefertermin ist der Zustelltermin; der Versand muss je Paketdienst früher raus (Laufzeit).
+- **a)** Alle versandbereiten Positionen zeigen, nach Liefertermin sortiert, Überfällige und „heute/morgen“ farbig. Nichts geht verloren.
+- **b)** Nur Positionen mit Liefertermin bis morgen. Übersichtlicher, aber Spätere fehlen in der Liste.
+*Empfehlung:* a); Filter „nur bis morgen“ ist ein Klick.
