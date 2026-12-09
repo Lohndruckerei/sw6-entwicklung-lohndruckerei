@@ -104,24 +104,25 @@ mailanz() {  # mailanz <awk-Regex auf den Betreff> – Anzahl passender Mails (n
 schutz_geprueft=0
 bl_schutz() {
     (( schutz_geprueft )) && return; schutz_geprueft=1
-    local n tr rec
-    echo "Schutz vor echter Bestellung (COMDATEK, einmal je Lauf)"
+    local n tr rec zw
+    echo "Schutz vor echter Bestellung (COMDATEK, alle aktiven Schnittstellen, einmal je Lauf)"
     n=0
-    while IFS='|' read -r tr rec; do
+    while IFS='|' read -r zw tr rec; do
         [[ -z $tr ]] && continue
         n=$((n + 1))
         case $tr in
-            portal_manual) zeile ✅ "LieferLotse: Transport" "$tr" ;;
+            portal_manual) zeile ✅ "LieferLotse: $zw" "$tr" ;;
             email)
-                if [[ $rec == *.test || $rec == *.local ]]; then zeile ✅ "LieferLotse: Transport" "email an $rec"
-                else zeile ❌ "LieferLotse: Transport" "email an $rec (echte Adresse, erwartet .test/.local)"; fi ;;
-            ftp|sftp|rest_api|soap|webhook) zeile ❌ "LieferLotse: Transport" "$tr ist aktiv (echter Weg, solange Testphase läuft verboten)" ;;
-            *) zeile ❌ "LieferLotse: Transport" "unbekannter aktiver Transport „$tr“" ;;
+                if [[ $rec == *.test || $rec == *.local ]]; then zeile ✅ "LieferLotse: $zw" "email an $rec"
+                else zeile ❌ "LieferLotse: $zw" "email an $rec (echte Adresse, erwartet .test/.local)"; fi ;;
+            ftp|sftp|rest_api|soap|webhook) zeile ❌ "LieferLotse: $zw" "$tr ist aktiv (echter Weg, solange Testphase läuft verboten)" ;;
+            *) zeile ❌ "LieferLotse: $zw" "unbekannter aktiver Transport „$tr“" ;;
         esac
-    done <<<"$(sqlp "SELECT i.transport, IFNULL(i.config->>'\$.recipient','') FROM ld_supplier_interface i
+    # alle Zwecke (order_out, artwork_out, …), LieferLotse 09.12.: erlaubt nur portal_manual oder email an .test/.local
+    done <<<"$(sqlp "SELECT i.purpose, i.transport, IFNULL(i.config->>'\$.recipient','') FROM ld_supplier_interface i
                      JOIN ld_supplier s ON s.id = i.supplier_id
-                     WHERE s.supplier_number = 'COMDATEK' AND i.purpose = 'order_out' AND i.active = 1")"
-    (( n )) || zeile – "LieferLotse: Transport" "keine aktive Bestell-Schnittstelle für COMDATEK"
+                     WHERE s.supplier_number = 'COMDATEK' AND i.active = 1 ORDER BY i.purpose, i.name")"
+    (( n )) || zeile – "LieferLotse: Transport" "keine aktive Schnittstelle für COMDATEK"
     echo
 }
 
