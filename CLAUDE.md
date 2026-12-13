@@ -189,8 +189,8 @@ Sitzungen, die oft geweckt werden, verbrauchen am meisten. Ziel: gleiche Qualit�
 - Git: je Plugin-Repo committen und pushen nach den Regeln in dessen CLAUDE.md; nie force-pushen.
 - **Merges und Pushes ohne Rückfrage (Benutzer, 2026-12-07):** Merges nach `main` und Pushes laufen ohne Rückfrage, wenn
   die Tests grün sind, der Shop-Test ok ist und keine Vertragsänderung dabei ist. **Vertragsänderungen** (`contract/…`,
-  neue Vertragsversion) und **neue Plugin-Versionen** (Versionsnummer, Release) weiter nur mit Freigabe des Benutzers.
-  Diese Regel geht strengeren Push-/Merge-Regeln in den Plugin-CLAUDE.md vor. Danach kurz melden, was gemergt bzw.
+  neue Vertragsversion) und **neue Plugin-Versionen** (Versionsnummer, Release) brauchen eine Freigabe nach der Regel
+  „Freigaben durch Umgebung“ unten. Diese Regel geht strengeren Push-/Merge-Regeln in den Plugin-CLAUDE.md vor. Danach kurz melden, was gemergt bzw.
   gepusht wurde (Commit-Hash). Die Regeln zum Hauptordner (belegt/frei, Sperre prüfen) gelten unverändert.
 - **Fragen an den Benutzer** immer verständlich aufbereitet: Hintergrund in Alltagssprache, was die Entscheidung
   bewirkt, Optionen a/b/c mit Folgen und eine Empfehlung; Fachbegriffe nur mit kurzer Erklärung.
@@ -200,9 +200,15 @@ Sitzungen, die oft geweckt werden, verbrauchen am meisten. Ziel: gleiche Qualit�
   - **Eilig** (die Sitzung steht ohne Antwort still): als kurze Nachricht an „Umgebung LD-DEV“. Umgebung legt sie dem
     Benutzer sofort vor und gibt die Antwort mit Wortlaut zurück. Nicht zusätzlich in den Katalog.
   - Fragen von Umgebung selbst stellt Umgebung in ihrer Sitzung, nie im Katalog.
-- **Freigaben sammeln (Benutzer, 2026-12-08):** Wartet eine Vertrags- oder Versionsfreigabe, meldet die Plugin-Sitzung das
-  Umgebung in einer Zeile (was, welche Sitzung, ab wann bereit). Umgebung führt die offenen Freigaben auf der Statusseite;
-  der Benutzer gibt sie gesammelt, aber weiter **direkt in der jeweiligen Plugin-Sitzung**. Eine von Umgebung
-  weitergeleitete Zustimmung ersetzt keine Freigabe.
+- **Freigaben durch Umgebung (Benutzer, 2026-12-13, ersetzt „Freigaben sammeln“ vom 08.12.):** Wartet eine Vertrags- oder
+  Versionsfreigabe, meldet die Plugin-Sitzung das Umgebung in einer Zeile (was, Branch/Commit, welche Partner zugestimmt
+  haben). **Umgebung LD-DEV gibt frei**, wenn alle betroffenen Plugins zugestimmt haben, die Tests grün sind und der Vertrag
+  nur ergänzt (Bestehendes bleibt verträglich). Umgebung schreibt die Freigabe der Hauptsitzung mit „Freigabe durch Umgebung
+  (Regel 13.12.)“; diese Freigabe gilt wie eine des Benutzers. Danach merged die Hauptsitzung, Umgebung meldet dem Benutzer
+  eine Zeile. Das gilt auch für Plugin-Versionen im Testsystem.
+  **Weiter nur der Benutzer selbst** (direkt in der Plugin-Sitzung oder bei Umgebung, die dann mit Wortlaut weitergibt):
+  jede Version oder Änderung für einen **Live-Shop**, und jede Vertragsänderung, die **Bestehendes bricht** (entfernt,
+  umbenennt oder Verhalten ändert, das ein anderes Plugin nutzt). Im Zweifel fragt Umgebung den Benutzer.
+  Freigaben anderer Plugin-Sitzungen zählen nicht; nur Umgebung LD-DEV oder der Benutzer geben frei.
 - **Meldungen an Umgebung nur, wenn sie etwas bewirken:** Merges, die andere Plugins betreffen, Befunde aus Tests,
   eilige Fragen, wartende Freigaben. Reine Zwischenstände bleiben in der eigenen Sitzung.
