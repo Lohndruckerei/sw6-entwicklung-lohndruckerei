@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Browser-Prüfung der Administration auf LD-DEV mit unsichtbarem Chromium (Playwright-Container), nur über http://localhost.
+# Benutzer-Entscheidung 13.12.2026 (Option a): Sitzungen prüfen selbst, ohne Anmeldung im Chrome des Benutzers.
+#
+#   docker/browser [-u admin|test-lv|…] [--wait TEXT] [--shot NAME] [--js AUSDRUCK] [--steps DATEI.py] "#/admin-pfad"
+#
+# Beispiele:
+#   docker/browser "#/ordo-einrichtung/rollen"
+#   docker/browser -u test-lv --shot korb "#/ld/vectura/dispatch"
+#   docker/browser -u test-hs --steps ~/pfad/ablauf.py "#/sw/order/index"   (ablauf.py: def run(page): …)
+#
+# Zugänge: admin aus docker/zugaenge.md, sonst docker/backups/admin-test-<name>.local.txt mit Zeilen „Benutzer:“/„Passwort:“.
+# Bildschirmfotos landen in $SW_BROWSER_OUT (Vorgabe /tmp/ld-browser). Immer nur eine Prüfung gleichzeitig (Sperre),
+# der Container wird danach entfernt. Nie für Live-Shops; Passwörter werden nie ausgegeben.
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+IMAGE="ld-browser:1.49.1"   # FROM mcr.microsoft.com/playwright/python:v1.49.1-noble + pip playwright==1.49.1 (Bauanleitung: docker/browser.Dockerfile)
+OUT="${SW_BROWSER_OUT:-/tmp/ld-browser}"
+mkdir -p "$OUT"
+
+STEPS_DIR=/dev/null
+args=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --steps) STEPS_DIR="$(cd "$(dirname "$2")" && pwd)"; args+=(--steps "$(basename "$2")"); shift 2 ;;
+    *) args+=("$1"); shift ;;
+  esac
+done
+steps_mount=()
+[ "$STEPS_DIR" != /dev/null ] && steps_mount=(-v "$STEPS_DIR:/steps:ro")
+
+exec 9>/tmp/ld-browser.lock
+if ! flock -w "${SW_BROWSER_WAIT:-600}" 9; then
+  echo "Browser-Prüfung: Sperre belegt (andere Prüfung läuft), abgebrochen." >&2; exit 75
+fi
+
+exec docker run --rm --init --network host --ipc=host --memory 1500m \
+  -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$DIR:/work:ro" -v "$OUT:/out" "${steps_mount[@]}" \
+  "$IMAGE" python3 /work/browser.py "${args[@]}"

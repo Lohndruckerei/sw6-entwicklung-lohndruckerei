@@ -81,6 +81,13 @@ Je Projekt (Plugin, App):
 - Shop-Mails: `MAILER_DSN=smtp://127.0.0.1:1025` in `/var/www/html/.env.local` (seit 2026-12-02, im Volume `_shop`);
   alle Mails landen im MailCatcher des Containers, Oberfläche unter http://ld-dev.lan:1080 (seit 2026-12-03).
 - Shop: http://ld-dev.lan · Administration: http://ld-dev.lan/admin
+- **Browser-Prüfung ohne den Benutzer (seit 2026-12-13, Benutzer-Entscheidung):** `docker/browser` startet ein unsichtbares
+  Chromium (Image `ld-browser:1.49.1`, Bauanleitung `docker/browser.Dockerfile`) auf LD-DEV gegen `http://localhost`, meldet
+  sich mit einem Test-Zugang an (admin aus `zugaenge.md`, sonst `-u <name>` = `backups/admin-test-<name>.local.txt` mit
+  Zeilen „Benutzer:“/„Passwort:“) und gibt Seitentext und Konsolenfehler aus; `--shot NAME` legt ein Bild in `/tmp/ld-browser`,
+  `--steps datei.py` (mit `def run(page): …`) spielt Klickfolgen. Beispiel: `docker/browser -u test-lv "#/ordo/start"`.
+  Eine Prüfung gleichzeitig (Sperre), Container wird danach entfernt. **Admin-Prüfungen so machen, nicht mehr den Benutzer
+  um eine Anmeldung in seinem Chrome bitten.** Passwörter nie in den Chrome des Benutzers eingeben; nur Testsystem.
   (unter Windows per `hosts`-Eintrag `10.167.80.175  ld-dev.lan`)
 
 ## Zugänge zum Testsystem LD-DEV
