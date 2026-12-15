@@ -41,10 +41,11 @@ set -uo pipefail
 container=${SW_CONTAINER:-shopware}
 mailcatcher=${PRUEF_MAILCATCHER:-http://127.0.0.1:1080}
 live=0fa91ce3e96a4bc2be4bd9ce752c3425   # Live-Version von order/order_line_item
-comdatek=0194E1A00000700080000000C0D00001   # ld_supplier.id von COMDATEK
 lldir=/var/www/html/files/lieferlotse/COMDATEK
 
 sql() { docker exec "$container" mysql -uroot -proot --default-character-set=utf8mb4 -N -B shopware -e "$1" 2>/dev/null; }
+# ld_supplier.id von COMDATEK über die Lieferantennummer (die ID ändert sich bei jeder Neuinstallation, Neuaufbau 15.12.)
+comdatek=$(sql "SELECT HEX(id) FROM ld_supplier WHERE supplier_number = 'COMDATEK' LIMIT 1")
 sqlp() { sql "$1" | tr '\t' '|'; }   # Felder mit | trennen, damit leere Felder erhalten bleiben
 sqln() { sql "$1" | sed -E "s/(^|\t)NULL(\t|$)/\10\2/g; s/(^|\t)NULL(\t|$)/\10\2/g"; }   # NULL aus SUM() in 0 wandeln (für Zahlenfelder)
 sql "SELECT 1" >/dev/null || { echo "Keine Verbindung zur Datenbank im Container $container." >&2; exit 2; }
