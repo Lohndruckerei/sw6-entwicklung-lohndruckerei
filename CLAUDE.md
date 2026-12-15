@@ -196,6 +196,7 @@ Sitzungen, die oft geweckt werden, verbrauchen am meisten. Ziel: gleiche Qualit�
 - Admin-Design: siehe globale CLAUDE.md und `ld-admin-design/DESIGN.md`.
 - Plugins nur lose koppeln (Events, IDs ohne Fremdschlüssel); jedes Plugin muss allein lauffähig sein.
 - Git: je Plugin-Repo committen und pushen nach den Regeln in dessen CLAUDE.md; nie force-pushen.
+- **Push ohne Klick (Benutzer, 2026-12-15):** `~/.claude/settings.json` erlaubt `git push`, `git push origin main` und `git push origin main:*`; Force-Push ist gesperrt. Damit das greift, aus dem Plugin-Ordner selbst pushen (`cd <ordner> && git push origin main`), nicht mit `git -C …` oder `HEAD:main`.
 - **Merges und Pushes ohne Rückfrage (Benutzer, 2026-12-07):** Merges nach `main` und Pushes laufen ohne Rückfrage, wenn
   die Tests grün sind, der Shop-Test ok ist und keine Vertragsänderung dabei ist. **Vertragsänderungen** (`contract/…`,
   neue Vertragsversion) und **neue Plugin-Versionen** (Versionsnummer, Release) brauchen eine Freigabe nach der Regel
