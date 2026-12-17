@@ -78,6 +78,7 @@ Je Projekt (Plugin, App):
   (übersteht Neuerstellen): `innodb_flush_log_at_trx_commit=2`, `sync_binlog=0`, Buffer Pool 512 MB, Slow-Log dauerhaft
   ab 2 s in `/var/lib/mysql/slow.log`. **Für den Live-Shop nie übernehmen.** Zurück: `RESET PERSIST` + Neustart. Dump davor:
   `backups/vor-mysql-tuning-2026-12-07-2323.sql.gz`.
+- **Container braucht `cap_add: SYS_NICE` (seit 2026-12-17):** Ohne diese Berechtigung verweigert der Kernel 7.0.0-48 MySQL `mbind`. Der InnoDB-Start dauert dann über 30 s, das Dockware-Startskript bricht ab und der Container startet endlos neu. Wer die Compose-Datei ändert, lässt `cap_add` stehen. Sicherung von davor: `backups/db-volume-vor-recovery-2026-12-17.tar.gz`.
 - Shop-Mails: `MAILER_DSN=smtp://127.0.0.1:1025` in `/var/www/html/.env.local` (seit 2026-12-02, im Volume `_shop`);
   alle Mails landen im MailCatcher des Containers, Oberfläche unter http://ld-dev.lan:1080 (seit 2026-12-03).
 - Shop: http://ld-dev.lan · Administration: http://ld-dev.lan/admin

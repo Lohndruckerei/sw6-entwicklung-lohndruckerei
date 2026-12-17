@@ -22,6 +22,10 @@ services:
     image: lohndruckerei-sw6:2026-12-01-tools
     container_name: shopware
     restart: unless-stopped   # nach einem Neustart der VM von selbst starten (Runde 18, umg-restart a)
+    # MySQL braucht mbind (NUMA) für den Buffer Pool; ohne SYS_NICE verweigert der Kernel 7.0.0-48 es, der InnoDB-Start
+    # dauert dann über 30 s und das Dockware-Startskript bricht ab (Neustart-Schleife nach dem VM-Neustart 17.12.).
+    cap_add:
+      - SYS_NICE
     ports:
       - "80:80"
       - "3306:3306"
