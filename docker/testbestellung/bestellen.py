@@ -52,7 +52,7 @@ def pdf(wmm, hmm, b=3, kontur=False):
 
 def raw(method, path, data, ctx, ctype):
     r = urllib.request.Request('http://localhost/store-api' + path, data=data, method=method)
-    for k, v in (('sw-access-key', KEY), ('sw-context-token', ctx), ('Content-Type', ctype), ('Accept', 'application/json')):
+    for k, v in (('Host', 'ld-dev.lan'), ('sw-access-key', KEY), ('sw-context-token', ctx), ('Content-Type', ctype), ('Accept', 'application/json')):
         r.add_header(k, v)
     with urllib.request.urlopen(r, timeout=300) as resp:
         return json.loads(resp.read() or b'{}')

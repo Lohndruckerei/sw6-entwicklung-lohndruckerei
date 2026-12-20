@@ -12,6 +12,7 @@ def pw(email):
     t=(B/FILES[email]).read_text(); m=re.search(r'(?:passwort|password)\s*[:=]\s*`?(\S+?)`?\s*$',t,re.I|re.M); return m.group(1) if m else t.split()[-1]
 def req(method, path, body=None, ctx=None):
     r=urllib.request.Request('http://localhost/store-api'+path, data=None if body is None else json.dumps(body).encode(), method=method)
+    r.add_header('Host','ld-dev.lan')  # sonst erzeugt Shopware Links auf http://localhost (Bilder in Mails, Testtag 20.12.)
     r.add_header('sw-access-key',KEY); r.add_header('Content-Type','application/json'); r.add_header('Accept','application/json')
     if ctx: r.add_header('sw-context-token',ctx)
     with urllib.request.urlopen(r, timeout=300) as resp:
