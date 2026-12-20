@@ -70,6 +70,7 @@ Je Projekt (Plugin, App):
   ein Neuerstellen des Containers. Vor größeren Eingriffen DB-Dump nach `docker/backups/`.
 - Neues Plugin: Ordner hier anlegen, Zeile unter `volumes` in der Compose-Datei ergänzen,
   `docker compose up -d`, dann `bin/console plugin:refresh`.
+- **Schalter (true/false) immer mit `--json` setzen:** `docker/sw bin/console system:config:set <Schlüssel> false --json`. Ohne `--json` speichert Shopware den Text „false“, und der gilt als eingeschaltet (Pecunia, 20.12.). Danach mit `system:config:get` bzw. in `system_config` prüfen (`{"_value": false}`).
 - Nach `plugin:update` mit neuer geplanter Aufgabe (Scheduled Task) zusätzlich `docker/sw bin/console scheduled-task:register`
   aufrufen und mit `scheduled-task:list` prüfen; das Update trägt neue Aufgaben nicht zuverlässig ein (Ordo, 13.12.).
 - Shopware-Befehle **immer über `docker/sw`** (auf LD-DEV, Befehl läuft in `/var/www/html`):
