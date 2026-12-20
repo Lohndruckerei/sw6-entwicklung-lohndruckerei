@@ -25,11 +25,17 @@ ROLLEN = {
     'H': ('umgebung-gewerbe@ld-dev.lan', 'SW10001', 'INTERN', 1, 'shipping_standard', 'payment_prepayment', {}, None),
     'J': ('umgebung-wiederverkaeufer@ld-dev.lan', 'SW10104', 'COMDATEK', 1, 'shipping_standard', 'payment_prepayment', {}, None),
     # Testtag 20.12.
+    'P1': ('umgebung-gewerbe-tag@ld-dev.lan', 'SW10001', 'INTERN', 1, 'shipping_standard', 'ld_pecunia_invoice_30', {}, None),
+    'P2': ('umgebung-gewerbe-tag@ld-dev.lan', 'SW10001', 'INTERN', 1, 'shipping_standard', 'ld_pecunia_invoice_30', {}, None),
+    'P3': ('umgebung-gewerbe-tag@ld-dev.lan', 'SW10001', 'INTERN', 1, 'shipping_standard', 'ld_pecunia_invoice_30', {}, None),
     'K': ('umgebung-gewerbe@ld-dev.lan', 'SW10001', 'INTERN', 1, 'shipping_standard', 'payment_prepayment', {'schnitt': 'kontur'}, None),
     'L': ('umgebung-gewerbe@ld-dev.lan', 'SBX-TEST-1', None, 1, 'shipping_standard', 'ld_pecunia_sandbox', {}, 'paid'),
     'M': ('umgebung-gewerbe@ld-dev.lan', 'SW10001', 'INTERN', 1, 'shipping_standard', 'ld_pecunia_sandbox', {}, 'failed'),
     'N': ('umgebung-standard@ld-dev.lan', 'SW10001', 'INTERN', 1, 'shipping_standard', 'payment_prepayment', {}, None),
 }
+
+# Eigene Kommentare (Pecunia 16.21 Mahnwesen)
+KOMMENTAR = {f'P{i}': f'Pecunia-Testphase Mahnwesen 20.12. Fall {i}' for i in (1, 2, 3)}
 
 
 def pdf(wmm, hmm, b=3, kontur=False):
@@ -118,7 +124,7 @@ def main(rolle, write):
     errs = [e.get('message') for e in (errs.values() if isinstance(errs, dict) else errs)]
     if errs:
         print('  Hinweise im Warenkorb:', errs)
-    _, order = req('POST', '/checkout/order', {'customerComment': f'UMGEBUNG-TESTPHASE-{rolle}'}, ctx)
+    _, order = req('POST', '/checkout/order', {'customerComment': KOMMENTAR.get(rolle, f'UMGEBUNG-TESTPHASE-{rolle}')}, ctx)
     print('  Bestellung', order.get('orderNumber'), order.get('amountTotal'))
     if ausgang:
         _, hp = req('POST', '/handle-payment', {'orderId': order['id'], 'finishUrl': '/checkout/finish', 'errorUrl': '/account/order'}, ctx)
