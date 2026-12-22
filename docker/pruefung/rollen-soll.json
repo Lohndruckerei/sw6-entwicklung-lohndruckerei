@@ -1,5 +1,5 @@
 {
- "hinweis": "Erstes Soll, abgeleitet am 22.12.2026 aus ld_ordo_workspace_role/_station und acl_role (soll-ableiten.py). Werte: bearbeiten | ansehen | nicht da. Einträge mit „pruefen“ sind unsicher; Abweichungen dort zuerst klären. „leiste“ = Beschriftung der Plugin-Arbeitsplätze (Ordo-Arbeitsplatz, Datenprüfung, Versand …), „leiste_ordo“ = Beschriftung nach Ordo-Arbeitsplätzen (Kundenservice, Produktion …); der Test nimmt die Fassung, die zur Leiste passt (die Plugins stellen gerade um). Von Hand anpassen, sobald die Plugins Rechte/Menü/Stationen umgebaut haben.",
+ "hinweis": "Erstes Soll, abgeleitet am 22.12.2026 aus ld_ordo_workspace_role/_station und acl_role (soll-ableiten.py). Werte: bearbeiten | ansehen | nicht da. Einträge mit „pruefen“ sind unsicher; Abweichungen dort zuerst klären. „leiste“ = Beschriftung der Plugin-Arbeitsplätze (Ordo-Arbeitsplatz, Datenprüfung, Versand …), „leiste_ordo“ = Beschriftung nach Ordo-Arbeitsplätzen (Kundenservice, Produktion …); der Test nimmt die Fassung, die zur Leiste passt (die Plugins stellen gerade um). Von Hand anpassen, sobald die Plugins Rechte/Menü/Stationen umgebaut haben. Seiten-Soll am 22.12. nach den Benutzer-Entscheidungen F3/F13/G-F4 gesetzt: Einrichtung aller Plugins für alle Arbeitsplatz-Rollen „ansehen“ (im Rahmen, Hinweiszeile statt Umleitung), Christa bearbeitet die Ordo-Einrichtung; Preise und Schnittstellen nur admin.",
  "start": "#/ordo/start",
  "logins": [
   "test-hs",
@@ -2560,103 +2560,78 @@
    "name": "Ordo-Einrichtung",
    "hash": "#/ordo-einrichtung/rollen",
    "erwartet": {
-    "test-hs": "nicht da",
-    "test-sp": "nicht da",
-    "test-lv": "nicht da",
-    "test-gb": "nicht da",
-    "test-dp": "nicht da",
-    "test-ch": "nicht da",
+    "test-hs": "ansehen",
+    "test-sp": "ansehen",
+    "test-lv": "ansehen",
+    "test-gb": "ansehen",
+    "test-dp": "ansehen",
+    "test-ch": "bearbeiten",
     "admin": "bearbeiten"
-   },
-   "pruefen": {
-    "test-ch": "A-10: Zugriff verweigert statt eigener Satz"
    }
   },
   {
    "name": "Vectura-Überblick",
    "hash": "#/ld/vectura/overview",
    "erwartet": {
-    "test-hs": "nicht da",
-    "test-sp": "nicht da",
-    "test-lv": "nicht da",
-    "test-gb": "nicht da",
-    "test-dp": "nicht da",
-    "test-ch": "nicht da",
+    "test-hs": "ansehen",
+    "test-sp": "ansehen",
+    "test-lv": "ansehen",
+    "test-gb": "ansehen",
+    "test-dp": "ansehen",
+    "test-ch": "ansehen",
     "admin": "bearbeiten"
-   },
-   "pruefen": {
-    "test-hs": "Fachrecht je Plugin noch im Umbau",
-    "test-sp": "Fachrecht je Plugin noch im Umbau",
-    "test-lv": "Fachrecht je Plugin noch im Umbau",
-    "test-gb": "Fachrecht je Plugin noch im Umbau",
-    "test-dp": "Fachrecht je Plugin noch im Umbau",
-    "test-ch": "Fachrecht je Plugin noch im Umbau"
    }
   },
   {
    "name": "Mensura-Überblick",
    "hash": "#/ld/mensura/overview",
    "erwartet": {
-    "test-hs": "nicht da",
-    "test-sp": "nicht da",
-    "test-lv": "nicht da",
-    "test-gb": "nicht da",
-    "test-dp": "nicht da",
-    "test-ch": "nicht da",
+    "test-hs": "ansehen",
+    "test-sp": "ansehen",
+    "test-lv": "ansehen",
+    "test-gb": "ansehen",
+    "test-dp": "ansehen",
+    "test-ch": "ansehen",
     "admin": "bearbeiten"
-   },
-   "pruefen": {
-    "test-ch": "Chef/Service haben Mensura-Rollen; Soll unsicher",
-    "test-hs": "Chef/Service haben Mensura-Rollen; Soll unsicher"
    }
   },
   {
    "name": "Pecunia-Zuschläge",
    "hash": "#/ld/pecunia/surcharge",
    "erwartet": {
-    "test-hs": "nicht da",
-    "test-sp": "nicht da",
-    "test-lv": "nicht da",
-    "test-gb": "nicht da",
-    "test-dp": "nicht da",
-    "test-ch": "nicht da",
+    "test-hs": "ansehen",
+    "test-sp": "ansehen",
+    "test-lv": "ansehen",
+    "test-gb": "ansehen",
+    "test-dp": "ansehen",
+    "test-ch": "ansehen",
     "admin": "bearbeiten"
-   },
-   "pruefen": {
-    "test-gb": "Buchhaltung/Chef: Fachrecht unklar",
-    "test-ch": "Buchhaltung/Chef: Fachrecht unklar"
    }
   },
   {
    "name": "Proba-Prüfprofile",
    "hash": "#/ld/proba/check-profiles",
    "erwartet": {
-    "test-hs": "nicht da",
-    "test-sp": "nicht da",
-    "test-lv": "nicht da",
-    "test-gb": "nicht da",
-    "test-dp": "nicht da",
-    "test-ch": "nicht da",
+    "test-hs": "ansehen",
+    "test-sp": "ansehen",
+    "test-lv": "ansehen",
+    "test-gb": "ansehen",
+    "test-dp": "ansehen",
+    "test-ch": "ansehen",
     "admin": "bearbeiten"
-   },
-   "pruefen": {
-    "test-dp": "Datenprüfung: vermutlich ansehen oder bearbeiten, unklar"
    }
   },
   {
    "name": "Opus-Einrichtung",
    "hash": "#/opus/einrichtung",
    "erwartet": {
-    "test-hs": "nicht da",
-    "test-sp": "nicht da",
-    "test-lv": "nicht da",
-    "test-gb": "nicht da",
-    "test-dp": "nicht da",
-    "test-ch": "nicht da",
+    "test-hs": "ansehen",
+    "test-sp": "ansehen",
+    "test-lv": "ansehen",
+    "test-gb": "ansehen",
+    "test-dp": "ansehen",
+    "test-ch": "ansehen",
     "admin": "bearbeiten"
-   },
-   "pruefen": {
-    "test-sp": "Produktion: vermutlich ansehen, unklar"
    }
   }
  ]

@@ -107,15 +107,15 @@ class Lauf:
         return [{'id': r[0], 'status': r[1], 'stufe': r[2], 'kundenstufe': r[3]} for r in rows]
 
     def zahlstatus(self) -> str:
-        r = sql(f"select s.technical_name from order_transaction t join state_machine_state s on s.id=t.state_id where t.order_id=unhex('{self.order_id}') order by t.created_at desc limit 1")
+        r = sql(f"select s.technical_name from order_transaction t join state_machine_state s on s.id=t.state_id where t.order_id=unhex('{self.order_id}') and t.version_id=unhex('0fa91ce3e96a4bc2be4bd9ce752c3425') and t.order_version_id=unhex('0fa91ce3e96a4bc2be4bd9ce752c3425') order by t.created_at desc limit 1")
         return r[0][0] if r else '?'
 
     def bestellstatus(self) -> str:
-        r = sql(f"select s.technical_name from `order` o join state_machine_state s on s.id=o.state_id where o.id=unhex('{self.order_id}')")
+        r = sql(f"select s.technical_name from `order` o join state_machine_state s on s.id=o.state_id where o.id=unhex('{self.order_id}') and o.version_id=unhex('0fa91ce3e96a4bc2be4bd9ce752c3425')")
         return r[0][0] if r else '?'
 
     def liefer_status(self) -> str:
-        r = sql(f"select s.technical_name from order_delivery d join state_machine_state s on s.id=d.state_id where d.order_id=unhex('{self.order_id}') limit 1")
+        r = sql(f"select s.technical_name from order_delivery d join state_machine_state s on s.id=d.state_id where d.order_id=unhex('{self.order_id}') and d.version_id=unhex('0fa91ce3e96a4bc2be4bd9ce752c3425') and d.order_version_id=unhex('0fa91ce3e96a4bc2be4bd9ce752c3425') limit 1")
         return r[0][0] if r else '?'
 
     def artwork(self) -> list[dict]:
