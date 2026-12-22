@@ -95,6 +95,7 @@ def bewerten(login: str, soll: dict, daten: dict) -> dict:
                 probleme.append('fehlt in der Leiste')
             if not r.get('in_leiste') and e.get('nur_mit_inhalt'):
                 probleme = []   # Station „ausblenden, wenn leer“ (hide_when_empty): fehlen ist richtig
+                erwartet = 'nicht da'
             if ist == 'nicht da' and not r.get('in_leiste') and erwartet == 'nicht da':
                 probleme = []   # richtig: nicht in der Leiste
         else:
