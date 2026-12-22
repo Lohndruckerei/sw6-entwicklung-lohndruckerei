@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Rollentest der Administration (siehe rollentest.py). Aufruf: docker/pruefung/rollentest [--nur test-hs,test-lv]
+exec python3 -I "$(dirname "${BASH_SOURCE[0]}")/rollentest.py" "$@"

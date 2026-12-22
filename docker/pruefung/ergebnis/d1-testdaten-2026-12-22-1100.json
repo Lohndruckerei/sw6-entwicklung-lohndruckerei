@@ -1,0 +1,33 @@
+{
+ "angelegt": "2026-12-22T10:52:16",
+ "kunde": "umgebung-standard@ld-dev.lan",
+ "bestellungen": [
+  {
+   "nummer": "2610078",
+   "id": "01a29d500cca7c3d817174ca5cc9e6fb"
+  }
+ ],
+ "sendungen": [
+  "01a29d54b2fa7d6cb98bd2bd5ff740ae",
+  "01a29d5a84d47000a94b6bf8e8ffda02"
+ ],
+ "jobs": [
+  "01a29d510def786a98da31b105ce987f"
+ ],
+ "artworks": [
+  "01a29d502acd71c6a8dce89af02f2c1c"
+ ],
+ "belege": [
+  "ld_proba_job_sheet AB-1037",
+  "zugferd_embedded_invoice 1036"
+ ],
+ "mails": [
+  "Bestellbestätigung 2610078",
+  "Zahlung eingegangen – Bestellung 2610078",
+  "Ihre Bestellung 2610078 ist in Bearbeitung",
+  "Bestellung Nr. 2610078: komplett versandt",
+  "Bestellung Nr. 2610078: komplett versandt"
+ ],
+ "hinweis": "Bestell-IDs gehören in docker/bereinigen/bestellungen-loeschen.txt",
+ "hinweis_kunde": "umgebung-standard@ld-dev.lan"
+}

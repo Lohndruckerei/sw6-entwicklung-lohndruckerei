@@ -1,0 +1,618 @@
+{
+ "user": "admin",
+ "leiste_arbeitsplaetze": [
+  "Ordo-Arbeitsplatz",
+  "Datenprüfung",
+  "Opus · Produktion",
+  "Versand",
+  "Buchhaltung",
+  "Kundenservice",
+  "Produktion",
+  "Logistik",
+  "Chef"
+ ],
+ "leiste_gruppen": {
+  "Ordo-Arbeitsplatz": "MEIN ARBEITSPLATZ",
+  "Datenprüfung": "MEIN ARBEITSPLATZ",
+  "Opus · Produktion": "MEIN ARBEITSPLATZ",
+  "Versand": "MEIN ARBEITSPLATZ",
+  "Buchhaltung": "MEIN ARBEITSPLATZ",
+  "Kundenservice": "MEIN ARBEITSPLATZ",
+  "Produktion": "MEIN ARBEITSPLATZ",
+  "Logistik": "MEIN ARBEITSPLATZ",
+  "Chef": "MEIN ARBEITSPLATZ"
+ },
+ "leiste_eintraege": [],
+ "ohne_stationen": true,
+ "ergebnisse": [
+  {
+   "name": "Ordo-Arbeitsplatz",
+   "art": "leiste",
+   "gruppe": "MEIN ARBEITSPLATZ",
+   "in_leiste": true,
+   "angefragt": "Klick in der Leiste",
+   "zustand": "Fehler",
+   "probleme": [
+    "Seite nicht lesbar: Locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"a.ldd-workspace-frame__rail-workspace[title=\\"
+   ],
+   "konsole": [],
+   "http": [],
+   "sek": 8.0
+  },
+  {
+   "name": "Datenprüfung",
+   "art": "leiste",
+   "gruppe": "MEIN ARBEITSPLATZ",
+   "in_leiste": true,
+   "angefragt": "Klick in der Leiste",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ordo/start/01a27a99d9557cb4bedc98cfcb5fb158",
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Mein T",
+   "sek": 2.5
+  },
+  {
+   "name": "Opus · Produktion",
+   "art": "leiste",
+   "gruppe": "MEIN ARBEITSPLATZ",
+   "in_leiste": true,
+   "angefragt": "Klick in der Leiste",
+   "zustand": "Fehler",
+   "probleme": [
+    "Seite nicht lesbar: Locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"a.ldd-workspace-frame__rail-workspace[title=\\"
+   ],
+   "konsole": [],
+   "http": [],
+   "sek": 8.0
+  },
+  {
+   "name": "Versand",
+   "art": "leiste",
+   "gruppe": "MEIN ARBEITSPLATZ",
+   "in_leiste": true,
+   "angefragt": "Klick in der Leiste",
+   "zustand": "Fehler",
+   "probleme": [
+    "Seite nicht lesbar: Locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"a.ldd-workspace-frame__rail-workspace[title=\\"
+   ],
+   "konsole": [],
+   "http": [],
+   "sek": 8.0
+  },
+  {
+   "name": "Buchhaltung",
+   "art": "leiste",
+   "gruppe": "MEIN ARBEITSPLATZ",
+   "in_leiste": true,
+   "angefragt": "Klick in der Leiste",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ordo/start/01a27a99dbad7666872c9dfeb38dee91",
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Mein T",
+   "sek": 2.6
+  },
+  {
+   "name": "Kundenservice",
+   "art": "leiste",
+   "gruppe": "MEIN ARBEITSPLATZ",
+   "in_leiste": true,
+   "angefragt": "Klick in der Leiste",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ordo/start/01a27a99d879793ba9f59de47a512dd5",
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Mein T",
+   "sek": 2.5
+  },
+  {
+   "name": "Produktion",
+   "art": "leiste",
+   "gruppe": "MEIN ARBEITSPLATZ",
+   "in_leiste": true,
+   "angefragt": "Klick in der Leiste",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ordo/start/01a27a99da357aa383122d60f0088e03",
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Mein T",
+   "sek": 2.5
+  },
+  {
+   "name": "Logistik",
+   "art": "leiste",
+   "gruppe": "MEIN ARBEITSPLATZ",
+   "in_leiste": true,
+   "angefragt": "Klick in der Leiste",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ordo/start/01a27a99daf57ba988acc76cd5743d9b",
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Mein T",
+   "sek": 2.3
+  },
+  {
+   "name": "Chef",
+   "art": "leiste",
+   "gruppe": "MEIN ARBEITSPLATZ",
+   "in_leiste": true,
+   "angefragt": "Klick in der Leiste",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ordo/start/01a27a99dcb47cddbcb8791e2fae9a0e",
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Mein T",
+   "sek": 2.7
+  },
+  {
+   "name": "Auftragsannahme",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Kundenanfragen",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Angebote nachfassen",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Teillieferungen",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Lagerprüfung",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "INTERN",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Comdatek",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Bestellen",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Wareneingang",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Retouren",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Aufgaben",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Eingang",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Prüfung",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Kundenfreigabe",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Übergabe",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Archiv",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "RIP",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Druck Mimaki A+B",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Mimaki C",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Mimaki D (UCJV300)",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Laminieren",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Plot Summa T160",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Plot Mimaki CG",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Plot Mimaki C (Backup)",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Plot Mimaki D (Backup)",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Wild TA41 (Flachbett)",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Schneiden von Hand",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Entgittern",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Übertragungspapier",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Sortieren/Bündeln",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Versandvorbereitung",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Verpackung",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Zu versenden",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Abholung",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Heute versendet",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Retouren-Eingang",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Offene Zahlungen",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Überfällig",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Rechnungen",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Kundenkonten",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Erstattungen",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Übergabekorb",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Nachweise bestätigen",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "DATEV-Export",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "OP-Liste",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Leitstand",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Statistik",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Weg verlassen",
+   "art": "station",
+   "zustand": "nicht da",
+   "probleme": [],
+   "in_leiste": false,
+   "ohne_stationen": true
+  },
+  {
+   "name": "Ordo-Einrichtung",
+   "angefragt": "#/ordo-einrichtung/rollen",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ordo-einrichtung/rollen",
+   "sek": 2.4,
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Mein T",
+   "art": "seite",
+   "in_leiste": false
+  },
+  {
+   "name": "Vectura-Überblick",
+   "angefragt": "#/ld/vectura/overview",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ld/vectura/overview",
+   "sek": 4.2,
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Admini",
+   "art": "seite",
+   "in_leiste": false
+  },
+  {
+   "name": "Mensura-Überblick",
+   "angefragt": "#/ld/mensura/overview",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ld/mensura/overview",
+   "sek": 3.2,
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Lohndr",
+   "art": "seite",
+   "in_leiste": false
+  },
+  {
+   "name": "Pecunia-Zuschläge",
+   "angefragt": "#/ld/pecunia/surcharge",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ld/pecunia/surcharge",
+   "sek": 3.3,
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Lohndr",
+   "art": "seite",
+   "in_leiste": false
+  },
+  {
+   "name": "Proba-Prüfprofile",
+   "angefragt": "#/ld/proba/check-profiles",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/ld/proba/check-profiles",
+   "sek": 1.8,
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Lohndr",
+   "art": "seite",
+   "in_leiste": false
+  },
+  {
+   "name": "Opus-Einrichtung",
+   "angefragt": "#/opus/einrichtung",
+   "zustand": "bearbeiten",
+   "probleme": [],
+   "konsole": [],
+   "http": [],
+   "endhash": "#/opus/einrichtung",
+   "sek": 1.7,
+   "text": "Navigation überspringen Die neue Shopware-Version 6.7.17.1 ist verfügbar Starte den Auto-Updater, um die Installation zu starten. Update öffnen Abbrechen Lohndr",
+   "art": "seite",
+   "in_leiste": false
+  }
+ ],
+ "sekunden": 161
+}

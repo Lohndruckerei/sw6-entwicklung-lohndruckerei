@@ -1,0 +1,2663 @@
+{
+ "hinweis": "Erstes Soll, abgeleitet am 22.12.2026 aus ld_ordo_workspace_role/_station und acl_role (soll-ableiten.py). Werte: bearbeiten | ansehen | nicht da. Einträge mit „pruefen“ sind unsicher; Abweichungen dort zuerst klären. „leiste“ = Beschriftung der Plugin-Arbeitsplätze (Ordo-Arbeitsplatz, Datenprüfung, Versand …), „leiste_ordo“ = Beschriftung nach Ordo-Arbeitsplätzen (Kundenservice, Produktion …); der Test nimmt die Fassung, die zur Leiste passt (die Plugins stellen gerade um). Von Hand anpassen, sobald die Plugins Rechte/Menü/Stationen umgebaut haben.",
+ "start": "#/ordo/start",
+ "logins": [
+  "test-hs",
+  "test-sp",
+  "test-lv",
+  "test-gb",
+  "test-dp",
+  "test-ch",
+  "admin"
+ ],
+ "rollen": {
+  "test-hs": {
+   "leiste": {
+    "Ordo-Arbeitsplatz": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz (Kundenservice + Chef) aus dem heutigen Aussehen geschlossen"
+    },
+    "Datenprüfung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Opus · Produktion": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz Produktion aus dem heutigen Aussehen geschlossen"
+    },
+    "Versand": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Buchhaltung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    }
+   },
+   "leiste_ordo": {
+    "Kundenservice": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Datenprüfung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Produktion": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Logistik": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Buchhaltung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Chef": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    }
+   },
+   "rollen": [
+    "Arbeitsplatz – Kundenservice",
+    "Zusatz – Freigabe auf Nachweis"
+   ],
+   "arbeitsplatz": {
+    "Kundenservice": "edit",
+    "Datenprüfung": "view",
+    "Produktion": "view",
+    "Logistik": "view",
+    "Buchhaltung": "view",
+    "Chef": "view"
+   },
+   "stationen": {
+    "Auftragsannahme": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Kundenanfragen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Angebote nachfassen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Teillieferungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Lagerprüfung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "INTERN": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Comdatek": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Bestellen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Wareneingang": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Logistik"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Logistik); Arbeitsplätze widersprechen sich: Kundenservice=edit, Logistik=view"
+    },
+    "Retouren": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Aufgaben": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Chef"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Chef); Arbeitsplätze widersprechen sich: Kundenservice=edit, Chef=view"
+    },
+    "Eingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Prüfung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Kundenfreigabe": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Übergabe": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Archiv": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "RIP": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Druck Mimaki A+B": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki C": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki D (UCJV300)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Laminieren": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Summa T160": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki CG": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki C (Backup)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki D (Backup)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Wild TA41 (Flachbett)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Schneiden von Hand": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Entgittern": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Übertragungspapier": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Sortieren/Bündeln": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Versandvorbereitung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ],
+     "pruefen": "A-5: zeigte still die Liste „Auftragsannahme“"
+    },
+    "Verpackung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Zu versenden": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Abholung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Heute versendet": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Retouren-Eingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Offene Zahlungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Überfällig": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Rechnungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Kundenkonten": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Erstattungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Übergabekorb": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung (A-16)"
+    },
+    "Nachweise bestätigen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
+    },
+    "DATEV-Export": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung"
+    },
+    "OP-Liste": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Leitstand": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ]
+    },
+    "Statistik": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    },
+    "Weg verlassen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    }
+   }
+  },
+  "test-sp": {
+   "leiste": {
+    "Ordo-Arbeitsplatz": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz (Kundenservice + Chef) aus dem heutigen Aussehen geschlossen"
+    },
+    "Datenprüfung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Opus · Produktion": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz Produktion aus dem heutigen Aussehen geschlossen"
+    },
+    "Versand": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Buchhaltung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    }
+   },
+   "leiste_ordo": {
+    "Kundenservice": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Datenprüfung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Produktion": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Logistik": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Buchhaltung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Chef": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    }
+   },
+   "rollen": [
+    "Arbeitsplatz – Produktion"
+   ],
+   "arbeitsplatz": {
+    "Kundenservice": "view",
+    "Datenprüfung": "view",
+    "Produktion": "edit",
+    "Logistik": "view",
+    "Buchhaltung": "view",
+    "Chef": "view"
+   },
+   "stationen": {
+    "Auftragsannahme": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Kundenanfragen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Angebote nachfassen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Teillieferungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Lagerprüfung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "INTERN": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Comdatek": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Bestellen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Wareneingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Logistik"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Logistik)"
+    },
+    "Retouren": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Aufgaben": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Chef"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Chef)"
+    },
+    "Eingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Prüfung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Kundenfreigabe": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Übergabe": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Archiv": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "RIP": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Druck Mimaki A+B": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki C": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki D (UCJV300)": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Laminieren": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Summa T160": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki CG": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki C (Backup)": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki D (Backup)": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Wild TA41 (Flachbett)": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Schneiden von Hand": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Entgittern": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Übertragungspapier": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Sortieren/Bündeln": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Versandvorbereitung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Verpackung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Zu versenden": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Abholung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Heute versendet": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Retouren-Eingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Offene Zahlungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Überfällig": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Rechnungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Kundenkonten": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Erstattungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Übergabekorb": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung (A-16)"
+    },
+    "Nachweise bestätigen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
+    },
+    "DATEV-Export": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung"
+    },
+    "OP-Liste": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Leitstand": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ]
+    },
+    "Statistik": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    },
+    "Weg verlassen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    }
+   }
+  },
+  "test-lv": {
+   "leiste": {
+    "Ordo-Arbeitsplatz": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz (Kundenservice + Chef) aus dem heutigen Aussehen geschlossen"
+    },
+    "Datenprüfung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Opus · Produktion": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz Produktion aus dem heutigen Aussehen geschlossen"
+    },
+    "Versand": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Buchhaltung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    }
+   },
+   "leiste_ordo": {
+    "Kundenservice": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Datenprüfung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Produktion": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Logistik": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Buchhaltung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Chef": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    }
+   },
+   "rollen": [
+    "Arbeitsplatz – Logistik"
+   ],
+   "arbeitsplatz": {
+    "Kundenservice": "view",
+    "Datenprüfung": "view",
+    "Produktion": "view",
+    "Logistik": "edit",
+    "Buchhaltung": "view",
+    "Chef": "view"
+   },
+   "stationen": {
+    "Auftragsannahme": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Kundenanfragen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Angebote nachfassen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Teillieferungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Lagerprüfung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "INTERN": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Comdatek": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Bestellen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Wareneingang": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Logistik"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Logistik); Arbeitsplätze widersprechen sich: Kundenservice=view, Logistik=edit"
+    },
+    "Retouren": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Aufgaben": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Chef"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Chef)"
+    },
+    "Eingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Prüfung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Kundenfreigabe": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Übergabe": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Archiv": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "RIP": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Druck Mimaki A+B": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki C": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki D (UCJV300)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Laminieren": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Summa T160": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki CG": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki C (Backup)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki D (Backup)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Wild TA41 (Flachbett)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Schneiden von Hand": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Entgittern": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Übertragungspapier": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Sortieren/Bündeln": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Versandvorbereitung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Verpackung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Zu versenden": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Abholung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Heute versendet": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Retouren-Eingang": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Offene Zahlungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Überfällig": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Rechnungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Kundenkonten": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Erstattungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Übergabekorb": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung (A-16)"
+    },
+    "Nachweise bestätigen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
+    },
+    "DATEV-Export": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung"
+    },
+    "OP-Liste": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Leitstand": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ]
+    },
+    "Statistik": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    },
+    "Weg verlassen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    }
+   }
+  },
+  "test-gb": {
+   "leiste": {
+    "Ordo-Arbeitsplatz": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz (Kundenservice + Chef) aus dem heutigen Aussehen geschlossen"
+    },
+    "Datenprüfung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Opus · Produktion": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz Produktion aus dem heutigen Aussehen geschlossen"
+    },
+    "Versand": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Buchhaltung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    }
+   },
+   "leiste_ordo": {
+    "Kundenservice": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Datenprüfung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Produktion": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Logistik": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Buchhaltung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Chef": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    }
+   },
+   "rollen": [
+    "Arbeitsplatz – Buchhaltung",
+    "Zusatz – Buchhaltung (Funktionen)"
+   ],
+   "arbeitsplatz": {
+    "Kundenservice": "view",
+    "Datenprüfung": "view",
+    "Produktion": "view",
+    "Logistik": "view",
+    "Buchhaltung": "edit",
+    "Chef": "view"
+   },
+   "stationen": {
+    "Auftragsannahme": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Kundenanfragen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Angebote nachfassen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Teillieferungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Lagerprüfung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "INTERN": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Comdatek": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Bestellen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Wareneingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Logistik"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Logistik)"
+    },
+    "Retouren": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Aufgaben": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Chef"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Chef)"
+    },
+    "Eingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Prüfung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Kundenfreigabe": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Übergabe": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Archiv": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "RIP": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Druck Mimaki A+B": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki C": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki D (UCJV300)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Laminieren": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Summa T160": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki CG": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki C (Backup)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki D (Backup)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Wild TA41 (Flachbett)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Schneiden von Hand": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Entgittern": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Übertragungspapier": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Sortieren/Bündeln": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Versandvorbereitung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Verpackung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Zu versenden": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Abholung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Heute versendet": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Retouren-Eingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Offene Zahlungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Überfällig": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Rechnungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Kundenkonten": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Erstattungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Übergabekorb": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung (A-16)"
+    },
+    "Nachweise bestätigen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
+    },
+    "DATEV-Export": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung"
+    },
+    "OP-Liste": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Leitstand": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ]
+    },
+    "Statistik": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    },
+    "Weg verlassen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    }
+   }
+  },
+  "test-dp": {
+   "leiste": {
+    "Ordo-Arbeitsplatz": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz (Kundenservice + Chef) aus dem heutigen Aussehen geschlossen"
+    },
+    "Datenprüfung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Opus · Produktion": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz Produktion aus dem heutigen Aussehen geschlossen"
+    },
+    "Versand": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Buchhaltung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    }
+   },
+   "leiste_ordo": {
+    "Kundenservice": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Datenprüfung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Produktion": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Logistik": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Buchhaltung": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Chef": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    }
+   },
+   "rollen": [
+    "Arbeitsplatz – Datenprüfung"
+   ],
+   "arbeitsplatz": {
+    "Kundenservice": "view",
+    "Datenprüfung": "edit",
+    "Produktion": "view",
+    "Logistik": "view",
+    "Buchhaltung": "view",
+    "Chef": "view"
+   },
+   "stationen": {
+    "Auftragsannahme": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Kundenanfragen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Angebote nachfassen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Teillieferungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Lagerprüfung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "INTERN": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Comdatek": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Bestellen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Wareneingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Logistik"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Logistik)"
+    },
+    "Retouren": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Aufgaben": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Chef"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Chef)"
+    },
+    "Eingang": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Prüfung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Kundenfreigabe": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Übergabe": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Archiv": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "RIP": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Druck Mimaki A+B": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki C": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki D (UCJV300)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Laminieren": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Summa T160": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki CG": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki C (Backup)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki D (Backup)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Wild TA41 (Flachbett)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Schneiden von Hand": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Entgittern": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Übertragungspapier": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Sortieren/Bündeln": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Versandvorbereitung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Verpackung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Zu versenden": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Abholung": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Heute versendet": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Retouren-Eingang": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Offene Zahlungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Überfällig": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Rechnungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Kundenkonten": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Erstattungen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Übergabekorb": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung (A-16)"
+    },
+    "Nachweise bestätigen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
+    },
+    "DATEV-Export": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung"
+    },
+    "OP-Liste": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Leitstand": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ]
+    },
+    "Statistik": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    },
+    "Weg verlassen": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    }
+   }
+  },
+  "test-ch": {
+   "leiste": {
+    "Ordo-Arbeitsplatz": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz (Kundenservice + Chef) aus dem heutigen Aussehen geschlossen"
+    },
+    "Datenprüfung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Opus · Produktion": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen",
+     "pruefen": "Zuordnung Leiste ↔ Ordo-Arbeitsplatz Produktion aus dem heutigen Aussehen geschlossen"
+    },
+    "Versand": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Buchhaltung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    }
+   },
+   "leiste_ordo": {
+    "Kundenservice": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Datenprüfung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Produktion": {
+     "erwartet": "ansehen",
+     "gruppe": "Andere ansehen"
+    },
+    "Logistik": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Buchhaltung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Chef": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    }
+   },
+   "rollen": [
+    "Ordo – Nachberechnen",
+    "Arbeitsplatz – Chef",
+    "Zusatz – Chef (Funktionen)",
+    "Mensura – Chef"
+   ],
+   "arbeitsplatz": {
+    "Kundenservice": "edit",
+    "Datenprüfung": "edit",
+    "Produktion": "view",
+    "Logistik": "edit",
+    "Buchhaltung": "edit",
+    "Chef": "edit"
+   },
+   "stationen": {
+    "Auftragsannahme": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Kundenanfragen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Angebote nachfassen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Teillieferungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Lagerprüfung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "INTERN": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Comdatek": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Bestellen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Wareneingang": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Logistik"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Logistik)"
+    },
+    "Retouren": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Aufgaben": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Chef"
+     ],
+     "pruefen": "in zwei Arbeitsplätzen (Kundenservice, Chef)"
+    },
+    "Eingang": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Prüfung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Kundenfreigabe": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Übergabe": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Archiv": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "RIP": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Druck Mimaki A+B": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Mimaki C": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Mimaki D (UCJV300)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Laminieren": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Plot Summa T160": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Plot Mimaki CG": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Plot Mimaki C (Backup)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Plot Mimaki D (Backup)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Wild TA41 (Flachbett)": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Schneiden von Hand": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Entgittern": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Übertragungspapier": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Sortieren/Bündeln": {
+     "erwartet": "ansehen",
+     "arbeitsplaetze": [
+      "Produktion"
+     ],
+     "pruefen": "A-9: „Mein Arbeitsplatz Produktion“, aber nur ansehen"
+    },
+    "Versandvorbereitung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Verpackung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Zu versenden": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Abholung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Heute versendet": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Retouren-Eingang": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Offene Zahlungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Überfällig": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Rechnungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Kundenkonten": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Erstattungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Übergabekorb": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung (A-16)"
+    },
+    "Nachweise bestätigen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
+    },
+    "DATEV-Export": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ],
+     "pruefen": "Fachrecht Buchhaltung"
+    },
+    "OP-Liste": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Leitstand": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Chef"
+     ]
+    },
+    "Statistik": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    },
+    "Weg verlassen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Chef"
+     ],
+     "pruefen": "Fachrecht Chef"
+    }
+   }
+  },
+  "admin": {
+   "leiste": {
+    "Ordo-Arbeitsplatz": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Datenprüfung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Opus · Produktion": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Versand": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Buchhaltung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    }
+   },
+   "leiste_ordo": {
+    "Kundenservice": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Datenprüfung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Produktion": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Logistik": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Buchhaltung": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    },
+    "Chef": {
+     "erwartet": "bearbeiten",
+     "gruppe": "Mein Arbeitsplatz"
+    }
+   },
+   "rollen": [],
+   "arbeitsplatz": {
+    "Kundenservice": "edit",
+    "Datenprüfung": "edit",
+    "Produktion": "edit",
+    "Logistik": "edit",
+    "Buchhaltung": "edit",
+    "Chef": "edit"
+   },
+   "stationen": {
+    "Auftragsannahme": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Kundenanfragen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Angebote nachfassen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Teillieferungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Lagerprüfung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "INTERN": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Comdatek": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Bestellen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Wareneingang": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Logistik"
+     ]
+    },
+    "Retouren": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice"
+     ]
+    },
+    "Aufgaben": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Kundenservice",
+      "Chef"
+     ]
+    },
+    "Eingang": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Prüfung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Kundenfreigabe": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Übergabe": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "Archiv": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Datenprüfung"
+     ]
+    },
+    "RIP": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Druck Mimaki A+B": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki C": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Mimaki D (UCJV300)": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Laminieren": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Summa T160": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki CG": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki C (Backup)": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Plot Mimaki D (Backup)": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Wild TA41 (Flachbett)": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Schneiden von Hand": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Entgittern": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Übertragungspapier": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Sortieren/Bündeln": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Produktion"
+     ]
+    },
+    "Versandvorbereitung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Verpackung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Zu versenden": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Abholung": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Heute versendet": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Retouren-Eingang": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Logistik"
+     ]
+    },
+    "Offene Zahlungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Überfällig": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Rechnungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Kundenkonten": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Erstattungen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Übergabekorb": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Nachweise bestätigen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "DATEV-Export": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "OP-Liste": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Buchhaltung"
+     ]
+    },
+    "Leitstand": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Chef"
+     ]
+    },
+    "Statistik": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Chef"
+     ]
+    },
+    "Weg verlassen": {
+     "erwartet": "bearbeiten",
+     "arbeitsplaetze": [
+      "Chef"
+     ]
+    }
+   }
+  }
+ },
+ "seiten": [
+  {
+   "name": "Ordo-Einrichtung",
+   "hash": "#/ordo-einrichtung/rollen",
+   "erwartet": {
+    "test-hs": "nicht da",
+    "test-sp": "nicht da",
+    "test-lv": "nicht da",
+    "test-gb": "nicht da",
+    "test-dp": "nicht da",
+    "test-ch": "nicht da",
+    "admin": "bearbeiten"
+   },
+   "pruefen": {
+    "test-ch": "A-10: Zugriff verweigert statt eigener Satz"
+   }
+  },
+  {
+   "name": "Vectura-Überblick",
+   "hash": "#/ld/vectura/overview",
+   "erwartet": {
+    "test-hs": "nicht da",
+    "test-sp": "nicht da",
+    "test-lv": "nicht da",
+    "test-gb": "nicht da",
+    "test-dp": "nicht da",
+    "test-ch": "nicht da",
+    "admin": "bearbeiten"
+   },
+   "pruefen": {
+    "test-hs": "Fachrecht je Plugin noch im Umbau",
+    "test-sp": "Fachrecht je Plugin noch im Umbau",
+    "test-lv": "Fachrecht je Plugin noch im Umbau",
+    "test-gb": "Fachrecht je Plugin noch im Umbau",
+    "test-dp": "Fachrecht je Plugin noch im Umbau",
+    "test-ch": "Fachrecht je Plugin noch im Umbau"
+   }
+  },
+  {
+   "name": "Mensura-Überblick",
+   "hash": "#/ld/mensura/overview",
+   "erwartet": {
+    "test-hs": "nicht da",
+    "test-sp": "nicht da",
+    "test-lv": "nicht da",
+    "test-gb": "nicht da",
+    "test-dp": "nicht da",
+    "test-ch": "nicht da",
+    "admin": "bearbeiten"
+   },
+   "pruefen": {
+    "test-ch": "Chef/Service haben Mensura-Rollen; Soll unsicher",
+    "test-hs": "Chef/Service haben Mensura-Rollen; Soll unsicher"
+   }
+  },
+  {
+   "name": "Pecunia-Zuschläge",
+   "hash": "#/ld/pecunia/surcharge",
+   "erwartet": {
+    "test-hs": "nicht da",
+    "test-sp": "nicht da",
+    "test-lv": "nicht da",
+    "test-gb": "nicht da",
+    "test-dp": "nicht da",
+    "test-ch": "nicht da",
+    "admin": "bearbeiten"
+   },
+   "pruefen": {
+    "test-gb": "Buchhaltung/Chef: Fachrecht unklar",
+    "test-ch": "Buchhaltung/Chef: Fachrecht unklar"
+   }
+  },
+  {
+   "name": "Proba-Prüfprofile",
+   "hash": "#/ld/proba/check-profiles",
+   "erwartet": {
+    "test-hs": "nicht da",
+    "test-sp": "nicht da",
+    "test-lv": "nicht da",
+    "test-gb": "nicht da",
+    "test-dp": "nicht da",
+    "test-ch": "nicht da",
+    "admin": "bearbeiten"
+   },
+   "pruefen": {
+    "test-dp": "Datenprüfung: vermutlich ansehen oder bearbeiten, unklar"
+   }
+  },
+  {
+   "name": "Opus-Einrichtung",
+   "hash": "#/opus/einrichtung",
+   "erwartet": {
+    "test-hs": "nicht da",
+    "test-sp": "nicht da",
+    "test-lv": "nicht da",
+    "test-gb": "nicht da",
+    "test-dp": "nicht da",
+    "test-ch": "nicht da",
+    "admin": "bearbeiten"
+   },
+   "pruefen": {
+    "test-sp": "Produktion: vermutlich ansehen, unklar"
+   }
+  }
+ ]
+}

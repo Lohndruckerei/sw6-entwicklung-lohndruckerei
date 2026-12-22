@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Durchlauf D1 (siehe durchlauf-d1.py). Aufruf: docker/pruefung/durchlauf-d1 [--bestellung NR] [--trocken]
+exec python3 -I "$(dirname "${BASH_SOURCE[0]}")/durchlauf-d1.py" "$@"
