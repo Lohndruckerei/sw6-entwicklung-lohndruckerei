@@ -309,7 +309,17 @@ def s4_produktion(L: Lauf) -> bool:
                 if stat == 'waiting':
                     api('POST', f'/api/_action/ld-opus/step/{sid}/start', {'expectedStatus': 'waiting'})
                     stat = 'in_progress'
-                api('POST', f'/api/_action/ld-opus/step/{sid}/finish', {'expectedStatus': stat})
+                # Opus 0.11: Prüfliste wie ein Mitarbeiter abhaken (alle Punkte ok), sonst 422 OPUS__CHECKLIST_INCOMPLETE
+                cl = s.get('checklist') if isinstance(s.get('checklist'), dict) else None
+                if cl is None:
+                    akt = api('GET', f"/api/_action/ld-opus/job/{j['id']}")
+                    for s2 in akt.get('steps') or (akt.get('job') or {}).get('steps') or []:
+                        if s2.get('id') == sid and isinstance(s2.get('checklist'), dict):
+                            cl = s2['checklist']
+                body = {'expectedStatus': stat}
+                if cl and cl.get('items'):
+                    body['checklist'] = [{'key': i['key'], 'ok': True} for i in cl['items']]
+                api('POST', f'/api/_action/ld-opus/step/{sid}/finish', body)
             except Exception as e:  # noqa: BLE001
                 melde('4 Produktion', f"Arbeitsgang „{s.get('stationName') or s.get('label') or sid[:8]}“ beenden", False, str(e)[:300])
                 ok = False
