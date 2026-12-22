@@ -1,5 +1,5 @@
 {
- "hinweis": "Erstes Soll, abgeleitet am 22.12.2026 aus ld_ordo_workspace_role/_station und acl_role (soll-ableiten.py). Werte: bearbeiten | ansehen | nicht da. Einträge mit „pruefen“ sind unsicher; Abweichungen dort zuerst klären. „leiste“ = Beschriftung der Plugin-Arbeitsplätze (Ordo-Arbeitsplatz, Datenprüfung, Versand …), „leiste_ordo“ = Beschriftung nach Ordo-Arbeitsplätzen (Kundenservice, Produktion …); der Test nimmt die Fassung, die zur Leiste passt (die Plugins stellen gerade um). Von Hand anpassen, sobald die Plugins Rechte/Menü/Stationen umgebaut haben. Seiten-Soll am 22.12. nach den Benutzer-Entscheidungen F3/F13/G-F4 gesetzt: Einrichtung aller Plugins für alle Arbeitsplatz-Rollen „ansehen“ (im Rahmen, Hinweiszeile statt Umleitung), Christa bearbeitet die Ordo-Einrichtung; Preise und Schnittstellen nur admin.",
+ "hinweis": "Erstes Soll, abgeleitet am 22.12.2026 aus ld_ordo_workspace_role/_station und acl_role (soll-ableiten.py). Werte: bearbeiten | ansehen | nicht da. Einträge mit „pruefen“ sind unsicher; Abweichungen dort zuerst klären. „leiste“ = Beschriftung der Plugin-Arbeitsplätze (Ordo-Arbeitsplatz, Datenprüfung, Versand …), „leiste_ordo“ = Beschriftung nach Ordo-Arbeitsplätzen (Kundenservice, Produktion …); der Test nimmt die Fassung, die zur Leiste passt (die Plugins stellen gerade um). Von Hand anpassen, sobald die Plugins Rechte/Menü/Stationen umgebaut haben. Seiten-Soll am 22.12. nach den Benutzer-Entscheidungen F3/F13/G-F4 gesetzt: Einrichtung aller Plugins für alle Arbeitsplatz-Rollen „ansehen“ (im Rahmen, Hinweiszeile statt Umleitung), Christa bearbeitet die Ordo-Einrichtung; Preise und Schnittstellen nur admin. Ordo 22.12.: Comdatek (ordo.supplier) ist „ausblenden, wenn leer“ (nur_mit_inhalt); Statistik nur Christa/admin (ld_ordo.chef).",
  "start": "#/ordo/start",
  "logins": [
   "test-hs",
@@ -115,7 +115,8 @@
      "erwartet": "bearbeiten",
      "arbeitsplaetze": [
       "Kundenservice"
-     ]
+     ],
+     "nur_mit_inhalt": true
     },
     "Bestellen": {
      "erwartet": "bearbeiten",
@@ -360,11 +361,10 @@
      ]
     },
     "Statistik": {
-     "erwartet": "ansehen",
+     "erwartet": "nicht da",
      "arbeitsplaetze": [
       "Chef"
-     ],
-     "pruefen": "Fachrecht Chef"
+     ]
     },
     "Weg verlassen": {
      "erwartet": "ansehen",
@@ -478,7 +478,8 @@
      "erwartet": "ansehen",
      "arbeitsplaetze": [
       "Kundenservice"
-     ]
+     ],
+     "nur_mit_inhalt": true
     },
     "Bestellen": {
      "erwartet": "ansehen",
@@ -722,11 +723,10 @@
      ]
     },
     "Statistik": {
-     "erwartet": "ansehen",
+     "erwartet": "nicht da",
      "arbeitsplaetze": [
       "Chef"
-     ],
-     "pruefen": "Fachrecht Chef"
+     ]
     },
     "Weg verlassen": {
      "erwartet": "ansehen",
@@ -840,7 +840,8 @@
      "erwartet": "ansehen",
      "arbeitsplaetze": [
       "Kundenservice"
-     ]
+     ],
+     "nur_mit_inhalt": true
     },
     "Bestellen": {
      "erwartet": "ansehen",
@@ -1084,11 +1085,10 @@
      ]
     },
     "Statistik": {
-     "erwartet": "ansehen",
+     "erwartet": "nicht da",
      "arbeitsplaetze": [
       "Chef"
-     ],
-     "pruefen": "Fachrecht Chef"
+     ]
     },
     "Weg verlassen": {
      "erwartet": "ansehen",
@@ -1203,7 +1203,8 @@
      "erwartet": "ansehen",
      "arbeitsplaetze": [
       "Kundenservice"
-     ]
+     ],
+     "nur_mit_inhalt": true
     },
     "Bestellen": {
      "erwartet": "ansehen",
@@ -1447,11 +1448,10 @@
      ]
     },
     "Statistik": {
-     "erwartet": "ansehen",
+     "erwartet": "nicht da",
      "arbeitsplaetze": [
       "Chef"
-     ],
-     "pruefen": "Fachrecht Chef"
+     ]
     },
     "Weg verlassen": {
      "erwartet": "ansehen",
@@ -1565,7 +1565,8 @@
      "erwartet": "ansehen",
      "arbeitsplaetze": [
       "Kundenservice"
-     ]
+     ],
+     "nur_mit_inhalt": true
     },
     "Bestellen": {
      "erwartet": "ansehen",
@@ -1809,11 +1810,10 @@
      ]
     },
     "Statistik": {
-     "erwartet": "ansehen",
+     "erwartet": "nicht da",
      "arbeitsplaetze": [
       "Chef"
-     ],
-     "pruefen": "Fachrecht Chef"
+     ]
     },
     "Weg verlassen": {
      "erwartet": "ansehen",
@@ -1930,7 +1930,8 @@
      "erwartet": "bearbeiten",
      "arbeitsplaetze": [
       "Kundenservice"
-     ]
+     ],
+     "nur_mit_inhalt": true
     },
     "Bestellen": {
      "erwartet": "bearbeiten",
@@ -2191,8 +2192,7 @@
      "erwartet": "bearbeiten",
      "arbeitsplaetze": [
       "Chef"
-     ],
-     "pruefen": "Fachrecht Chef"
+     ]
     },
     "Weg verlassen": {
      "erwartet": "bearbeiten",
@@ -2302,7 +2302,8 @@
      "erwartet": "bearbeiten",
      "arbeitsplaetze": [
       "Kundenservice"
-     ]
+     ],
+     "nur_mit_inhalt": true
     },
     "Bestellen": {
      "erwartet": "bearbeiten",

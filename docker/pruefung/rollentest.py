@@ -91,8 +91,10 @@ def bewerten(login: str, soll: dict, daten: dict) -> dict:
                 res[name] = {'ok': None, 'text': 'nicht prüfbar (Leiste liefert keine Stationen)', 'pruefen': pruefen, 'ist': 'n/p', 'erwartet': erwartet,
                              'art': 'station', 'konsole': [], 'http': []}
                 continue
-            if not r.get('in_leiste') and erwartet != 'nicht da':
+            if not r.get('in_leiste') and erwartet != 'nicht da' and not e.get('nur_mit_inhalt'):
                 probleme.append('fehlt in der Leiste')
+            if not r.get('in_leiste') and e.get('nur_mit_inhalt'):
+                probleme = []   # Station „ausblenden, wenn leer“ (hide_when_empty): fehlen ist richtig
             if ist == 'nicht da' and not r.get('in_leiste') and erwartet == 'nicht da':
                 probleme = []   # richtig: nicht in der Leiste
         else:
