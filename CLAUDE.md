@@ -196,7 +196,10 @@ Sitzungen, die oft geweckt werden, verbrauchen am meisten. Ziel: gleiche Qualit�
 
 ## Gemeinsame Regeln
 - Admin-Design: siehe globale CLAUDE.md und `ld-admin-design/DESIGN.md`.
-- Plugins nur lose koppeln (Events, IDs ohne Fremdschlüssel); jedes Plugin muss allein lauffähig sein.
+- Plugins nur lose koppeln (Events, IDs ohne Fremdschlüssel, fremde Daten nur über Lesedienste/Verträge, nie direkt aus fremden Tabellen).
+  **Festes Paket (Benutzer 22.12., G-F1/U-2):** Ordo, Proba, Opus und Pecunia gelten als ein Paket, das zusammen getestet und
+  ausgeliefert wird; sie dürfen einander voraussetzen, Zweitwege für „Plugin fehlt“ entfallen. Mensura, Vectura, LieferLotse,
+  Partnerportal und Theme bleiben allein lauffähig.
 - Git: je Plugin-Repo committen und pushen nach den Regeln in dessen CLAUDE.md; nie force-pushen.
 - **Push ohne Klick (Benutzer, 2026-12-15):** `~/.claude/settings.json` erlaubt `git push`, `git push origin main` und `git push origin main:*`; Force-Push ist gesperrt. Damit das greift, aus dem Plugin-Ordner selbst pushen (`cd <ordner> && git push origin main`), nicht mit `git -C …` oder `HEAD:main`.
 - **Merges und Pushes ohne Rückfrage (Benutzer, 2026-12-07):** Merges nach `main` und Pushes laufen ohne Rückfrage, wenn
