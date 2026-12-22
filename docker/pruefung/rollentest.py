@@ -51,6 +51,12 @@ def lauf(login: str, soll: dict, seiten_nur_admin: bool) -> dict | None:
     return daten
 
 
+def einr_soll(soll: dict, login: str, eintrag: str) -> str:
+    """Soll für einen Eintrag der Leistengruppe „Einrichtung“ (Admin-Design 7.48); Vorgabe, dann je Login, dann je Login und Eintrag."""
+    e = soll.get('einrichtung', {})
+    return e.get('je_login', {}).get(login, {}).get(eintrag) or e.get('je_login', {}).get(login, {}).get('*') or e.get('standard', 'ansehen')
+
+
 def bewerten(login: str, soll: dict, daten: dict) -> dict:
     """Je Eintrag: {ok, text, pruefen, ...}; ok=None heißt „nicht prüfbar“."""
     res = {}
@@ -59,6 +65,7 @@ def bewerten(login: str, soll: dict, daten: dict) -> dict:
     if len(sicht & set(soll['rollen'][login].get('leiste_ordo', {}))) > len(sicht & set(leiste)):
         leiste = soll['rollen'][login]['leiste_ordo']   # Leiste zeigt Ordo-Arbeitsplätze statt Plugin-Arbeitsplätze
     gesehen = set()
+    gesehen_einr = set()
     for r in daten['ergebnisse']:
         probleme = list(r.get('probleme', []))
         ist = r['zustand']
@@ -70,6 +77,12 @@ def bewerten(login: str, soll: dict, daten: dict) -> dict:
             gruppe = (r.get('gruppe') or '').strip().lower()
             if e.get('gruppe') and gruppe and gruppe not in (e['gruppe'].lower(), 'einrichtung'):
                 probleme.append(f"Leiste: Gruppe „{r['gruppe']}“ statt „{e['gruppe']}“")
+        elif r['art'] == 'einrichtung':
+            name = 'Einrichtung: ' + r['name']
+            gesehen_einr.add(r['name'])
+            erwartet, pruefen = einr_soll(soll, login, r['name']), None
+            if (r.get('gruppe') or '').strip().lower() != 'einrichtung':
+                probleme.append('nicht in der Gruppe „Einrichtung“')
         elif r['art'] == 'station':
             name = r['name']
             e = soll['rollen'][login]['stationen'][name]
@@ -86,10 +99,17 @@ def bewerten(login: str, soll: dict, daten: dict) -> dict:
             name = r['name']
             s_ = next(x for x in soll['seiten'] if x['name'] == name)
             erwartet, pruefen = s_['erwartet'].get(login, 'nicht da'), s_.get('pruefen', {}).get(login)
+        if ist == 'bearbeiten' and erwartet == 'ansehen':
+            probleme.append('keine Hinweiszeile „nur ansehen“' + (', aktive Knöpfe: ' + ', '.join(r['knoepfe']) if r.get('knoepfe') else ', keine aktiven Hauptknöpfe'))
         ok = (ist == erwartet) and not probleme
         text = '' if ok else f'soll {erwartet}, ist {ist}' + (' – ' + '; '.join(probleme) if probleme else '')
         res[name] = {'ok': ok, 'text': text, 'pruefen': pruefen, 'ist': ist, 'erwartet': erwartet, 'art': r['art'],
                      'konsole': r.get('konsole', []), 'http': r.get('http', [])}
+    for lw in soll.get('einrichtung', {}).get('eintraege', []):
+        if lw not in gesehen_einr:
+            erw = einr_soll(soll, login, lw)
+            res['Einrichtung: ' + lw] = {'ok': False, 'text': f'soll {erw}, ist nicht da – fehlt in der Gruppe „Einrichtung“', 'pruefen': None, 'ist': 'nicht da',
+                                         'erwartet': erw, 'art': 'einrichtung', 'konsole': [], 'http': []}
     for lw, e in leiste.items():
         if lw not in gesehen and e['erwartet'] != 'nicht da':
             res['Arbeitsplatz: ' + lw] = {'ok': False, 'text': f"soll {e['erwartet']}, ist nicht da – fehlt in der Leiste", 'pruefen': e.get('pruefen'), 'ist': 'nicht da',

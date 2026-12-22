@@ -2634,5 +2634,26 @@
     "admin": "bearbeiten"
    }
   }
- ]
+ ],
+ "einrichtung": {
+  "hinweis": "Leistengruppe „Einrichtung“ (Admin-Design 4.19.1, 7.48): öffnet im Rahmen, Hinweiszeile statt Umleitung; keine Arbeitsplätze. Alle Logins (setup_view) sehen sie; Benutzer-Entscheidungen 22.12.: alle nur ansehen, admin bearbeitet, Christa bearbeitet die Ordo-Einrichtung (Stationen und Rollen).",
+  "eintraege": [
+   "Kalkulation",
+   "Lieferanten",
+   "Druckdaten",
+   "Produktion",
+   "Versand",
+   "Zahlungen",
+   "Stationen und Rollen"
+  ],
+  "standard": "ansehen",
+  "je_login": {
+   "admin": {
+    "*": "bearbeiten"
+   },
+   "test-ch": {
+    "Stationen und Rollen": "bearbeiten"
+   }
+  }
+ }
 }
