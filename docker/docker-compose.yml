@@ -59,6 +59,9 @@ services:
       - ./php/99-lohndruckerei.ini:/etc/php/8.3/fpm/conf.d/99-lohndruckerei.ini:ro
       # Browser-Cache für versionierte statische Dateien (2026-12-07)
       - ./apache/zz-lohndruckerei.conf:/etc/apache2/conf-enabled/zz-lohndruckerei.conf:ro
+      # MySQL-Start wartet 600 s statt 30 s (2026-12-23): Nach einem VM-Neustart ist die NAS-Platte so langsam, dass
+      # InnoDB 80–90 s braucht; das Dockware-Startskript brach dann ab und der Container startete endlos neu.
+      - ./mysql/init.d-mysql:/etc/init.d/mysql:ro
 
 volumes:
   db:

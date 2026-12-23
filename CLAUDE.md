@@ -80,6 +80,7 @@ Je Projekt (Plugin, App):
   ab 2 s in `/var/lib/mysql/slow.log`. **Für den Live-Shop nie übernehmen.** Zurück: `RESET PERSIST` + Neustart. Dump davor:
   `backups/vor-mysql-tuning-2026-12-07-2323.sql.gz`.
 - **Container braucht `cap_add: SYS_NICE` (seit 2026-12-17):** Ohne diese Berechtigung verweigert der Kernel 7.0.0-48 MySQL `mbind`. Der InnoDB-Start dauert dann über 30 s, das Dockware-Startskript bricht ab und der Container startet endlos neu. Wer die Compose-Datei ändert, lässt `cap_add` stehen. Sicherung von davor: `backups/db-volume-vor-recovery-2026-12-17.tar.gz`.
+- **Schutz gegen die Startschleife (seit 2026-12-23):** `docker/mysql/init.d-mysql` ist ins Shop-Container eingebunden; MySQL darf beim Start 600 s statt 30 s brauchen (die NAS-Platte ist nach einem VM-Neustart langsam). Zusätzlich hält `docker/start-reihenfolge.sh` (Crontab `@reboot`) nach einem VM-Neustart den Stickerzauber-Container an, bis der LD-Shop antwortet, und startet ihn danach wieder; Protokoll in `docker/backups/start-reihenfolge.log`. Beides in der Compose-Datei bzw. Crontab stehen lassen.
 - Shop-Mails: `MAILER_DSN=smtp://127.0.0.1:1025` in `/var/www/html/.env.local` (seit 2026-12-02, im Volume `_shop`);
   alle Mails landen im MailCatcher des Containers, Oberfläche unter http://ld-dev.lan:1080 (seit 2026-12-03).
 - Shop: http://ld-dev.lan · Administration: http://ld-dev.lan/admin
