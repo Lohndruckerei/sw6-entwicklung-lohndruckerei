@@ -155,6 +155,7 @@ DELETE FROM ld_pecunia_dunning_notice;
 DELETE FROM ld_pecunia_dunning;
 -- Entschieden Umgebung 20.12.: löschen (sauberer Testbeginn)
 DELETE FROM ld_pecunia_customer_block;
+DELETE FROM ld_pecunia_prepayment;                -- Zahlungsaufforderungen Vorkasse (ZA-…), neu seit 22.12.
 -- bleiben: ld_pecunia_dunning_level, ld_pecunia_payment_term, ld_pecunia_surcharge, ld_pecunia_holiday
 
 -- -------------------------------------------------------------------------------------
