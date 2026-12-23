@@ -342,7 +342,7 @@
      ],
      "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
     },
-    "DATEV-Export": {
+    "Export für Lexware": {
      "erwartet": "ansehen",
      "arbeitsplaetze": [
       "Buchhaltung"
@@ -705,7 +705,7 @@
      ],
      "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
     },
-    "DATEV-Export": {
+    "Export für Lexware": {
      "erwartet": "ansehen",
      "arbeitsplaetze": [
       "Buchhaltung"
@@ -1068,7 +1068,7 @@
      ],
      "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
     },
-    "DATEV-Export": {
+    "Export für Lexware": {
      "erwartet": "ansehen",
      "arbeitsplaetze": [
       "Buchhaltung"
@@ -1432,7 +1432,7 @@
      ],
      "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
     },
-    "DATEV-Export": {
+    "Export für Lexware": {
      "erwartet": "bearbeiten",
      "arbeitsplaetze": [
       "Buchhaltung"
@@ -1795,7 +1795,7 @@
      ],
      "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
     },
-    "DATEV-Export": {
+    "Export für Lexware": {
      "erwartet": "ansehen",
      "arbeitsplaetze": [
       "Buchhaltung"
@@ -2175,7 +2175,7 @@
      ],
      "pruefen": "hängt an Zusatzrolle „Freigabe auf Nachweis“ bzw. Fachrecht (A-16)"
     },
-    "DATEV-Export": {
+    "Export für Lexware": {
      "erwartet": "bearbeiten",
      "arbeitsplaetze": [
       "Buchhaltung"
@@ -2530,7 +2530,7 @@
       "Buchhaltung"
      ]
     },
-    "DATEV-Export": {
+    "Export für Lexware": {
      "erwartet": "bearbeiten",
      "arbeitsplaetze": [
       "Buchhaltung"
@@ -2644,7 +2644,7 @@
   }
  ],
  "einrichtung": {
-  "hinweis": "Leistengruppe „Einrichtung“ (Admin-Design 4.19.1, 7.48): öffnet im Rahmen, Hinweiszeile statt Umleitung; keine Arbeitsplätze. Alle Logins (setup_view) sehen sie; Benutzer-Entscheidungen 22.12.: alle nur ansehen, admin bearbeitet, Christa bearbeitet die Ordo-Einrichtung (Stationen und Rollen).",
+  "hinweis": "Leistengruppe „Einrichtung“ (Admin-Design 4.19.1, 7.48): öffnet im Rahmen, Hinweiszeile statt Umleitung; keine Arbeitsplätze. Alle Logins (setup_view) sehen sie; Benutzer-Entscheidungen 22.12.: alle nur ansehen, admin bearbeitet, Christa bearbeitet die Ordo-Einrichtung (Stationen und Rollen). Christa bearbeitet auch Lieferanten (F3).",
   "eintraege": [
    "Kalkulation",
    "Lieferanten",
@@ -2660,7 +2660,8 @@
     "*": "bearbeiten"
    },
    "test-ch": {
-    "Stationen und Rollen": "bearbeiten"
+    "Stationen und Rollen": "bearbeiten",
+    "Lieferanten": "bearbeiten"
    }
   }
  }
