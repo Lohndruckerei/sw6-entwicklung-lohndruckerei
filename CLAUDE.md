@@ -159,7 +159,7 @@ ans Ergebnis zu kommen, ohne Abstriche bei Qualität und Gründlichkeit – nur 
   Diagramme, Übersichten), wo das dem Verständnis hilft.
 
 ## Zusammenarbeit der Sitzungen (Pflicht, Benutzer 2026-12-07)
-Die VM hat 4 Kerne und 11 GB; jede offene Claude-Sitzung belegt rund 200–300 MB, auch wenn sie nichts tut.
+Die VM hat 4 Kerne und seit 2026-12-23 rund 7,4 GB (vorher 11 GB, vom Benutzer verkleinert); jede offene Claude-Sitzung belegt rund 200–300 MB, auch wenn sie nichts tut.
 Am 2026-12-07 liefen 44 Sitzungsprozesse mit zusammen fast 10 GB, die VM stockte. Damit sich die Plugins nicht
 gegenseitig ausbremsen:
 - **Ampel vor jedem Start:** Vor einer neuen Bereichssitzung, einem Build, einem Shop-Testlauf oder einem Test im
