@@ -116,15 +116,20 @@ def run(page):
     for e in eintraege:
         if e['gruppe'].lower() == 'einrichtung' or e['label'] in rail:
             continue
-        try:
-            vorher = page.evaluate('() => location.hash')
-            page.locator('.ldd-workspace-frame__rail-entry:not(.ldd-workspace-frame__rail-quiet):not(.ldd-workspace-frame__rail-setup)').nth(e['nr']).click(timeout=6000)
-            page.wait_for_timeout(700)
-            h = page.evaluate('() => location.hash')
-            if h and h != vorher and h != '#':
-                rail[e['label']] = h
-        except Exception:
-            pass
+        # Position erst beim Klick bestimmen (Zähler laden nach und verschieben Einträge), dann bis 8 s auf den Seitenwechsel warten
+        for _versuch in range(2):
+            try:
+                nr = next((x['nr'] for x in page.evaluate(ENTRIES_JS) if x['label'] == e['label'] and x['gruppe'] == e['gruppe']), None)
+                if nr is None:
+                    aufklappen(); continue
+                vorher = page.evaluate('() => location.hash')
+                page.locator('.ldd-workspace-frame__rail-entry:not(.ldd-workspace-frame__rail-quiet):not(.ldd-workspace-frame__rail-setup)').nth(nr).click(timeout=6000)
+                page.wait_for_function("v => location.hash !== v && location.hash !== '#' && location.hash !== ''", arg=vorher, timeout=8000)
+                page.wait_for_timeout(300)
+                rail[e['label']] = page.evaluate('() => location.hash')
+                break
+            except Exception:
+                page.wait_for_timeout(500)
         if page.locator('.ldd-workspace-frame__rail-group[aria-expanded="false"], .ldd-workspace-frame__rail-arrow[aria-expanded="false"], .ldd-workspace-frame__rail-quiet[aria-expanded="false"]').count():
             aufklappen()   # nach dem Klick klappt die Leiste die anderen Arbeitsplätze und „ohne Arbeit“ wieder zu
     blocks = [w['title'] for w in arbeitsplaetze if w['gruppe'].strip().lower() != 'einrichtung']
