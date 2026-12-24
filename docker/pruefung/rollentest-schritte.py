@@ -81,11 +81,18 @@ def run(page):
     #    Gruppen „Mein Arbeitsplatz“, „Andere ansehen“, „Einrichtung“; Pfeil je Arbeitsplatz klappt dessen Einträge auf)
     page.evaluate('h => { location.hash = h }', job['start'])
     settle(4000)
+    # Auf langsamer NAS braucht die Leiste 7–11 s (24.12.): warten, bis der Platzhalter weg ist, sonst fehlen scheinbar Stationen
+    try:
+        page.wait_for_selector('.ldd-workspace-frame__rail-group', timeout=45000)
+        page.wait_for_timeout(1500)
+    except Exception:
+        pass
 
     def aufklappen():
         for sel in ('.ldd-workspace-frame__rail-group[aria-expanded="false"]',
                     '.ldd-workspace-frame__rail-arrow[aria-expanded="false"]',
                     '.ldd-workspace-frame__rail-quiet[aria-expanded="false"]'):
+            fehlversuche = 0
             for _ in range(40):
                 l = page.locator(sel)
                 if not l.count():
@@ -93,7 +100,10 @@ def run(page):
                 try:
                     l.first.click(timeout=4000); page.wait_for_timeout(250)
                 except Exception:
-                    break
+                    fehlversuche += 1      # Zähler laden nach und verschieben die Leiste: noch einmal statt aufgeben
+                    if fehlversuche >= 4:
+                        break
+                    page.wait_for_timeout(1000)
 
     aufklappen()
     rail: dict[str, str] = {}      # Stationsbeschriftung -> Hash (durch Anklicken ermittelt)

@@ -30,7 +30,7 @@ fi
 
 sz_angehalten=0
 if docker inspect -f '{{.State.Running}}' "$SZ" 2>/dev/null | grep -q true; then
-    docker stop "$SZ" >/dev/null && sz_angehalten=1 && log "$SZ angehalten, bis $LD läuft"
+    docker stop -t 180 "$SZ" >/dev/null && sz_angehalten=1 && log "$SZ angehalten, bis $LD läuft"
 fi
 
 start=$(date +%s)
