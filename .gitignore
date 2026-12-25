@@ -13,3 +13,7 @@
 
 # Zugangsdaten des Testsystems: nur lokal
 /docker/zugaenge.md
+
+# Prüfläufe: Rohdaten und Berichte bleiben lokal
+/docker/pruefung/ergebnis/
+__pycache__/
